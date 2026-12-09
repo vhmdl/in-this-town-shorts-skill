@@ -1,0 +1,1633 @@
+---
+name: in-this-town-shorts
+description: Make a vertical (9:16) narrated Roblox story short in the measured "in this town" format: 62-90 s, 26 shots, a hard cut every 2.4-2.7 s, a six-word hook inside 1.9 s, word-timed captions at 0.30 s per word, daylight Roblox town sets. Use when writing, storyboarding, voicing, captioning, rendering or QA-checking one of these videos, or when someone asks for a Roblox story short, an "in this town" episode, a part 1 / part 2 TikTok story, a beat sheet, or a caption file for one.
+license: MIT
+compatibility: any agent that reads SKILL.md (opencode, Claude Code, Codex); the scripts need python3, ffmpeg and ffprobe
+metadata:
+  audience: short-form video creators
+  workflow: roblox-studio
+---
+
+# In-this-town story shorts
+
+One vertical (9:16) narrated Roblox story short, built to numbers measured from 50 videos in this format (22 accounts, 10,783 frames at 2 per second, word-level audio from the top 10). Every number in the references is measured unless it says otherwise. If the hook is not "In this town", these numbers are the wrong ruler.
+
+## The ten non-negotiables
+
+1. **62-68 s**, 26 shots, a hard cut every **2.4-2.7 s**, first cut at **2.5 s**. Nothing over 90 s; no shot over 4 s except the final hold.
+2. **Hard cuts only**: no dissolve, no glitch, no zoom-blur. One whip-pan at most.
+3. **No depth of field**, and no blur except motion blur on a fast move.
+4. The **first six words** land inside **1.9 s**, opening on "In this town".
+5. The **last line closes the opening sentence**.
+6. **Captions are the narration**: 1-2 words, **0.30 s per word**, white bold with a black outline, bottom third, centred.
+7. **Cuts land on word boundaries**; a caption never runs past a cut.
+8. **Daylight default** (9 of 50 are dark), one colour world per place.
+9. **1-3 recurring characters**, one signature item each, faces as discrete state swaps.
+10. **Fixed town vocabulary**: main road with double markings, detached houses with fences, brick store, chain-link fence, forest with a waterfall, sports field with a scoreboard, three interiors.
+
+Then measure, do not assume: run `scripts/check_episode.py` on the finished file, and report a miss as measured rather than changing the plan quietly.
+
+## References, read on demand
+
+All paths are under `references/`.
+
+| Need | Read |
+| --- | --- |
+| script, hook, turn, ending | `formula.md`, `hooks.md` |
+| the 65-second shot layout | `beat-sheet.md` |
+| voice, word times, mix, silence | `audio.md` |
+| captions and the ASS style | `captions.md` |
+| characters, faces, places, light | `cast-and-places.md` |
+| Studio: MCP, render loop, known faults | `render-bridge.md` |
+| the check before posting | `qa.md` |
+| a fresh chat for a new episode | `episode-prompt.md` |
+
+Scripts: `captions_ass.py` (plan in, word-timed `.ass` out), `check_episode.py` (measure a finished MP4), `bundle.py` (rebuild the single-file version).
+
+## Provenance
+
+December 2026 teardown of 50 videos plus word-level audio from the top 10. Render, cast and audio procedure imported from `laSenu/roblox-in-this-town` and `CocajolaOffical/town-story-engine`; our measurements stay authoritative, and every imported number that conflicts is listed at the end of the reference it came from. Inferences are marked [I].
+
+---
+
+Everything below is the bundled copy of this skill's references and scripts, so this
+single file carries the whole thing. If you have the folder, read the files there
+instead: paths inside the text are relative to `SKILL.md` and only resolve in the
+folder layout.
+
+---
+
+## Reference: the formula
+
+`references/formula.md`
+
+## The formula, with its numbers
+
+Everything here is measured from 50 videos in the "in this town" format (22 accounts, 10,783 frames at 2 frames per second, roughly 90 minutes of video), plus word-level audio from the top 10 (1,043 s of speech, about 2,700 words). Figures marked [M] are measured. Figures marked [I] are inference and are named as such.
+
+The 50 videos were sampled from the most-viewed end of the format. Views are read off the profile grid, so they are rounded (105.6M, not an exact count). Nothing here is a claim about what makes a video go viral.
+
+### Duration is the one number that separates the top from the rest
+
+| Measure | Top 10 | The other 40 |
+| --- | --- | --- |
+| Median duration | 76 s | 112 s |
+| Median cuts per minute | 21.8 | 22.5 |
+| Median first cut | 2.8 s | 2.5 s |
+| Median brightness | 130/255 | 129/255 |
+| Median saturation | 39% | 43% |
+
+[M] Across all 50: median duration 108 s, range 62-314 s. Videos under 70 s have a median of 12.2M views; videos between 100 and 140 s have 7.6M. The correlation between duration and views is negative, -0.24.
+
+The rhythm and the lighting are the same in both halves. The length is not. [I] A shorter video collects the same number of taps over a shorter distance, so completion rate rises. The data supports that reading from three angles (median, duration bands, negative correlation) without proving it.
+
+**Rule:** target 62-68 s, and 65 s is the template. Anything over 90 s is outside the band where the short videos in the sample sit. Do not go under 62 s to chase the number: below that there is no room for the structure in `hooks.md`.
+
+### Cuts
+
+- [M] 22.2 cuts per minute (p10 17.8, p90 26.0). That is one shot every ~2.7 s.
+- [M] Shot length: median 2.5 s, p10 1.5 s, p90 4.0 s. No shot longer than about 8 s in any video of the sample.
+- [M] High-resolution measurement (0.1 s) on the top video: shots between 0.7 s and 2.8 s.
+- [M] First cut: median 2.5 s. 22 of 50 videos (44%) cut inside the first 2 s, 41 of 50 (82%) inside the first 4 s.
+- [M] Hard cuts dominate by a wide margin. Every cut checked by eye was a straight cut, no dissolve.
+- [M] Whip pan with motion blur exists, at most as a transition. Punch-in exists as a sudden zoom inside the same scene. No evidence of made effect transitions (glitch, zoom blur).
+- [M] No freeze longer than 1 s in any of the 50.
+
+**Rhythm:** [M] 3.74 cuts per 10 s across the 50. Counting in-shot motion (zoom, shake, an element entering) the total rises to 12.2 events per 10 s. The top 10 sit at 12.7, so there is no real difference.
+
+[M] Per-10-second cut map for the top 10 is flat: 3 to 5 cuts in every window from start to finish, no build-up and no slow-down. The last window is the calmest in almost every video (0 to 2 cuts), so the ending is left on a longer shot to close the sentence.
+
+### The hook
+
+- [M] The first six words land inside the first 1.9 s.
+- [M] The formula is a general rule about everybody plus an exception that is the narrator.
+- [M] After the hook, the top video holds a single stretched sound-effect word ("HUSS") for 1.6 s as a beat before the story starts.
+- [M] The longest pause in that video (1.08 s) sits exactly there, right after the hook line.
+
+See `hooks.md` for the ten transcribed opening lines.
+
+### Speech
+
+- [M] Speech rate 3.3 to 3.6 words per second (top 10 range 2.67 to 4.49, median 3.38).
+- [M] Speech is nearly continuous: only 6% to 16% of word boundaries have a silence longer than 0.25 s. Median pause 0.32 to 0.44 s.
+- [M] Pauses do not sit on cuts. The median distance from a pause to the nearest cut is 0.58 to 0.68 s, so the edit cuts in the middle of speech. Cuts follow the caption and the visual rhythm, not the voice.
+- [M] The caption rate matches the speech rate, which means the caption is not a summary of the narration. It is the narration, word for word.
+- [M] Volume changes sharply at cuts (the ratio after/before runs 0.10 to 3.11, median 0.77 and 0.65), and 9-10% of the time is near silent. Each shot carries its own sound element.
+
+### Captions
+
+- [M] Word by word, 3 to 4 words per second (180 to 240 words per minute). A word stays about 0.30 s.
+- [M] One or two words on screen at a time. Never three.
+- [M] White bold with a black outline, bottom third, centred in the frame.
+- [M] Cuts land on word boundaries, not in the middle of a word: the last word of a sentence completes, then the cut, then a new line. [I] The cuts are edited on the caption track.
+- [M] The whole story is in the caption. The image carries the place, the caption carries the story, and a deaf viewer misses nothing.
+
+Full spec and the ASS style: `captions.md`.
+
+### Picture
+
+**Light.** [M] Median brightness 129/255. Only 9 of 50 videos sit below 95 (dark). Daylight is the rule, night is the exception. Saturation around 42%.
+
+- Daylight palette: high-saturation blue sky, plain green grass, orange and red brick, grey asphalt with white and yellow lane markings. Flat colours, no complex gradients.
+- Evening palette, for the turn only: low warm orange on the horizon, long shadows, visible light shafts indoors while detail stays readable.
+
+**Why it reads as Roblox and not as generic 3D.** [M] Blocky shapes with sharp edges and no bevel, flat materials with no normal maps, lighting with no realistic reflections, flat single-colour sky, big-headed character with cylindrical limbs. No real depth of field; blur appears only as motion blur on fast movement.
+
+**Characters.** [M] Head large against the body (about 1:2.5), cylindrical or cubic limbs, no visible joints, hands often undefined. Face: two black dot eyes, a line or simple shape for a mouth. Three states only: neutral, sad (slanted eyebrows), smiling. Transitions between states are instant swaps, not rigging. One distinguishing clothing item per character (a blue police cap with a gold star, a white tank top, a red headband, a school uniform), which is what makes the character readable in a wide shot. 1 to 3 recurring characters per story. Crowds of 10+ only in street and field shots. The same character keeps the same clothes and colours across shots and across videos on the same account; between accounts the characters differ completely while the visual vocabulary stays the same. Some accounts burn the @handle in the middle of the frame.
+
+**Camera.** [M] Close-ups at eye level or slightly below, background still readable, no bokeh. Wides very low, at ground or water level. Overhead or top-down at 60 to 90 degrees for crowds. A foreground obstacle in most shots (chain-link fence, a head at the frame edge, a lamp post); this is the strongest signal that the shot is framed rather than an overview. Slow drift inside a shot, never random handheld. Fast movement only as a transition.
+
+**Town vocabulary.** [M] Every account builds the same town from the same parts: main road with double lane markings and sidewalks, detached houses with a lawn and a fence, a brick store with a glass front, a chain-link fence, a forest with a waterfall, a sports field with a scoreboard, and interiors (kitchen with a microwave, bedroom, living room). Accounts differ in their assets, not in their layout: straight streets, low angles. [I] That is why the place is familiar from the first second.
+
+### Structure
+
+[M] From the four videos with full transcripts: a general rule, then three specific cases, then an exception or a turn, then a close that repeats the opening sentence. There is no plot in the usual sense: a list that escalates and then breaks.
+
+- Sentences are 3 to 7 words, then a cut.
+- The ending closes the opening: the character who was excluded at the start either gets what the group got, or is left alone.
+- [M] Numbered parts (part 1, part 2) and accounts that bring the same character back in consecutive episodes, which is why single accounts carry several videos above 13M in the sample.
+- [I] Plant one detail in the first 15 s that pays off in the last 10 s.
+
+### What the numbers do not claim
+
+- Views are rounded and the sample came from the most-viewed end, so no causal claim about length and reach.
+- Cut detection at 2 frames per second cannot see a shot shorter than about 1 s, and cannot tell a hard cut from a fast camera move. Effect names (punch-in, sticker pop, shake, freeze) need at least 10 frames per second, which was run on one video only.
+- Locations were not counted, only cuts. "How long it stays in one place" would need a manual scene definition per video.
+- The audio pass measured the voice, not the music or the effects: the loudness envelope cannot separate narration, music and sound effects.
+- The frames prove the style, not the tool. One YouTube lesson in the niche builds episodes with a mix of Claude and Blender rather than Roblox itself, so nothing here says which engine a given video used.
+
+---
+
+## Reference: hooks
+
+`references/hooks.md`
+
+## Hooks
+
+The ten opening lines below are transcribed from the audio of the top 10 videos with a local speech-to-text pass (faster-whisper, small model, word-level timings). They are not read from the caption overlay: OCR on white captions over bright daylight produced unusable text, which is why the audio route was used instead.
+
+Six of the ten also carry a "Hush, hush, hush" motif immediately after the hook line, either as a spoken line or as a sound effect.
+
+### The ten lines
+
+| # | Account | Views | First sentence |
+| --- | --- | --- | --- |
+| 1 | larpniverse | 105.6M | In this town everybody goes out partying except me. |
+| 2 | larpniverse | 62.5M | In this town everybody says [Hush, hush, hush, hush, hush]. |
+| 3 | synelite1 | 25.9M | In this town everybody [husses] except me. |
+| 4 | elii.rbl | 20.4M | In this town, everyone's name is Adrian. My mom is Adrian. My dad is Adrian. |
+| 5 | goopie.yt | 16.6M | In this town, you don't buy animals, you throw food, and whatever comes running is yours. |
+| 6 | neyroblox23 | 16.4M | In this town, every kid looks exactly like their dad. |
+| 7 | synelite1 | 16.1M | In this town, everyone's playing GTA VI except me. |
+| 8 | neyroblox23 | 15.2M | In this town, every time someone says your name, you get $1. Here's the catch. |
+| 9 | zaylento.yt | 14.7M | In this town, there's a monster that can only move in the dark. |
+| 10 | synelite1 | 14.3M | In this town, parents send their kids outside every single night. |
+
+10 of 10 open with the literal words "In this town". That is not a hashtag or a caption style: it is the first spoken line of the episode. The phrase is the format.
+
+### The two shapes
+
+**Shape A, the exclusion: "everybody / everyone ... except me."** Three of the ten carry the literal "except me" inside the first sentence (#1, #3, #7). A fourth (#4) belongs to the same family with the exception held back: the everyone-rule comes first, and the narrator's exception arrives in the second sentence ("my name is Eli"). The audio report groups these as 4 of 10; read against the exact lines, it is three literal plus one moved.
+
+The promise: everybody is doing the thing, I am the only one who is not. The whole episode is the answer to "why me".
+
+**Shape B, the premise and the rule: "in this town [premise], and here is the rule or the twist."** The remaining six (#2, #5, #6, #8, #9, #10) state an absurd town law in the first sentence and either hang a "here's the catch" on it (#8) or leave the rule to do the work (#5, #6, #9, #10).
+
+The promise: a rule that cannot exist, and a story that has to obey it.
+
+### The structure under both shapes
+
+Measured on the four videos with full transcripts, and the same in all four:
+
+1. A general rule about everybody.
+2. Three specific cases, in order, each one a different person or thing.
+3. An exception, or a turn that breaks the rule.
+4. A close that repeats the opening sentence.
+
+There is no plot in the usual sense. It is a list that escalates and then breaks. The last line lands on the same words as the first, which is what makes the loop feel closed.
+
+Two consequences for writing:
+
+- The three specifics are not decoration. They are the escalation. Give them different places: the street, the store, the field, the house.
+- The turn has to flip the hook, not just resolve it. If the hook says "everybody runs at six, except me", the turn is not "and then I ran". It is the rule itself changing.
+
+### What the hook promises and what the video delivers
+
+From the four transcribed videos:
+
+| The promise in the first 2 s | What the video delivers |
+| --- | --- |
+| Everyone is at the party and I am outside it | An escalating list (pool parties, pizza parties, birthday) and a return to the narrator, with three "Hush" hits as rhythm between the sentences |
+| Everyone repeats one word, where did it come from | A story inside the story: the narrator says their video is the one that spread (12M views, 2M likes, 40k comments), then four people steal the idea (Kevin, Linda, the mayor, the grandmother), then a turn: a new sound is released and Kevin steals it the next day. The ending opens the next episode |
+| Everyone does the thing and I don't | Three consecutive cases (the baker, the teacher, the priest), then the dogs, then the whole street. Escalation with no resolution |
+| Everyone in town is called Adrian | A run of examples (mother, father, the school, the dog) and then the exception: my name is Eli, and I have been marked absent every day for three years |
+
+### Rules for writing the hook
+
+- Exactly six words inside the first 1.9 s, opening on "In this town".
+- The second half of the sentence carries either the exception ("except me") or the rule ("every time someone says your name, you get $1").
+- Say the whole premise out loud in one breath. If it needs a comma to survive, cut a word.
+- The hook must be readable on screen at 1.5 s: the hero big, sharp, medium distance, head 10-15% of the frame height. Never open on an empty place, a dark frame, a tiny figure, an object, or two close-ups in a row.
+- If a sound motif is used after the hook (the "Hush" pattern), it is one word, stretched, and it holds for about 1.5 s. That is the beat where the story starts.
+
+### What is not covered
+
+The 50-way classification of hook types (rule plus exception, question, countdown, direct address, other) needs five seconds of audio per video. That pass was captured for the corpus but not transcribed in this round, so the split above is drawn from the ten transcribed videos, not from all fifty.
+
+---
+
+## Reference: the 26-shot beat sheet
+
+`references/beat-sheet.md`
+
+## The 26-shot, 65-second beat sheet
+
+This is the template the kit ships, with its caption times computed by `scripts/captions_ass.py` rather than typed by hand. `assets/beat-sheet-65s.json` is the machine-readable version and the input to the caption generator.
+
+### Shape of the 65 seconds
+
+- 26 shots in 65.0 s: 25 cuts, 23.1 cuts per minute, median shot 2.4 s, longest 2.7 s.
+- 15 daylight shots (1-9 and 21-26) and 11 dusk shots (10-20). If you want to stay in daylight, keep 10-20 as late daylight with a high sun.
+- The hook finishes at 1.90 s and the first cut lands at 2.50 s.
+- Three recurring places carry the episode: the main street, his house, the brick store, plus the sports field for the crowd shots. Big stories revisit the same place from a new angle instead of opening a new place at every cut.
+- 191 spoken words, 104 caption groups, 0.30 s per word.
+
+### The sheet
+
+| # | in | out | place | camera and what happens | caption words (start) |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 0.0 | 2.5 | Main street | wide, ground level, low angle; the whole town runs past him while he stands still | Everybody runs 0.00 · at six. 0.63 · Except me. 1.27 |
+| 2 | 2.5 | 4.9 | Main street | close-up on his legs, ground level; he tries to move his leg, it does not move | I tried 2.50 · to run. 3.03 · My legs 3.70 · said no. 4.23 |
+| 3 | 4.9 | 7.3 | His house | medium, sitting on the chain-link fence, house behind; he watches the town from on top of the fence | So every 4.90 · evening I 5.46 · sit on 6.03 · the fence. 6.59 |
+| 4 | 7.3 | 9.7 | His house | wide, low, gate in the foreground; the whole town runs past his gate | The whole 7.30 · town runs 7.90 · past my 8.50 · gate. 9.10 |
+| 5 | 9.7 | 12.1 | His house | medium, mother and dog running past, she does not look; his mother runs by with the dog and does not look at him | Mom runs 9.70 · by with 10.27 · our dog, 10.83 · not looking. 11.39 |
+| 6 | 12.1 | 14.5 | Brick store | medium, lamp post in the foreground; the baker shuts the shop in the middle of a sale | The baker 12.10 · slams his 12.70 · shop shut 13.30 · mid-sale. 13.90 |
+| 7 | 14.5 | 16.9 | Sports field | wide, the scoreboard drops to zero; the field empties in a second | The scoreboard 14.50 · hits zero. 15.10 · The field 15.85 · empties. 16.45 |
+| 8 | 16.9 | 19.3 | Sports field | wide, low, grass level; one kid stays standing on the grass | Every night 16.90 · one kid 17.46 · stays on 18.03 · the grass. 18.59 |
+| 9 | 19.3 | 21.7 | Sports field | medium close, through the chain-link fence; the kid looks at him and waves | He can't 19.30 · run either. 19.90 · He just 20.65 · waves. 21.25 |
+| 10 | 21.7 | 24.1 | Main street | wide, empty street, low sun; 6:01 and there is nobody in the street | At six-oh-one 21.70 · the street 22.30 · goes quiet. 22.90 |
+| 11 | 24.1 | 26.5 | Main street | wide, something appears at the end of the street, long shadow; a shape walks down the middle of the road | Then something 24.10 · walks down 24.70 · the main 25.30 · road. 25.90 |
+| 12 | 26.5 | 28.9 | Main street | close-up, no face; tall, slow, no face at all | Tall. 26.50 · Slow. 26.88 · It has 27.26 · no face 27.76 · at all. 28.27 |
+| 13 | 28.9 | 31.6 | Brick store | medium, it walks along the closed doors and stops at each; it stops at every locked door | It stops 28.90 · at every 29.50 · door that 30.10 · is locked. 30.70 |
+| 14 | 31.6 | 34.0 | Main street | medium, behind someone running; it follows only the people who run | It only 31.60 · follows the 32.20 · people who 32.80 · run. 33.40 |
+| 15 | 34.0 | 36.7 | His house | wide, low, the gate opens; the hero opens the gate and walks out | So I 34.00 · opened my 34.60 · gate and 35.20 · walked out. 35.80 |
+| 16 | 36.7 | 39.1 | Main street | close-up, it turns toward him; it stops and looks right at him | It stopped. 36.70 · It looked 37.45 · right at 38.05 · me. 38.65 |
+| 17 | 39.1 | 41.5 | Main street | medium, walking behind him, slow drift; it turns and follows him home | Then it 39.10 · turned and 39.70 · followed me 40.30 · home. 40.90 |
+| 18 | 41.5 | 44.2 | His house | medium, both on the porch, warm light; it sits down next to him | I sat 41.50 · on the 42.10 · porch. 42.70 · It sat 43.15 · too. 43.75 |
+| 19 | 44.2 | 46.6 | His house | medium close, mother standing at the gate; she sees it and freezes | Mom came 44.20 · back at 44.80 · seven. 45.40 · She froze. 45.85 |
+| 20 | 46.6 | 49.3 | His house | close-up, the dog licks its hand; the dog licks its hand and it does not move | The dog 46.60 · licked its 47.20 · hand. 47.80 · It didn't 48.25 · move. 48.85 |
+| 21 | 49.3 | 52.0 | Main street | overhead at 75 degrees, the street full of people standing; the whole town stands still and waits | Next evening 49.30 · nobody in 49.90 · town ran 50.50 · at six. 51.10 |
+| 22 | 52.0 | 54.7 | Brick store | medium, the crowd standing in the middle of the street; they stand in the street and wait | They stood 52.00 · on the 52.60 · street and 53.20 · just waited. 53.80 |
+| 23 | 54.7 | 57.1 | Main street | wide, the two of them walking out together at 6:01; it walks out with him | At six-oh-one 54.70 · it walked 55.30 · out with 55.90 · me. 56.50 |
+| 24 | 57.1 | 59.8 | Sports field | overhead, everyone running at seven; the rule has changed, the town runs at seven | Now the 57.10 · town runs 57.70 · at seven. 58.30 · With it. 59.05 |
+| 25 | 59.8 | 62.5 | Main street | medium, he walks alone while people pass him; he is the only one still walking | And I'm 59.80 · the only 60.40 · one who 61.00 · still walks. 61.60 |
+| 26 | 62.5 | 65.0 | Main street | close-up on his face, neutral to smiling (state swap); his face swaps from neutral to smiling | Except me. 62.50 · Still except 63.25 · me. 63.85 |
+
+### What the beats are doing
+
+- **1-2, the hook and the rule.** Establish the town running and the narrator stuck. The first cut at 2.5 s goes from a wide of the street to a close-up of his legs, which is the smallest possible move and still a hard cut.
+- **3-9, the escalation.** Four specific cases in four places: the fence, the gate, the mother with the dog, the baker. The field turns the list into a countdown (scoreboard to zero) and then plants the detail that pays off: one kid who also cannot run.
+- **10-14, the turn.** The street empties, something walks in, and the rule of the thing is stated in one line: it only follows the people who run.
+- **15-20, the choice.** He opens the gate and walks out, which is the only action he takes in the episode. The thing follows him home, sits with him, and the mother freezes. The dog licks its hand.
+- **21-26, the flip and the close.** The town stops running, then runs at seven with the thing. He is the only one still walking, and the last line repeats the first: "Except me."
+
+### How to use it
+
+1. Copy `assets/beat-sheet-65s.json`.
+2. Rewrite `text` on each shot, keeping the word count of each shot within about one word of the original. The shot durations are the constraint, not the words.
+3. Run `python3 scripts/captions_ass.py --plan my-episode.json --ass out/captions.ass --timings out/word-timings.json`.
+4. Read the NOTE lines. Each one is a shot that does not fit its slot; trim a word or give the shot 0.3 s.
+5. Render to the durations in the sheet, then run `scripts/check_episode.py` on the finished file.
+
+### One honest caveat
+
+Five of the 26 shots in this template carry one word more than a 0.30 s grid allows inside their slot: shots 2, 3, 5, 8 and 12, by 0.15 to 0.45 s. The generator squeezes those blocks to end exactly on the cut, which puts them at 0.25-0.28 s per word, still inside the measured 3-4 words per second band. The template's own table had the same overrun: its caption times run a few tenths past the cut on those shots. Trim a word if you want a clean 0.30 s everywhere.
+
+---
+
+## Reference: audio
+
+`references/audio.md`
+
+## Audio: word times, the mix, and the silence
+
+Two things matter here and they are different. **Word timings** are mechanical: get them exactly right and every cut, caption and prop lands on a word. **The mix** is taste plus one hard rule, loudness.
+
+Our measurements are the authority for pacing and silence (`formula.md`, section "Speech"). The timing pipeline comes from `github.com/laSenu/roblox-in-this-town` (`references/pipeline.md` section 7); the mix defaults are shared by both repos.
+
+### 1. The voice is the clock
+
+Order, always: script, then voice, then word times, then the plan. Every event in the plan is anchored to a spoken word (`"vanishes#1"` is the first time that word is spoken, plus an optional offset) and resolved to seconds. Then `frame(t)` is posed at time t. Never anchor to a second you guessed, and never let the video length drive the voice: the audio sets the length.
+
+A consequence worth saying out loud: if the voice comes out at 3.1 words per second instead of 3.3, the episode gets longer and the shot count has to give. Report the measured rate rather than silently stretching the edit.
+
+### 2. Getting word timings from real audio
+
+**Voices.** Free and local: Kokoro (`kokoro-onnx`), or a Microsoft voice through `edge-tts`, which is what `town-story-engine` defaults to. If the user records their own voice, their recording wins, always.
+
+**Transcription with word timings.** `faster-whisper` with `word_timestamps=True`, small model, int8, on CPU. Decode the audio to samples with ffmpeg first and pass the samples in: faster-whisper's own decoder breaks against some PyAV versions. A 60-75 s clip takes a few seconds on CPU.
+
+**If the user recorded their own voice**, transcribe it and then align the recognised words to the script with a sequence matcher. Keep the recognised timing, keep the script's spelling, and spread unmatched words across their section. A match under about 90% means the speaker changed words: edit the script to what was actually said, then align again.
+
+**The output shape**, and nothing else:
+
+```json
+[{"w": "everybody", "s": 0.00, "e": 0.31}, {"w": "runs", "s": 0.31, "e": 0.60}]
+```
+
+Report two numbers from it every time: **words per second**, and **the longest pause**. Those two decide whether the edit fits `formula.md` before anything is rendered.
+
+**Assert the caption contract in code** before rendering: every spoken word appears exactly once, in order, and each caption event sits inside its shot. A drift of 0.2 s between `words.json` and the voice file is invisible until you watch the finished video, so make assembly refuse a mismatched pair.
+
+### 3. What our measurements say about the speech
+
+- **3.3 to 3.6 words per second.** The top ten range 2.67-4.49, median 3.38. The slowest two are the story-tellers, the fastest is a fast gag.
+- **Speech is nearly continuous.** Only 6-16% of word boundaries have a silence longer than 0.25 s, and the median pause is 0.32-0.44 s.
+- **Pauses do not sit on cuts.** The median distance from a pause to the nearest cut is 0.58-0.68 s: the edit cuts mid-speech. This is why the voice cannot be cut to fit the pictures; the pictures are cut to fit the voice.
+- **The caption rate equals the speech rate**, which is the proof that the caption is the narration and not a summary.
+
+### 4. The mix
+
+One hard rule, and both repos agree on it: normalise the voice.
+
+```bash
+ffmpeg -i in.mp4 -c:v copy -af loudnorm=I=-15:TP=-1.5:LRA=11 -ar 48000 -c:a aac -b:a 192k out.mp4
+```
+
+-15 LUFS integrated, -1.5 dBTP true peak, 48 kHz. `qa.md` fails anything outside -14 to -16 LUFS.
+
+**Music.** Instrumental only, never with singing over a narration, and never a track the user does not have the right to put in the file. Ask; many creators add music in the app afterwards, and delivering the voice alone is a legitimate answer. If the user has no track, a soft instrumental bed is the default in `town-story-engine`.
+
+**Foley.** Our measurement is that volume changes sharply at cuts (the ratio after/before runs 0.10 to 3.11, median 0.77 and 0.65) and that 9-10% of the time is near silent. Each shot carries its own sound element. So: **one sound element per cut, landing on the cut, not on a word beat.** Do not stack hits on the caption rhythm; it is already 3.3 words per second and there is nothing left to hit.
+
+**Ducking.** Neither repo publishes a number for this, so treat what follows as our working values, not a measurement. Because only 6-16% of word boundaries give you a real gap, a static bed at speech level will mask consonants. Duck the bed by 8-12 dB whenever the voice is present, with a sidechain keyed to the voice (about 80 ms attack, 250-400 ms release), and let it come back up only in the deliberate silences below. Check the result by listening: the voice must stay intelligible at phone volume, which is the only test that counts.
+
+### 5. Silence and pacing
+
+Silence in this format is structural, not leftover. Our measurements found two kinds:
+
+- **The beat after the hook.** In the top video the longest pause in the whole episode (1.08 s) sits right after the hook line, exactly where the "Hush" sound lands. Six of the top ten use that motif. Build it: hook, then about 1.5 s of sound effect, then the story starts.
+- **The music stretch.** The 62.5M video has one 8.86 s stretch with no narration at all, left for music. It is the only long gap in the file.
+
+Everything else is continuous. A pause over about 0.8 s anywhere else reads as a stall, and the measured videos do not have one.
+
+### 6. What is not covered
+
+- The audio pass measured the voice, not the music or the effects: the loudness envelope cannot separate narration, music and sound effects. So there is no measured rule for music level, only the loudness rule and the ducking procedure above.
+- Neither repo gives a foley library recipe beyond licensing: `town-story-engine` ships sound effects from Kenney (CC0) and BigSoundBank (free, do not resell the raw files) and keeps the licences in `assets/sfx/LICENSES.md`. Check a licence before shipping anything.
+
+### 7. Imported numbers we do not adopt
+
+- `town-story-engine` targets about **4.3 words per second**, which is roughly 30% faster than anything measured in the corpus (3.28-3.61 in the transcribed videos, median 3.38). We keep 3.3-3.6. Their number would compress a 65 s episode to about 50 s of speech.
+- It asks for "no pauses over 0.8 s". That is compatible with our data and worth keeping as a floor; our structural exceptions are the hook beat and the music stretch in section 5.
+- Its first-video guidance is 45-60 s. Ours is 62-68 s, because below 62 s there is no room for the four-beat structure in `hooks.md`.
+
+---
+
+## Reference: captions
+
+`references/captions.md`
+
+## Captions
+
+The captions are the narration, not a summary of it. The measured speech rate (3.3 to 3.6 words per second) and the measured caption rate (3 to 4 words per second) are the same number, so the caption carries every spoken word, word for word.
+
+### The spec
+
+| Rule | Value | Why |
+| --- | --- | --- |
+| Words on screen | 1 or 2 | measured; three words never appear |
+| Time per word | 0.30 s | 3.33 words/s, inside the measured 3-4 words/s band |
+| Last word of a sentence | held 0.15 s longer | matches the measured word gaps at sentence ends |
+| Colour | white, bold | measured |
+| Outline | black, 9 px at 1080 wide | 7-10 px is the range that survives on a phone |
+| Position | bottom third, centred | measured; the frame centre is the reference, not the safe area |
+| Vertical margin | 340 px from the bottom at 1080x1920 | leaves the text at about y=1580, inside the bottom third and clear of the app buttons |
+| Alignment | bottom centre | measured |
+| Cuts | on word boundaries | measured: the last word completes, then the cut, then a new line |
+
+Every spoken word appears exactly once, in order. A group never crosses a sentence end, so the last word of a sentence always closes its own group.
+
+### The ASS style line
+
+```text
+Style: Cap,Arial Black,88,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,9,0,2,80,80,340,1
+```
+
+| Field | Value | Meaning |
+| --- | --- | --- |
+| Fontname | Arial Black | ships on Windows. Where it is missing, libass takes the nearest font: use `--font "Noto Sans"` or `--font Impact` |
+| Fontsize | 88 | at 1920 height; raise to 96 if it reads small on a phone |
+| PrimaryColour | &H00FFFFFF | white fill |
+| SecondaryColour | &H00FFFFFF | white (unused without karaoke) |
+| OutlineColour | &H00000000 | black outline |
+| BackColour | &H80000000 | half-transparent black (shadow only) |
+| Bold | -1 | on |
+| BorderStyle | 1 | outline and shadow |
+| Outline | 9 | outline thickness in pixels |
+| Shadow | 0 | none: a drop shadow muddies a daylight frame |
+| Alignment | 2 | bottom centre |
+| MarginL / MarginR | 80 / 80 | keeps two long words off the edges |
+| MarginV | 340 | bottom margin, in script pixels |
+| Encoding | 1 | default |
+
+The script also writes `PlayResX: 1080` and `PlayResY: 1920`, which is what makes MarginV 340 land in the bottom third of a vertical frame.
+
+For Arabic captions: swap Arial Black for Arial or Tahoma. libass shapes and reverses the Arabic itself, so the timing stays exactly the same and only the text changes.
+
+### Generate the file
+
+```bash
+python3 scripts/captions_ass.py --plan assets/beat-sheet-65s.json \
+    --ass out/captions.ass --timings out/word-timings.json
+```
+
+It prints what it did:
+
+```text
+words 191   groups 104   first 0.00s   last 64.30s
+grid 0.30s per word = 3.33 words/s   (measured band 3.0-4.0 words/s)
+on screen 2.97 words/s counting the gaps between shots
+hook: first six words end at 1.90s (target <= 1.90s)
+NOTE: shot 12: 8 words in 2.4s overran by 0.45s -> squeezed to 0.253s per word
+```
+
+What the numbers mean:
+
+- **grid** is the cadence inside a caption block. This is the number that must sit at 0.30 s.
+- **on screen** is the average including the silent beats between shots. It is always lower than the grid. Do not chase it up: the silent beat after the hook is a measured feature, not a defect.
+- **hook** is where the sixth word ends. It must be at or under 1.90 s.
+- **NOTE** lines are shots whose words do not fit their slot at 0.30 s per word. By default the block is squeezed to end exactly on the cut, so no two captions overlap and every cut still lands on a word boundary. The real fix is the writing: trim a word, or give the shot 0.3 s more.
+
+### The two anchors
+
+- `--anchor shot` (default) starts each shot's caption block at that shot's in-point, so the caption clock restarts at every cut. This is how the 65 s template was built, and it is what keeps the cuts on word boundaries.
+- `--anchor flow` runs one continuous clock across the episode. Use it when a voice track already exists and sets the length; add `--fit-to 64.2` to land the last word on the end of the audio.
+
+The measured pipeline runs the other way round: the voice is recorded first and the edit is cut on the caption track. When you have the audio, generate in `flow` mode and place the cuts on the word boundaries the generator reports.
+
+### First lines of a generated file
+
+```text
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Arial Black,88,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,9,0,2,80,80,340,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.60,Cap,,0,0,0,,Everybody runs
+Dialogue: 0,0:00:00.60,0:00:01.35,Cap,,0,0,0,,at six.
+Dialogue: 0,0:00:01.35,0:00:02.10,Cap,,0,0,0,,Except me.
+```
+
+### Burn it
+
+```bash
+ffmpeg -i concat.mp4 -vf "ass=captions.ass" -c:v libx264 -crf 18 \
+    -c:a aac -b:a 192k -shortest out/episode.mp4
+```
+
+`ass=` uses libass, which reads the style above. `subtitles=` works too and is the same filter under another name. If the font is missing the burn still succeeds and silently substitutes, so look at one frame before you render 26 shots.
+
+---
+
+## Reference: cast and places
+
+`references/cast-and-places.md`
+
+## Cast and places: building the 1-3 characters and the town
+
+Our measured cast and place rules are the authority here (`formula.md`). What this file adds is how to actually build them: the character construction path and the face set from `github.com/laSenu/roblox-in-this-town` (`references/characters_and_faces.md`, `references/world_and_light.md`), and the character-swap tooling from `github.com/CocajolaOffical/town-story-engine` (`CHARACTERS.md`).
+
+### 1. What the cast has to be
+
+- **1 to 3 recurring characters per story.** Not more. The sample's accounts carry one hero plus one or two partners, and side characters return rather than new faces appearing.
+- **One signature clothing item each.** A blue police cap with a gold star, a white tank top, a red headband, a school uniform. That single item is what makes the character findable in a wide shot, from the back, on a phone.
+- **Faces are discrete state swaps**, never rigging: two black dot eyes and a line mouth, switching between neutral, sad and smiling. The measured videos swap a prepared state; nothing moves in between.
+- **Crowds of 10+ only in street and field shots.** Interiors hold two or three people.
+- **The same character keeps the same clothes and colours** across every shot and every video on that account. Between accounts the characters differ completely while the vocabulary stays the same.
+- Body: blocky, head large against the body (about 1:2.5), cylindrical or cubic limbs, no visible joints, hands often undefined.
+
+### 2. Building a character
+
+**R6 body (6 blocks).** It is the classic look of the genre, it is simple to pose, and Roblox's own R6 animations fit it. R15 bends at elbows and knees but needs its own rest-pose table and animation ids; pose code written for R6 assumes R6.
+
+Dress it by code, like the avatar editor:
+
+1. Build a `HumanoidDescription`: skin colours, classic `Shirt` and `Pants` ids, accessory id strings for `HairAccessory`, `HatAccessory`, `FaceAccessory`, `NeckAccessory`, `BackAccessory`.
+2. `Players:CreateHumanoidModelFromDescription(desc, Enum.HumanoidRigType.R6)`.
+3. Remove the generated `Animate` script, keep the `Animator`.
+4. **Count the accessories against what you asked for.** R6 silently drops layered clothing, "3.0" items and many newer hair items. Rigid accessories work. Replace what went missing with a rigid item or a classic shirt.
+
+Find items with the public catalog search (`catalog.roblox.com/v1/search/items/details?Category=...&Keyword=...`), then a thumbnail sheet, and pick by eye: check every shirt thumbnail for text and for wrong cuts. Space the requests out; the API answers HTTP 429 when pushed. Prefer items made by Roblox itself where they fit. Never load other players' avatars, and never use Toolbox characters: they carry hidden scripts and someone else's look.
+
+**Only hair, face and colours tell gender on R6.** Short hair or a cap reads male; long hair or a ponytail plus the female face variant (small lashes, finer brows) reads female. Check it on a cast sheet before committing: a test hero with soft features and no cap was read as a woman.
+
+**Colour discipline.** Every main character owns one strong saturated colour, different from the other mains and from the place's colour world, so each is found at a glance. Side characters and the people of a place wear calmer tones. Vary skin tones. No neon, no mixed patterns, no shirts with text: all three read as shrill or unreadable on a phone. Judge the colours on the cast sheet in the place's real light, because a colour that pops by day can turn muddy at night.
+
+**The swap tool.** `town-story-engine` builds characters by mixing parts of existing ones, which is the fastest route to a new side character: `new_character.py coach --like dad --shirt-from principal --hair-from gary --skin brown --height 1.15`. Height 1.0 is a kid, 1.1-1.2 a grown-up. It ships 33 ready characters and can also take a clothing template image or a catalog id. Its own warning is worth repeating to any user: it never needs their password or their `.ROBLOSECURITY` cookie, and anything that asks for those is stealing the account.
+
+**A ready cast of real catalog ids.** The same repo ships 33 recipes whose shirt, pants and accessory ids are real catalog items, already checked to stand together on one cast sheet. Take the ids, not their files: nothing in that repo is a `.rbxm`, and its renderer is Blender EEVEE, not the engine. Each row is a `HumanoidDescription` in disguise (skin colour, classic shirt and pants ids, accessory ids, height), so you assemble it in Studio with `Players:CreateHumanoidModelFromDescription(desc, Enum.HumanoidRigType.R6)` and the engine returns a real Roblox avatar. Its other look (35 more recipes) is not on this list, because those clothes are painted onto the texture atlas by code instead of bought. Rows share pieces on purpose (four characters wear pants `4158128641`), which is part of why the cast reads as one town. The ids were checked live against `thumbnails.roblox.com` on 2026-12-09 and still resolve as Shirt, Pants and HairAccessory; re-check an id before you rely on it.
+
+| character | shirt | pants | accessories | skin | height |
+| --- | --- | --- | --- | --- | --- |
+| `ben` | 6456894334 | 6460587931 | 119537025570923 | `#E0AC86` | 1.0 |
+| `dad` | 5163409072 | 7718540287 | 63690008 | `#F5CDB0` | 1.2 |
+| `dad_rain` | 14919932951 | 200181263 | 10934249985 | `#F5CDB0` | 1.2 |
+| `dex` | 5861582728 | 3890514537 | 71242032892085 | `#E0AC86` | 1.0 |
+| `doctor` | 157847584 | 10270598376 | 11111488248 | `#C68A5E` | 1.2 |
+| `doctor_suit` | 78137308455871 | 1705678739 | 1081366 | `#C68A5E` | 1.2 |
+| `fogg` | 109463444481140 | 105787465238285 | 120285082486114, 129917196677493 | `#F5CDB0` | 1.2 |
+| `gary` | 6279185229 | 5346881935 | 74671705389941, 17844708555 | `#F2C6A8` | 1.15 |
+| `grandma` | 7420745613 | 17629378418 | 101712749746998, 114139072462798 | `#F2C6A8` | 1.1 |
+| `holly` | 109940303119243 | 13923623581 | 5919566275, 16768366082 | `#EDBE98` | 0.85 |
+| `ivy` | 10837896774 | 4158128641 | 12596049503 | `#F5CDB0` | 1.0 |
+| `jax` | 18454240818 | 6432414011 | 14603381296 | `#F5CDB0` | 1.0 |
+| `kai` | 2072082108 | 4158128641 | 78195816190825 | `#8D5A3B` | 1.0 |
+| `lily` | 8128877497 | 6114277502 | 76933646020995 | `#F5CDB0` | 1.0 |
+| `lunchlady` | 102680784263533 | 5916135431 | 96968594526885 | `#EDBE98` | 1.15 |
+| `mayor` | 12445683782 | 11413256770 | 90827338006970 | `#F5CDB0` | 1.2 |
+| `mia` | 5048723987 | 6148824386 | 6794704014 | `#C68A5E` | 1.0 |
+| `milo` | 9388073549 | 5503593929 | 15069727041 | `#8D5A3B` | 1.0 |
+| `mom` | 7602647632 | 6432414011 | 14770789212 | `#F5CDB0` | 1.16 |
+| `mrsclaus` | 78465131082528 | 17889158879 | 91787485086383, 84479358119746 | `#F2C6A8` | 1.15 |
+| `nora` | 11730984257 | 9328549614 | 10154313766 | `#EDBE98` | 1.0 |
+| `pip` | 82452837507677 | 232999862 | 89711929575333 | `#F5CDB0` | 0.85 |
+| `pizza_guy` | 4094289630 | 12701289276 | 95848089772705, 18612807700 | `#E0AC69` | 1.2 |
+| `principal` | 11871465972 | 5330985959 | 15280099803, 86095903432829 | `#A9714B` | 1.25 |
+| `red` | 18276582793 | 4158128641 | 6413944746, 10376960504 | `#F5CDB0` | 1.0 |
+| `remy` | 111535754004816 | 7718540287 | 139952763739095 | `#C68A5E` | 1.0 |
+| `rosa` | 6384205519 | 3890514537 | 112754742554681 | `#C68A5E` | 1.16 |
+| `santa` | 11468133809 | 116184411151787 | 115390884320053, 9343077757 | `#F2C6A8` | 1.2 |
+| `skye` | 119730475199863 | 8248059522 | 5645317235, 13395037201 | `#EDBE98` | 1.0 |
+| `teacher` | 126462784559736 | 6432414011 | 14921100234, 82104552249669 | `#E0AC86` | 1.2 |
+| `tess` | 15229554015 | 14206300236 | 74692916709346, 114139072462798 | `#F5CDB0` | 1.0 |
+| `theo` | 5526663942 | 9343030936 | 106533599599015, 106851539565182 | `#8D5A3B` | 1.0 |
+| `zoe` | 5758521776 | 7183105222 | 82563746282309 | `#F5CDB0` | 1.0 |
+
+All six body parts take the one skin hex in each row. Height is the R6 scale: 1.0 a kid, 1.1-1.25 a grown-up, 0.85 a small child. The accessories are hair and hats that survived on R6; count them after the model is built (above) instead of trusting the row.
+
+### 3. The face set
+
+Roblox moved its classic faces to 3D heads in March 2026 and the classic face ids are no longer reliable, so draw your own set. Python plus Pillow is enough.
+
+The 12-expression map in `town-story-engine` is not a set to take: `tools/classic_faces.py` builds it by downloading Roblox's own catalog face images (neutral is asset `144075659`). That is Roblox's art and our rule is to draw our own, so the expressions below are the spec instead.
+
+- 1024 x 1024 PNG, transparent, features inside the middle ~70% (that is roughly what the head shows). Eyes at 40-45% height, mouth at 62-68%.
+- Simple and readable wins: solid dot or oval eyes with a tiny highlight, strong brows, simple mouth lines. The expression comes from the brows and the mouth, because a blocky head has nothing else.
+- About 25-30 expressions: neutral, three talk shapes (only the mouth changes, for lip sync), blink, smile, grin, laugh, happy, smug, side-eye, bored, worried, sad, cry, angry, furious, shocked, scared, surprised, suspicious, determined, nervous, sleepy, evil, confused, embarrassed, love, dead. A male and a female variant.
+- Draw thick strokes as filled polygons, not wide lines: wide lines come out jagged. Check every face at phone size (about 96 px) before using it.
+- Make expressions bigger than life: tiny pupils for shock, huge eyes for love, a sweat drop, blush, a tear streak, sharp brows for a villain, heavy lids for tired.
+- Give each main character one face of its own that carries its attitude (a smug half smile, a permanent bored stare), not only the shared set.
+- Draw your own version of a kind of expression. Never a known meme image and never another creator's face.
+
+**Face dosing.** A calm talking face most of the time, with blinks, and mouth shapes switching every ~0.12 s on spoken lines. Shock at most about twice per video. Big expressions only at turning points. Characters near an event react 6-8 frames after it, head first, then body.
+
+**Showing them sharp in Studio:** see `render-bridge.md` section 6. The short version is a `SurfaceGui` on an invisible card 0.62 studs in front of the head, joined with a classic `Weld`, `PixelsPerStud` about 400, textures preloaded, one warm-up frame before the real render.
+
+### 4. The places
+
+**2 to 5 places, revisited from new angles.** Big stories return to the same place rather than opening a new one at every cut. Our measured vocabulary, in the order worth building:
+
+1. **Main road**: grey asphalt, double lane markings in white and yellow, sidewalks, a lamp post. The camera moves through it at ground level.
+2. **Detached house**: short lawn, fence, gate, two-storey house. This is the hero's place.
+3. **Brick store**: glass front, a sign, a door that closes. Built for the sale that gets cut in half.
+4. **Chain-link fence**: walks through the foreground as depth. The strongest single signal that a shot is framed rather than an overview.
+5. **Sports field with a scoreboard**: grass, lines, a board that reads a number. Built for the countdown.
+6. **Forest and waterfall**: water, trees, broken light. For quiet or for a disappearance.
+7. **Interiors**: kitchen with a microwave, bedroom, living room. Not needed in every episode.
+
+**Build places as code**, one builder function per kind (`build_street`, `build_room(kind)`), everything under one folder, runnable again. Put walls and solid buildings in a `Buildings` sub-folder, because the camera collision check only needs those; furniture and props go elsewhere.
+
+**Interiors are film sets with one open side**, no fourth wall, and the cameras stand on the open side. Real materials (wood planks, fabric, plaster), windows with light coming in by day or dark blue at night, one warm practical lamp, and a floor apron in front of the open side so wides do not show the void. Put invisible blockers in window openings or the camera check slips through them.
+
+**Export named anchors** for every spot a story uses (`cafe_front`, `bed`, `desk`, `door`, `seat1`), so the plan says "hero at bed_side" instead of coordinates.
+
+**Ground height comes from a downward raycast at the spot**, never one constant per place: roads sit lower than sidewalks, and characters placed with the sidewalk height float over the road.
+
+**Store models carry scripts.** Load them with `game:GetObjects("rbxassetid://...")`, then strip every `LuaSourceContainer`, `ClickDetector`, `ProximityPrompt`, `Sound`, `Remote*`, `Bindable*` and `Tool`, and anchor every part. One cafe model carried 50 scripts. Keep loaded models in `ServerStorage` and clone the pieces you need into the scene.
+
+Their own converter shows what an imported model is worth as a description of a place: one Creator Store playground arrived as 204 parts, 91 wedges and 30 unions, and the conversion skipped 65 parts and failed on 23 meshes, with every union collapsed to a bounding box (`assets/models/*/model.json`). A model file is not a reliable map of what the camera will see. Build the place in code.
+
+**Before placing cameras**, walk the camera path: trees, lamp posts, awnings, newspaper stands. Archive the pieces near the action into a folder (do not delete them) and put them back later, the way a film set hides what the lens would hit.
+
+### 5. Life in the place
+
+Every place has its people, doing what the place is for: customers in a queue and at tables, coworkers behind the counter, kids in the cafeteria, people at the bus stop. Stage them in depth (foreground, middle, background) so the base camera always sees some of them. A shop with nobody in it for 15 seconds reads as a dead set.
+
+Our measured floor is two or more people visible in at least 25% of shots (`formula.md`). The imported production target is 40-60% of the time. Different metrics: ours is the floor, theirs is the aim.
+
+Each of them loops the place's activity (eats, waits and looks around, carries, works); one or two come and go. They never cheer, dance or run into the lens. They react to the event together, head first, about 0.25 s after it and slightly staggered, then calm down during the punchline. Streets get walkers and one or two cars on top of the people who belong there.
+
+Crowds ("a thousand people") are clones of extras you already built, placed in rows or groups, switched between a few states on the beats: face, pose and a prop per state, all as a function of time. Around a hundred clones render fine.
+
+Story props are code too: build them in a dressing step per story, and attach hand props to the joints every frame after posing, because a joint change moves the limb at once.
+
+### 6. Light per mood, one preset per place
+
+| Mood | When | Starting values |
+| --- | --- | --- |
+| Day (the default) | normal life, comedy | ClockTime 13-15, Brightness ~3.5, sun high enough that streets are lit, ShadowSoftness ~0.3, light haze |
+| Golden hour | cosy, nostalgic, happy end | ClockTime ~17.5, warm ambient, sun from the side, more haze, warm tint |
+| Blue hour | calm, melancholy, before it happened | ClockTime ~18.8, cool ambient, warm windows and lamps |
+| Night | mystery, horror | ClockTime 0-2, low ambient, light only from lamps and windows, plus a soft fill near the camera |
+| Cold room | freezer, hospital | interior ambient, a cold lamp, and the same fill |
+| Warm interior | home, secrets | interior ambient, practical lamps as the key light |
+| Danger | the turn, the climax | red-orange practicals pulsing 1-2 Hz, higher contrast, or a full-frame red tint for 1-3 s |
+
+Our measured rule overrides the menu: daylight is the default (only 9 of 50 videos are dark), and dusk is for the turn only. Break that only if the user asks.
+
+**Faces must stay readable in every mood.** Real night light leaves faces almost black. The fix that worked: blue hour plus a `PointLight` (`Shadows = false`, Range ~16, Brightness ~1, slightly cool white) on an invisible part placed a few studs in front of each frame's camera, pointing at the subject. It lights what the camera sees and nothing else.
+
+A night room inside a place file whose outside is day shows the global daytime sky in its windows: cover them with dark panes, switch off the daylight spots, and keep shiny dark objects at `Reflectance` about 0.04, because a black ball at 0.22 mirrors the sky and reads as blue.
+
+Within the look, one colour world per place (warm red-orange, cold blue, green-gold), saturation 0.45-0.75 inside it. Neon is a look of its own; neon mixed with pastels reads shrill.
+
+### 7. Imported numbers we do not adopt
+
+- `town-story-engine` sets narration at about 4.3 words per second and plans "a new picture about every second". We measured 3.3-3.6 words per second and a median shot of 2.5 s. Ours are measured from 50 videos; theirs are engine defaults. Use ours.
+- It also caps shots at 3 s. Our cap is 4 s except the final hold, and our median is 2.5 s. Same direction, different number; `qa.md` holds the one we check.
+- Its script skill wants the first sentence at 12 words or fewer. Our hook is six words inside 1.9 s. Their number is a ceiling, ours is the target.
+- Its default video length is about 90 s, with 45-60 s for a first video. Our target is 62-68 s with a hard ceiling at 90 s.
+- It ships "one-word captions". Our measured spec is 1-2 words at 0.30 s per word. Neither repo fixes a caption position; `captions.md` does.
+
+---
+
+## Reference: the render bridge
+
+`references/render-bridge.md`
+
+## The render bridge: from an open place to a finished MP4
+
+Imported from `github.com/laSenu/roblox-in-this-town` (`references/pipeline.md`, `troubleshooting.md`, `characters_and_faces.md`, `world_and_light.md`) and condensed for use here. That repo is the production foundation: it knows how Studio breaks. Our numbers stay authoritative for anything editorial (shot length, caption rate, duration); this file is the technical path.
+
+Nothing here renders for you. The render runs on the user's own machine, in Roblox Studio, with the Studio window visible.
+
+### 1. What has to exist before the first frame
+
+- Roblox Studio, current version, with its built-in MCP server switched on: Assistant, the `...` menu, **Manage MCP Servers**, **Enable Studio as MCP server**. Roblox's guide: `create.roblox.com/docs/studio/mcp`. A green dot with a client count means it is live.
+- A place file saved under a clear name.
+- `StarterPlayer.AvatarJointUpgrade = Disabled`, set by hand once. Without it code poses do nothing at all, because the place uses AnimationConstraints.
+- Python 3.10+ and ffmpeg on PATH.
+
+### 2. Two ways in
+
+**Studio's own MCP server** exposes three tools: `list_roblox_studios`, `execute_luau` (with `datamodel_type: "Edit"`), and `screen_capture` (a JPEG of the viewport, optional `camera_position` and `look_at_position`). A chat client connected to it is fine for setup and one-off checks. Loops must not go through a chat: one tool call per frame costs a fortune.
+
+**A script client** is what renders. On Windows the server is `%LOCALAPPDATA%\Roblox\Versions\<version>\StudioMCP.exe`, JSON-RPC 2.0 over stdio, one JSON object per line:
+
+```python
+p = subprocess.Popen([mcp_path], stdin=PIPE, stdout=PIPE)
+rpc("initialize", {"protocolVersion": "2025-03-26", "capabilities": {},
+                   "clientInfo": {"name": "client", "version": "1"}})
+send({"jsonrpc": "2.0", "method": "notifications/initialized"})
+studios = rpc("tools/call", {"name": "list_roblox_studios", "arguments": {}})
+rpc("tools/call", {"name": "execute_luau",
+                   "arguments": {"code": "return 1+1", "datamodel_type": "Edit",
+                                 "studio_id": sid}})
+```
+
+- Pick the Studio window by the **place file name**, never "the first one": several windows may be open, and commands then go to the wrong one.
+- One process should own the connection. If several scripts need it, put a tiny local HTTP bridge in front.
+- A Luau error comes back as text with `isError`, not as an exception.
+
+### 3. The ordered sequence
+
+Run it once end to end on a two-sentence story before the first real video. It finds broken joints in minutes instead of mid-episode.
+
+| # | Step | Done when |
+| --- | --- | --- |
+| 1 | Connect, list studios, pick the one whose file name matches | `execute_luau("return 1+1")` returns 2 |
+| 2 | Load the Luau modules into `_G` with one command | every module returns a table |
+| 3 | Build or load the places for this story; strip scripts from any store model | stills of each place look like the place |
+| 4 | Build the cast and the face set; count accessories against what you asked for | cast sheet at phone size reads correctly |
+| 5 | Write the script, then the voice, then `words.json` (see `audio.md`) | words per second and longest pause reported |
+| 6 | Write `plan.json` for **place 1 only**: places, cast, shots, beats, post | plan resolver reports no unknown characters and no shot without a reason |
+| 7 | Pose `frame(t)` at every camera station and event; one stills sheet | you have looked at the sheet and fixed the framing |
+| 8 | Render place 1 as a background process, frames named by global index | frames on disk, no gaps |
+| 9 | Assemble place 1, look at it, get the user's yes | approved |
+| 10 | Plan, check and render the remaining places the same way | all frames on disk |
+| 11 | Assemble the full episode, burn captions, normalise loudness | `out/episode.mp4`, 1080x1920, 30 fps |
+| 12 | Run `scripts/check_episode.py` on the finished file | nothing fails |
+| 13 | Make the small phone copy and hand over the path | the user can watch it on their phone |
+
+**Everything is code and files.** Studio can crash (a "Device removed" graphics reset happens), and `_G` state is gone after a restart, so keep one command that reloads every module and rebuilds the places, cast and plan from files.
+
+**One frame function.** In Studio, `frame(t)` positions every character, sets animations, faces, poses, effects and light, and returns the camera. It must be a pure function of time: no state carried between frames.
+
+**The voice is the clock.** Script, then voice, then word times, then a plan whose events are anchored to words (`"vanishes#1"` is the first time the word is spoken, plus an offset), resolved to seconds. Every frame is then posed at time t. Never anchor an event to a fixed second you guessed.
+
+### 4. Rendering
+
+```python
+luau("settings().Rendering.EditQualityLevel = Enum.QualityLevel.Level21")   # "Automatic" drops detail on its own
+cam = luau(f"return frame({first_t})"); capture(cam)                       # warm-up: a swapped texture shows one capture late
+for i in range(i0, i1):
+    if exists(i): continue                                                 # resume and partial re-renders
+    cam = luau(f"return frame({i / fps:.4f})")                             # returns "cx,cy,cz,lx,ly,lz"
+    img = capture(cam)                                                     # retry up to 5 times; single captures fail
+finally:
+    luau("workspace.CurrentCamera.CameraType = Enum.CameraType.Fixed; "
+         "settings().Rendering.EditQualityLevel = Enum.QualityLevel.Automatic")
+```
+
+- **0.3 to 0.9 s per frame.** A 60-75 s video at 30 fps is 15 to 35 minutes. Run it in the background and wait; do not poll.
+- Many characters, neon parts and shadow-casting lamps slow it down. Give story lights `Shadows = false` unless the shadow matters.
+- The capture is the **viewport**, around 1067x949, so a 9:16 crop is only about 534 px wide before scaling to 1080. Frames come out slightly soft. A bigger Studio window, or a high-resolution device in Studio's device simulator, gives sharper frames.
+- Always set the camera back to `Fixed`. A camera left `Scriptable` is saved into the place and breaks the user's mouse look.
+
+### 5. Camera code that survives a turn
+
+```lua
+local function angles(d) return math.atan2(-d.X, -d.Z), math.asin(math.clamp(d.Y / d.Magnitude, -1, 1)) end
+local y1, p1 = angles(look1 - pos1); local y2, p2 = angles(look2 - pos2)
+local dy = ((y2 - y1 + math.pi) % (2 * math.pi)) - math.pi      -- shortest way round
+local yaw, pitch = y1 + dy * u, p1 + (p2 - p1) * u
+local dir = Vector3.new(-math.sin(yaw) * math.cos(pitch), math.sin(pitch), -math.cos(yaw) * math.cos(pitch))
+```
+
+Blend look directions as yaw and pitch angles, never as vectors: opposite vectors cancel and the view tips into the sky or the floor.
+
+Frame size from the vertical field of view: `distance = H / (2 tan(FOV / 2))`, with H the frame height in studs at the subject. Level camera height is eye height (about 4.65 for R6) minus 0.167 H, never below about 2.2. The 9:16 frame is 0.5625 of its height in width, which is why two-shots need the pair 2.5-3 studs apart to fit.
+
+### 6. Faces sharp in Studio
+
+Face decals render coarsely in close-ups. Show the face as an image on a `SurfaceGui` in front of the head:
+
+```lua
+local card = Instance.new("Part"); card.Size = Vector3.new(1.25, 1.25, 0.05)
+card.Transparency = 1; card.CanCollide = false; card.Massless = true
+local w = Instance.new("Weld"); w.Part0 = head; w.Part1 = card
+w.C0 = CFrame.new(0, 0, -0.62); w.Parent = card          -- a WeldConstraint shows as a green square
+card.Parent = head
+local g = Instance.new("SurfaceGui"); g.Face = Enum.NormalId.Front
+g.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud; g.PixelsPerStud = 400; g.Parent = card
+local im = Instance.new("ImageLabel"); im.BackgroundTransparency = 1
+im.Size = UDim2.fromScale(1, 1); im.Parent = g            -- im.Image = the face texture
+```
+
+Preload every face texture and render one warm-up frame, or the old face shows for a frame.
+
+### 7. Post effects: exactly one owner
+
+```lua
+local OURS = { MyCC = true, MyBloom = true, MySun = true }        -- the effects your light preset owns
+for _, root in ipairs({ game.Lighting, workspace.CurrentCamera }) do
+  for _, e in ipairs(root:GetDescendants()) do
+    if e:IsA("PostEffect") and (not OURS[e.Name] or e:IsA("DepthOfFieldEffect") or e:IsA("BlurEffect")) then
+      e.Enabled = false
+    end
+  end
+end
+```
+
+Keep exactly one Atmosphere. A leftover depth-of-field effect from an earlier tool made every character soft in one project, and depth of field also switches anti-aliasing off, which is why edges crawl.
+
+### 8. Assembly
+
+- Crop and scale each frame, draw captions per frame, pipe raw frames into ffmpeg: `x264`, `crf 16`, `yuv420p`, 30 fps. Mux the voice.
+- Captions: every spoken word exactly once and in sync. Assert it in code before rendering; break chunks at punctuation. Size, position and colour come from `captions.md`, not from the repo.
+- Loudness: `ffmpeg -i in.mp4 -c:v copy -af loudnorm=I=-15:TP=-1.5:LRA=11 -ar 48000 -c:a aac -b:a 192k out.mp4`.
+- Make a small phone copy (`crf 23-26`, under about 30 MB) so the user can watch it immediately.
+
+### 9. Quality report before showing anyone
+
+Measure on the finished file, not the plan: resolution and fps, first cut or strong motion by 1.5 s, median shot length, mean brightness, median saturation, single-frame flashes and unplanned jumps, loudness, true peak, silence. `scripts/check_episode.py` covers the list that matters here.
+
+Composition is worth measuring separately, every 0.5 s from the plan: pose the frame, project every visible head into the 9:16 crop, skip heads behind walls, and report people in frame, the biggest head as a share of frame height (close 30%+, medium close 18-30%, medium 10-18%, full 5-10%, wide under 5%), field of view and camera height. In the repo's own runs this was the measurement that explained why a technically clean video felt lifeless.
+
+### 10. Symptom to fix
+
+Condensed from the repo's troubleshooting reference. Everything here is a real failure that has already cost someone a render.
+
+#### Picture
+
+| You see | Fix |
+| --- | --- |
+| Characters near the camera soft, background sharp | a depth-of-field effect is on. Switch off every post effect your preset does not own, before every render |
+| Edges crawl or shimmer between frames | no depth of field (it disables anti-aliasing), and capture at edit quality level 21 |
+| Faces blocky, eyes like little steps | show the face on a SurfaceGui card, section 6 |
+| A glowing green square on every nose | the face card used a WeldConstraint. Use a classic Weld |
+| The whole picture slightly soft | the 9:16 crop is about 534 px wide. Bigger Studio window or a high-resolution device simulator |
+| Colours shrill | competing hues, not the saturation number. One colour world per place |
+| Colours doubled or odd | two colour corrections or two Atmospheres. Keep one of each |
+
+#### Camera
+
+| You see | Fix |
+| --- | --- |
+| Camera inside a tree, a wall or a person | station too close or on the wrong side. Check stills at every station; 12-14 studs for full shots |
+| Camera pulled close in front of leaves | tree crowns and lamp posts must not count as obstacles |
+| During a big turn the view swings into the sky or the floor | blend directions as angles, section 5 |
+| Long turns show parked cars and empty pavement | stay on the old framing and whip over in about 0.27 s, or turn in about 0.6 s |
+| Camera at foot height | a ground point was used as the camera position. Lift it to eye height |
+| Pans judder | mid-speed pure rotation. Travel with the subject, turn slowly (under about 4 degrees/s), or whip |
+| A room is filmed from outside through the window | the wanted side was behind a wall and the opening let the ray through. Invisible blockers in the openings |
+| A pillow or a chair fills half the frame | the camera stood inside furniture. Keep 1.2+ studs from props |
+| A two-shot shows an empty floor | the pair stands wider than the 9:16 frame. 2.5-3 studs apart |
+| A wide shot looks up from below the floor | the level-camera formula went negative. Never below about 2.2 studs |
+| The subject slides out of frame during a move | two stations on one subject at very different angles. Blend the look-at point, or cut |
+| The camera flies to the other side after a character turns | "front" and "three-quarter" are relative to where the character faces. Use a fixed position after a turn |
+| Two backs of heads, or the camera inside a crowd | stage the meeting for the camera: photo pose, over the shoulder, fixed position |
+| A seated character's head is cut off | framing heights assume standing people. Lower the camera |
+| A face turns away and the character looks faceless | keep look targets within about 35 degrees of the body direction |
+| A prop covers the face in three-quarter shots | put props on the side away from the cameras |
+| High wide shots show only tree crowns | archive street trees near the action for that shot, like a film set |
+| A giant thing does not look giant | bring it closer and film it from low, looking up |
+| The video feels lifeless and always one person | eye-level long-lens framing everywhere, and places without their people. Base camera is the player camera, every place gets its people |
+
+#### Characters
+
+| You see | Fix |
+| --- | --- |
+| A hat, hair or dress is missing | R6 silently drops layered clothing, "3.0" items and many newer hair items. Count accessories after building |
+| Hair hides the eyes, a moustache hides the mouth | check head portraits; draw glasses or a moustache into the face texture instead |
+| The hero reads as the wrong gender | on R6 only hair, face and colour tell. Short hair or a cap; the female face variant |
+| Poses do nothing | `StarterPlayer.AvatarJointUpgrade` is on. Disable it by hand |
+| Poses stick out sideways during walks | no arm poses during a walk; attach carried props to the torso; start the walk 0.2 s after a pose ends |
+| Old animations keep playing | stop foreign tracks every frame; reload tracks after rebuilding characters |
+| A character sinks into or floats over the floor | position by the feet and add hip height (about 3 studs). Ground height from a downward raycast at that spot, not one constant per place |
+| A character pops from sitting to standing | a state change inside a running shot. Cut on that moment |
+| A walker passes through the hero | check fixed lanes against the story marks |
+| Heads turn away after someone vanished | others still look at the vanished character. After a vanish, look at fixed points |
+| A character arrives in a new place still looking at the old one | reset look, pose and talking state when a character reappears or changes place |
+| A character smiles while screaming | one strong face for shouts, no talking mouth |
+
+#### Effects and text
+
+| You see | Fix |
+| --- | --- |
+| Bodies flicker during a vanish | never partial transparency on bodies. Blinks, a white Highlight, neon cubes |
+| Hair loses its front layer for a frame | same: no transparency on bodies |
+| The pixel burst is invisible | reset reused effect parts to opaque every frame; keep the body until the burst starts |
+| Stickers or floating text are missing | BillboardGuis do not appear in `screen_capture`. Use camera-facing parts with a SurfaceGui, or draw the overlay in assembly |
+| A sign's text is blank | the SurfaceGui faces the wall. Check the front face in a still |
+| Faces almost black at night | blue hour plus a fill light that follows the camera |
+| A night room shows a blue daytime sky in its windows | cover them with dark panes; keep dark objects at `Reflectance` about 0.04 |
+| Long words on a sign are cut off | `TextScaled` stops at 100 px. Lower `PixelsPerStud` |
+| Text or a prop appears far too early | the word anchor hit an earlier occurrence of a common word. Use `word#2`, `word#3` |
+
+#### Studio, MCP, Luau
+
+| You see | Fix |
+| --- | --- |
+| "Failed to parse command code" for a whole file | a `--` comment before `end` on the same line. Put comments at line ends |
+| "attempt to index function with ..." after an update | an older module stored a function where a table is expected. Overwrite non-table leftovers on load |
+| Commands go to the wrong Studio | several windows open. Select by place file name |
+| Everything is gone after a Studio restart | `_G` lives in memory. One command reloads all modules and rebuilds from files |
+| Studio crashed, "Device removed" | a graphics driver reset. Let the user press OK, never force-close, save often |
+| White or empty captures | the Studio window was covered or minimised. Keep it visible |
+| Every call times out while Studio looks fine | Studio has been covered for a while. Bring it to the front |
+| Mouse look stops working after a render | the camera stayed Scriptable. Set it back to Fixed |
+| A store model brought scripts | Creator Store models carry scripts (one cafe had 50). Strip every script, ClickDetector, ProximityPrompt, Sound and Remote |
+| Faces missing after a Studio update | Studio installs into a new version folder. Copy the face textures into the new one |
+| Catalog search returns HTTP 429 | rate limit. Wait, retry, search less at once |
+| Terrain pokes through roads | terrain snaps to 4-stud cells. Carve it under roads, or use parts only |
+| Lights blow out a room | fewer lamps, lower brightness. Check one still |
+| Rendering slows to 0.8+ s per frame | many characters, neon, shadow-casting lamps. `Shadows = false`, archive unused characters |
+
+#### Voice and captions
+
+| You see | Fix |
+| --- | --- |
+| Numbers take forever and captions show digits | digits in the script. Write numbers as words |
+| Captions drift from the voice | `words.json` does not belong to the voice file. Regenerate both together, and make assembly refuse mismatched pairs |
+| Video too quiet | normalise to about -15 LUFS in assembly |
+| The recording does not match the script | the speaker changed words. Edit the script to what was said and align again |
+
+### 11. Scope and licences
+
+This skill does not render anything and says so: the frames come from a Roblox Studio pipeline on the user's machine, with the Studio window visible. What is here is the sequence, the traps and the numbers.
+
+The imported material needs its licences checked before anything is redistributed. The production kit describes `laSenu/roblox-in-this-town` as MIT, but the repository page showed licence **"Other"** when this was written; the repo does carry a `LICENSE` file, so read it rather than trusting either summary. `town-story-engine` ships its own licence plus third-party assets with their own terms (sound effects from Kenney under CC0 and from BigSoundBank, textures and animations under Roblox's terms), listed in its `assets/sfx/LICENSES.md`. Copy procedure, not files, unless a licence clearly allows it.
+
+### 12. Imported numbers we do not adopt
+
+The repo's own editorial defaults are not ours, and ours are measured. Where they differ:
+
+- It plans a 74 s episode with 46 shots (median shot about 1.6 s) against our 26 shots in 65 s (median 2.4-2.7 s). Use its machinery, not its cadence.
+- It measures "share of time in shots of 3 s or longer" as a quality signal; our sample has a median shot of 2.5 s and no shot over about 8 s, so that metric does not transfer. `qa.md` holds the numbers we check.
+- It treats caption size, position and colour as pure style. We have a measured spec: 1-2 words, 0.30 s per word, bottom third, 340 px up. Ours wins by default; break it only if the user asks.
+- It suggests two or more people in frame "40-60% of the time" as a production target. Our measured floor is two or more people in at least 25% of shots. Different metrics, both useful: ours is the floor, theirs is the aim.
+
+---
+
+## Reference: QA
+
+`references/qa.md`
+
+## QA before you post
+
+Measure the finished file, not the plan. The script below runs every check in this table and prints the measured value next to the target.
+
+```bash
+python3 scripts/check_episode.py --video out/episode.mp4 \
+    --ass out/captions.ass --timings out/word-timings.json
+```
+
+It exits 0 when nothing fails and 1 when something does, so it can gate a render.
+
+### The checks
+
+| Check | Pass | How it is measured |
+| --- | --- | --- |
+| Duration | 62-68 s (hard ceiling 90 s) | `ffprobe` format duration |
+| Resolution | 1080x1920 | `ffprobe` stream size |
+| Frame rate | 30 | `ffprobe` |
+| Shots | 24-28 (26 in the template) | frame differences at 10 fps, RGB 32x18, cuts above a floor of 0.06 |
+| Median shot length | 2.4-2.7 s | median of the gaps between cuts |
+| Cuts per minute | 22-26 | cut count over duration |
+| First cut | 2.4-2.5 s | first detected cut |
+| First cut inside 4 s | yes | 82% of the sampled videos cut inside their first 4 s, 44% inside their first 2 s |
+| Longest shot | 4 s or less, except the final hold | max shot length |
+| Mean brightness | 110-150 of 255 | mean `YAVG` over the whole file, sampled at 160 px wide |
+| Loudness | -14 to -16 LUFS | `loudnorm` summary, integrated |
+| Hook | the first six words end at 1.9 s or earlier | word-timing JSON |
+| Caption cadence | 0.25-0.40 s per word (3.0-4.0 words/s) | median gap between consecutive word starts |
+| Words on screen | 1-2 | longest `Dialogue` event in the .ass |
+| First caption | at 0.0 s | first event start |
+| Overlapping captions | 0 | any event starting before the previous one ends |
+| Cuts on a word boundary | 90% or more within 0.12 s | every cut compared to the nearest word start or end |
+
+Two rows are informational and always pass: the cut detector's threshold, and the average caption coverage across the episode.
+
+### What the script cannot check, and you have to look at
+
+- **The words themselves.** OCR on white captions over bright daylight does not read reliably, which is why the research used audio. Compare the caption text against the script by eye on a few frames.
+- **Framing.** The hero must be big, sharp and readable by 1.5 s, head at 10-15% of the frame height. Take a stills sheet of every camera station, look at it, fix the framing, then render.
+- **The face and the camera.** No frame with the hero's face away from camera, no frame inside a tree, a wall or a person.
+- **Depth of field.** If the character is sharp against a sharp background there is no leftover effect. The rule is no DoF and no blur except motion blur on a fast move.
+- **Character consistency.** Compare three wide shots of the same character: same clothes, same colours.
+- **Life in the place.** Two or more people visible in at least 25% of the shots. A street with nobody in it is a dead town.
+- **Technical defects.** Step through the first 3 s frame by frame, and any shot with fast movement: no transparent bodies, no hair that disappears.
+- **Structure.** The last line has to close the opening sentence. No script check will catch a story that ends on a different sentence than it started.
+
+### Cut detection is a heuristic
+
+The checker compares consecutive frames at 10 fps on a 32x18 RGB copy and calls a cut when the difference clears a floor of 0.06 (or three times the median difference, whichever is higher), with at least 0.5 s between two cuts. Two shots from the same place, framed similarly, can slip under the floor, so treat the count as a floor rather than a census. Raise `--min-diff` if a fast camera move is being counted as a cut.
+
+For the same reason, the number of shots can read one or two low on a real episode. The teardown itself measured at 2 frames per second and noted the same limit: anything shorter than a second is invisible at that rate.
+
+### The numbers that matter most
+
+If you only check four things: duration 62-68 s, first cut at 2.5 s, six words inside 1.9 s, and 0.30 s per word. Those four are the difference between an episode in this format and a video that looks like it.
+
+---
+
+## Reference: the episode prompt
+
+`references/episode-prompt.md`
+
+## The episode prompt
+
+Paste this into a fresh chat with the agent, replacing THE RULE. It is a contract, not inspiration: the numbers are constraints, the outputs are fixed, and the first build stops for approval before the full render.
+
+The three things that keep a model on the formula instead of inventing its own rhythm:
+
+1. The numbers are written as hard constraints, not suggestions.
+2. The outputs are fixed (shot table, word timings, plan.json), so a vague plan cannot pass.
+3. There is a forced stop after the first place, which is what prevents a 30-minute render on a wrong plan.
+
+---
+
+```text
+You are producing ONE episode of a vertical (9:16) narrated Roblox story short in the
+"in this town" format, for TikTok / Shorts / Reels. Work with the toolkit that already
+exists in this project (read TOOLS.md first). Do not invent a new pipeline: use the
+existing place builders, cast, face set, camera, render loop, voice and assembly.
+
+Read references/formula.md, references/hooks.md, references/beat-sheet.md,
+references/captions.md and references/qa.md before writing anything.
+
+MEASURED BASELINE
+A frame-by-frame teardown of 50 real videos in this niche (22 accounts, 10,783 frames at
+2 per second) plus word-level audio from the top 10. Treat every number below as a hard
+constraint, not a suggestion.
+
+- Duration 62-68 s. (Top-10 median 76 s, the rest 112 s; length correlates negatively
+  with plays. Nothing over 90 s.)
+- 26 shots, each 2.4-2.7 s (measured median 2.5 s, p10 1.5, p90 4.0; no shot longer than
+  4 s except the final hold).
+- Cut rate 22-26 cuts per minute. Hard cuts only: no dissolve, no glitch, no zoom-blur
+  transition. One whip-pan at most, used as a transition.
+- First cut at 2.4-2.5 s; 82% of the sampled videos cut inside their first 4 s.
+- Hook: exactly 6 words inside the first 1.9 s, opening on "In this town", in the shape
+  "<universal rule about everybody> ... except me" or "<premise>, and here is the rule".
+  The hero must be big, sharp and readable by 1.5 s: medium distance, head 10-15% of the
+  frame height. Never open on an empty place, a dark frame, a tiny figure, an object, or
+  two close-ups in a row.
+- Captions: 1-2 words on screen, 0.30 s per word (3.3 words/s), white bold with a black
+  outline, bottom third, centred. Every spoken word appears exactly once. Cuts land on
+  caption word boundaries, never inside a word.
+- Daylight is the default (9 of 50 videos are dark). Bright saturated palette: blue sky,
+  green grass, orange brick, grey asphalt with white and yellow lane markings. Warm
+  low-sun dusk is allowed for the dramatic turn only.
+- 1-3 recurring characters per story, each with ONE distinguishing clothing item. Faces
+  are discrete state swaps (neutral / sad / smiling), not rigging: dot eyes, line mouth.
+  Crowds of 10+ only in street and field shots.
+- Town vocabulary, reused and never reinvented: main road with double lane markings and
+  sidewalks, detached houses with lawns and fences, brick storefront with a glass front,
+  chain-link fence, forest with a waterfall, sports field with a scoreboard, interiors
+  (kitchen with a microwave, bedroom, living room).
+- Camera: close-ups at eye level or slightly below, background still readable (no bokeh);
+  wides very low, at ground or water level; overhead / top-down at 60-90 degrees for
+  crowds; a foreground obstacle (chain-link fence, lamp post, a head at the frame edge)
+  in most shots; slow drift inside a shot, fast movement only as a transition.
+- Two or more people visible in at least 25% of the shots. Every place has its own people
+  doing what the place is for.
+
+STORY SHAPE
+Rule -> hero -> planted detail -> escalation -> a twist that flips the hook. Plant one
+detail in the first 15 s that pays off in the last 10 s. The last line must close the
+opening sentence.
+
+THE RULE (my idea, keep it, do not replace it):
+"In this town, everybody runs at six. Except me."
+
+WHAT TO OUTPUT - all of it, in one message, no questions back:
+1. The narration script, one line per shot: exactly the words spoken, no stage directions
+   inside the spoken text.
+2. A shot table: shot number, in and out in seconds, place, shot size, camera height and
+   angle, what happens, which character states change, and the caption words with their
+   start time at 0.30 s per word.
+3. Word timings as JSON for the whole episode:
+   [{"w": "word", "s": 0.00, "e": 0.30}, ...] at 0.30 s per word, with the last word of
+   each sentence held 0.15 s longer.
+4. plan.json for place 1 only, in the format the toolkit's plan resolver expects (word
+   anchors, beats per character, camera route).
+5. A one-line list of every asset this episode needs that does not exist yet.
+
+RULES OF WORK
+- Build and render place 1 only (the first 5-15 s). Take a stills sheet of every camera
+  station, look at it, fix the framing, then stop and show me.
+- One visible change per sentence. No random extras, no effects that serve nothing, no
+  character posing to the camera, no default animation loops where the character is meant
+  to act.
+- No depth of field and no blur effect anywhere. No flicker-prone effects. No copyrighted
+  music inside the file.
+- If a number above cannot be met (for example the voice lands at 3.0 words/s), report the
+  measured number instead of silently changing the plan.
+- One episode per fresh chat.
+```
+
+---
+
+After the first place is approved, the rest of the episode is the same loop: build the place, frame the camera, render, assemble, then run `scripts/check_episode.py` on the finished file and fix what fails.
+
+---
+
+## Script: `scripts/captions_ass.py`
+
+```python
+#!/usr/bin/env python3
+"""Word-timed ASS captions for "in this town" shorts.
+
+Input : a shot plan (JSON) with the spoken text of each shot.
+Output: a burn-ready .ass file (1-2 words per event, 0.30 s per word) and a
+        word-timing JSON in the same shape the research used:
+        [{"w": "word", "s": 0.00, "e": 0.30}, ...]
+
+Timing model, from the measured teardown:
+  - 0.30 s per word (3.33 words/s, inside the measured 3-4 words/s band)
+  - the last word of a sentence is held 0.15 s longer
+  - one or two words on screen at a time
+  - a group never crosses a sentence end
+  - every word appears exactly once, in order
+  - the first six words are the hook and land inside 1.9 s (measured), so the
+    hook is laid out separately and the 0.30 s grid starts after it
+
+Anchors
+  shot  (default) each shot's words start at that shot's in-point, so the
+        caption clock restarts at every cut. This is how the 65 s template in
+        assets/beat-sheet-65s.json is built.
+  flow  one continuous clock across the episode, ignoring shot starts. Use
+        this when you have the voice track and want captions to follow it.
+
+Overflow
+  A shot whose words do not fit its duration at 0.30 s/word is reported, and
+  by default its block is squeezed to end exactly on the cut so that no two
+  captions ever overlap and every cut still lands on a word boundary. The
+  real fix is the writing: trim a word or give the shot more time.
+  Use --no-fit-shots to leave the spill in place and see it.
+
+Usage
+  python3 scripts/captions_ass.py --plan assets/beat-sheet-65s.json \
+      --ass out/captions.ass --timings out/word-timings.json
+"""
+import argparse
+import json
+import re
+import sys
+
+SENT_END = re.compile(r"""[.!?]["')\]]*$""")
+
+STYLE = (
+    "Style: Cap,Arial Black,88,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,"
+    "-1,0,0,0,100,100,0,0,1,9,0,2,80,80,340,1"
+)
+HEADER = """[Script Info]
+ScriptType: v4.00+
+PlayResX: {w}
+PlayResY: {h}
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+{style}
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+"""
+
+
+def is_sentence_end(word):
+    return bool(SENT_END.search(word))
+
+
+def layout_block(words, t0, wps, hold, hook_n=0, hook_sec=0.0):
+    """Lay one shot's words on the clock starting at t0."""
+    out, t = [], t0
+    if hook_n and len(words) >= hook_n and hook_sec > 0:
+        step = hook_sec / float(hook_n)
+        for w in words[:hook_n]:
+            out.append({"w": w, "s": t, "e": t + step})
+            t += step
+        rest = words[hook_n:]
+    else:
+        rest = words
+    for w in rest:
+        dur = wps + (hold if is_sentence_end(w) else 0.0)
+        out.append({"w": w, "s": t, "e": t + dur})
+        t += dur
+    return out
+
+
+def squeeze(block, t0, dur, hook_n):
+    """Scale the part after the hook so the block ends exactly on the cut."""
+    head, tail = block[:hook_n], block[hook_n:]
+    if not tail:
+        return 1.0
+    base = head[-1]["e"] if head else t0
+    need = tail[-1]["e"] - base
+    avail = (t0 + dur) - base
+    if need <= 0 or avail <= 0:
+        return 1.0
+    k = avail / need
+    for w in tail:
+        w["s"] = base + (w["s"] - base) * k
+        w["e"] = base + (w["e"] - base) * k
+    return k
+
+
+def group(words):
+    """Split into on-screen groups: max two words, never across a sentence end."""
+    out, cur = [], []
+    for word in words:
+        cur.append(word)
+        if is_sentence_end(word["w"]) or len(cur) == 2:
+            out.append(cur)
+            cur = []
+    if cur:
+        out.append(cur)
+    return out
+
+
+def ass_time(t):
+    t = max(t, 0.0)
+    h = int(t // 3600)
+    m = int((t % 3600) // 60)
+    s = t - h * 3600 - m * 60
+    return "%d:%02d:%05.2f" % (h, m, s)
+
+
+def main():
+    ap = argparse.ArgumentParser(
+        description=__doc__,
+        formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--plan", required=True, help="shot plan JSON")
+    ap.add_argument("--ass", default="captions.ass", help="output .ass path")
+    ap.add_argument("--timings", default=None, help="output word-timing JSON path")
+    ap.add_argument("--anchor", choices=["shot", "flow"], default="shot")
+    ap.add_argument("--font", default="Arial Black",
+                    help="caption font (Arial Black ships on Windows; use Noto Sans "
+                         "or Impact where it is missing)")
+    ap.add_argument("--wps", type=float, default=0.30, help="seconds per word")
+    ap.add_argument("--hold", type=float, default=0.15,
+                    help="extra hold on the last word of a sentence")
+    ap.add_argument("--hook-sec", type=float, default=1.9,
+                    help="the first six words land inside this many seconds (0 disables)")
+    ap.add_argument("--fit-shots", dest="fit", action="store_true", default=True)
+    ap.add_argument("--no-fit-shots", dest="fit", action="store_false")
+    ap.add_argument("--fit-to", type=float, default=None,
+                    help="scale everything so the last word ends at this second")
+    args = ap.parse_args()
+
+    with open(args.plan) as fh:
+        plan = json.load(fh)
+    shots = plan["shots"]
+    width = plan.get("width", 1080)
+    height = plan.get("height", 1920)
+
+    hook_n = 6 if args.hook_sec and len(shots[0]["text"].split()) >= 6 else 0
+    warnings, notes = [], []
+
+    words = []
+    cursor = 0.0
+    for idx, shot in enumerate(shots):
+        text = shot["text"].split()
+        if not text:
+            continue
+        t0 = shot["start"] if args.anchor == "shot" else cursor
+        dur = shot["end"] - shot["start"]
+        block = layout_block(text, t0, args.wps, args.hold,
+                             hook_n if idx == 0 else 0, args.hook_sec)
+        if args.anchor == "shot" and args.fit:
+            over = block[-1]["e"] - shot["end"]
+            if over > 1e-6:
+                k = squeeze(block, t0, dur, hook_n if idx == 0 else 0)
+                notes.append(
+                    "shot %s: %d words in %.1fs overran by %.2fs -> squeezed to "
+                    "%.3fs per word (trim a word or lengthen the shot)"
+                    % (shot.get("n"), len(text), dur, over, args.wps * k))
+            elif block[-1]["e"] > shot["end"] + 0.001:
+                pass
+        words.extend(block)
+        cursor = block[-1]["e"]
+
+    if args.fit_to:
+        if args.anchor == "shot":
+            warnings.append("--fit-to with --anchor shot pulls words off their "
+                            "shot starts; use --anchor flow when the voice sets the clock")
+        span = max(w["e"] for w in words)
+        k = args.fit_to / span
+        for w in words:
+            w["s"] = w["s"] * k
+            w["e"] = w["e"] * k
+        notes.append("all times scaled by %.4f to end at %.2fs (%.3f s per word)"
+                     % (k, args.fit_to, args.wps * k))
+
+    for w in words:
+        w["s"], w["e"] = round(w["s"], 3), round(w["e"], 3)
+    words.sort(key=lambda w: w["s"])
+
+    groups = group(words)
+    for g in groups:
+        if len(g) > 2:
+            warnings.append("group longer than two words: %r" % [w["w"] for w in g])
+
+    # overlapping captions mean two events fight for the same frame
+    for a, b in zip(groups, groups[1:]):
+        if a[-1]["e"] > b[0]["s"] + 0.001:
+            warnings.append("caption overlap at %.2fs (%r / %r)"
+                            % (b[0]["s"], " ".join(w["w"] for w in a),
+                               " ".join(w["w"] for w in b)))
+
+    style = STYLE.replace("Arial Black", args.font, 1)
+    lines = [HEADER.format(w=width, h=height, style=style)]
+    for g in groups:
+        start, end = g[0]["s"], g[-1]["e"]
+        if end - start < 0.1:
+            end = start + 0.1
+        lines.append("Dialogue: 0,%s,%s,Cap,,0,0,0,,%s"
+                     % (ass_time(start), ass_time(end),
+                        " ".join(w["w"] for w in g)))
+    with open(args.ass, "w") as fh:
+        fh.write("\n".join(lines) + "\n")
+
+    if args.timings:
+        with open(args.timings, "w") as fh:
+            json.dump([{k: w[k] for k in ("w", "s", "e")} for w in words],
+                      fh, indent=1)
+
+    span = words[-1]["e"] - words[0]["s"]
+    print("words %d   groups %d   first %.2fs   last %.2fs"
+          % (len(words), len(groups), words[0]["s"], words[-1]["e"]))
+    print("grid %.2fs per word = %.2f words/s   (measured band 3.0-4.0 words/s)"
+          % (args.wps, 1.0 / args.wps))
+    print("on screen %.2f words/s counting the gaps between shots"
+          % (len(words) / span if span else 0))
+    if hook_n:
+        print("hook: first six words end at %.2fs (target <= 1.90s)"
+              % words[5]["e"])
+    for n in notes:
+        print("NOTE: " + n)
+    for w in warnings:
+        print("WARN: " + w)
+    print("wrote %s%s" % (args.ass, " and " + args.timings if args.timings else ""))
+
+
+if __name__ == "__main__":
+    main()
+```
+
+---
+
+## Script: `scripts/check_episode.py`
+
+```python
+#!/usr/bin/env python3
+"""Measure a finished "in this town" short against the numbers in the teardown.
+
+It measures the file, not the plan: duration, frame size, cut count and shot
+lengths, mean brightness, loudness, and (when you pass the caption files) the
+caption cadence, the words on screen, the hook timing, and whether the cuts
+land on word boundaries.
+
+Cut detection is a frame-difference heuristic, not a scene analyser: it
+compares consecutive RGB frames at 10 fps on a 32x18 copy. A cut between two
+shots from the same place can slip under the threshold, so treat the count as
+a floor and raise --min-diff if you get false cuts.
+
+Requires ffmpeg and ffprobe on PATH.
+
+Usage
+  python3 scripts/check_episode.py --video out/episode.mp4 \
+      --ass out/captions.ass --timings out/word-timings.json
+
+Exit code 0 when nothing FAILs, 1 when something does.
+"""
+import argparse
+import json
+import re
+import shutil
+import statistics
+import subprocess
+import sys
+
+PASS, WARN, FAIL = "PASS", "WARN", "FAIL"
+
+
+def run(cmd):
+    """Run a command, return the completed process (stdout and stderr as bytes)."""
+    return subprocess.run(cmd, capture_output=True)
+
+
+def need(tool):
+    if not shutil.which(tool):
+        sys.exit("missing %s on PATH" % tool)
+
+
+def probe(path):
+    raw = run(["ffprobe", "-v", "error", "-show_entries",
+               "format=duration:stream=codec_type,width,height,r_frame_rate",
+               "-of", "json", path]).stdout
+    data = json.loads(raw.decode())
+    info = {"duration": float(data["format"]["duration"])}
+    for s in data["streams"]:
+        if s["codec_type"] == "video" and "width" not in info:
+            info["width"], info["height"] = s["width"], s["height"]
+            num, _, den = s["r_frame_rate"].partition("/")
+            info["fps"] = float(num) / float(den or 1)
+        if s["codec_type"] == "audio":
+            info["audio"] = True
+    return info
+
+
+def frame_diffs(path, fps=10, w=32, h=18):
+    """Mean absolute frame-to-frame difference over RGB, 0-1, sampled at `fps`."""
+    data = run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-i", path, "-an",
+                "-vf", "scale=%d:%d,format=rgb24,fps=%d" % (w, h, fps),
+                "-f", "rawvideo", "-"]).stdout
+    n = w * h * 3
+    frames = [data[i:i + n] for i in range(0, len(data) - n + 1, n)]
+    out, prev = [], None
+    for idx, fr in enumerate(frames):
+        if prev is not None:
+            d = sum(abs(a - b) for a, b in zip(fr, prev)) / (n * 255.0)
+            out.append((idx / float(fps), d))
+        prev = fr
+    return out
+
+
+def find_cuts(diffs, min_diff, k, min_gap):
+    vals = [d for _, d in diffs]
+    med = statistics.median(vals) if vals else 0.0
+    thr = max(min_diff, k * med)
+    cuts = []
+    for t, d in diffs:
+        if d < thr:
+            continue
+        if cuts and t - cuts[-1][0] < min_gap:
+            if d > cuts[-1][1]:
+                cuts[-1] = (t, d)
+        else:
+            cuts.append((t, d))
+    return [t for t, _ in cuts], thr, med
+
+
+def brightness(path):
+    raw = run(["ffmpeg", "-hide_banner", "-i", path, "-vf",
+               "scale=160:-1,signalstats,metadata=print:key=lavfi.signalstats.YAVG",
+               "-f", "null", "-"]).stderr.decode(errors="replace")
+    vals = [float(v) for v in re.findall(r"YAVG=([0-9.]+)", raw)]
+    return sum(vals) / len(vals) if vals else None
+
+
+def loudness(path):
+    raw = run(["ffmpeg", "-hide_banner", "-i", path, "-af",
+               "loudnorm=print_format=summary", "-f", "null", "-"]).stderr.decode(errors="replace")
+    m = re.search(r"Input Integrated:\s*(-?[0-9.]+)\s*LUFS", raw)
+    return float(m.group(1)) if m else None
+
+
+def clock(s):
+    h, m, sec = s.strip().split(":")
+    return int(h) * 3600 + int(m) * 60 + float(sec)
+
+
+def read_ass(path):
+    events = []
+    with open(path, errors="replace") as fh:
+        for line in fh:
+            if not line.startswith("Dialogue:"):
+                continue
+            parts = line.split(",", 9)
+            if len(parts) < 10:
+                continue
+            events.append({"start": clock(parts[1]), "end": clock(parts[2]),
+                           "text": parts[9].strip()})
+    return events
+
+
+def verdict(value, lo, hi):
+    if value is None:
+        return WARN
+    if value < lo or value > hi:
+        return FAIL
+    return PASS
+
+
+def main():
+    ap = argparse.ArgumentParser(
+        description=__doc__,
+        formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--video", required=True)
+    ap.add_argument("--ass", default=None, help="the burned caption file")
+    ap.add_argument("--timings", default=None, help="word-timings JSON from captions_ass.py")
+    ap.add_argument("--min-diff", type=float, default=0.06,
+                    help="frame-difference floor for a cut (0-1, default 0.06)")
+    ap.add_argument("--gap", type=float, default=0.5,
+                    help="minimum seconds between two cuts (default 0.5)")
+    ap.add_argument("--json", dest="json_out", default=None)
+    args = ap.parse_args()
+
+    need("ffmpeg")
+    need("ffprobe")
+
+    info = probe(args.video)
+    diffs = frame_diffs(args.video)
+    cut_times, thr, med = find_cuts(diffs, args.min_diff, 3.0, args.gap)
+    shot_len = [b - a for a, b in zip([0.0] + cut_times,
+                                      cut_times + [info["duration"]])]
+    rows = []
+
+    def add(name, measured, status, target):
+        rows.append((name, measured, status, target))
+
+    dur = info["duration"]
+    add("duration", "%.1fs" % dur, verdict(dur, 62, 90),
+        "62-68s target, hard ceiling 90s")
+    add("resolution", "%dx%d" % (info["width"], info["height"]),
+        PASS if (info["width"], info["height"]) == (1080, 1920) else FAIL,
+        "1080x1920")
+    add("frame rate", "%.2f" % info.get("fps", 0),
+        PASS if abs(info.get("fps", 0) - 30) < 0.5 else WARN, "30")
+    add("shots detected", "%d" % len(shot_len),
+        PASS if 24 <= len(shot_len) <= 28 else WARN,
+        "24-28 (26 in the template)")
+    med_shot = statistics.median(shot_len)
+    add("median shot length", "%.2fs" % med_shot, verdict(med_shot, 2.3, 2.8),
+        "2.4-2.7s")
+    rate = len(cut_times) / (dur / 60.0)
+    add("cuts per minute", "%.1f" % rate, verdict(rate, 21, 27), "22-26")
+    first = cut_times[0] if cut_times else None
+    add("first cut", "%.2fs" % first if first else "none",
+        verdict(first, 2.2, 2.9), "2.4-2.5s")
+    early = first is not None and first <= 4.0
+    add("first cut inside 4s", "yes (%.2fs)" % first if early else "no",
+        PASS if early else FAIL, "82% of the sample cut inside 4s, 44% inside 2s")
+    add("longest shot", "%.2fs" % max(shot_len),
+        PASS if max(shot_len) <= 4.0 else WARN, "<=4s except the final hold")
+    add("cut detector", "floor %.2f, used %.2f (median frame diff %.3f)"
+        % (args.min_diff, thr, med), PASS, "raise --min-diff if false cuts appear")
+
+    bright = brightness(args.video)
+    add("mean brightness", "%.0f/255" % bright if bright else "n/a",
+        verdict(bright, 110, 150), "110-150 of 255")
+    if info.get("audio"):
+        loud = loudness(args.video)
+        add("loudness", "%.1f LUFS" % loud if loud is not None else "n/a",
+            verdict(loud, -16.5, -13.5), "-14 to -16 LUFS")
+    else:
+        add("loudness", "no audio stream", WARN, "-14 to -16 LUFS")
+
+    boundaries = []
+    if args.timings:
+        with open(args.timings) as fh:
+            timings = json.load(fh)
+        boundaries = [t for w in timings for t in (w["s"], w["e"])]
+        if len(timings) >= 6:
+            hook = timings[5]["e"]
+            add("hook", "6 words end %.2fs" % hook,
+                PASS if hook <= 1.95 else FAIL, "first 6 words inside 1.9s")
+        gaps = [b["s"] - a["s"] for a, b in zip(timings, timings[1:])
+                if 0 < b["s"] - a["s"] <= 0.6]
+        if gaps:
+            cad = statistics.median(gaps)
+            add("caption cadence", "%.2fs per word (%.2f words/s)" % (cad, 1 / cad),
+                verdict(cad, 0.25, 0.40), "0.30s per word, 3.0-4.0 words/s")
+        span = timings[-1]["e"] - timings[0]["s"]
+        add("caption coverage", "%d words in %.1fs = %.2f words/s on average"
+            % (len(timings), span, len(timings) / span if span else 0),
+            PASS, "info only: silent beats lower this, the cadence is the target")
+    if args.ass:
+        events = read_ass(args.ass)
+        if events:
+            if not boundaries:
+                boundaries = [t for e in events for t in (e["start"], e["end"])]
+            mx = max(len(e["text"].split()) for e in events)
+            add("words on screen", "max %d" % mx, PASS if mx <= 2 else FAIL, "1-2")
+            add("first caption", "%.2fs" % events[0]["start"],
+                PASS if events[0]["start"] <= 0.1 else WARN, "starts at 0.0s")
+            overlap = sum(1 for a, b in zip(events, events[1:])
+                          if a["end"] > b["start"] + 0.001)
+            add("overlapping captions", "%d" % overlap,
+                PASS if overlap == 0 else FAIL, "0")
+    if boundaries and cut_times:
+        tol = 0.12
+        on = [c for c in cut_times if min(abs(c - b) for b in boundaries) <= tol]
+        pct = 100.0 * len(on) / len(cut_times)
+        add("cuts on a word boundary", "%.0f%% (%.2fs tolerance)" % (pct, tol),
+            PASS if pct >= 90 else (WARN if pct >= 70 else FAIL), ">=90%")
+
+    width = max(len(r[0]) for r in rows)
+    print("%-*s  %-46s  %-4s  %s" % (width, "check", "measured", "", "target"))
+    print("-" * (width + 80))
+    for name, measured, status, target in rows:
+        print("%-*s  %-46s  %-4s  %s" % (width, name, measured, status, target))
+    fails = [r for r in rows if r[2] == FAIL]
+    warns = [r for r in rows if r[2] == WARN]
+    print("\n%d checks: %d pass, %d warn, %d fail"
+          % (len(rows), len(rows) - len(fails) - len(warns), len(warns), len(fails)))
+    if args.json_out:
+        with open(args.json_out, "w") as fh:
+            json.dump({"video": args.video,
+                       "rows": [{"check": n, "measured": m, "status": s,
+                                 "target": t} for n, m, s, t in rows],
+                       "cut_times": cut_times}, fh, indent=1)
+    return 1 if fails else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+```
+
+---
+
+## Asset: `assets/beat-sheet-65s.json`
+
+```json
+{
+  "title": "In this town, everybody runs at six. Except me.",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "duration": 65.0,
+  "shots": [
+    {"n": 1, "start": 0.0, "end": 2.5, "place": "Main street", "camera": "wide, ground level, low angle", "action": "the whole town runs past him while he stands still", "text": "Everybody runs at six. Except me."},
+    {"n": 2, "start": 2.5, "end": 4.9, "place": "Main street", "camera": "close-up on his legs, ground level", "action": "he tries to move his leg, it does not move", "text": "I tried to run. My legs said no."},
+    {"n": 3, "start": 4.9, "end": 7.3, "place": "His house", "camera": "medium, sitting on the chain-link fence, house behind", "action": "he watches the town from on top of the fence", "text": "So every evening I sit on the fence."},
+    {"n": 4, "start": 7.3, "end": 9.7, "place": "His house", "camera": "wide, low, gate in the foreground", "action": "the whole town runs past his gate", "text": "The whole town runs past my gate."},
+    {"n": 5, "start": 9.7, "end": 12.1, "place": "His house", "camera": "medium, mother and dog running past, she does not look", "action": "his mother runs by with the dog and does not look at him", "text": "Mom runs by with our dog, not looking."},
+    {"n": 6, "start": 12.1, "end": 14.5, "place": "Brick store", "camera": "medium, lamp post in the foreground", "action": "the baker shuts the shop in the middle of a sale", "text": "The baker slams his shop shut mid-sale."},
+    {"n": 7, "start": 14.5, "end": 16.9, "place": "Sports field", "camera": "wide, the scoreboard drops to zero", "action": "the field empties in a second", "text": "The scoreboard hits zero. The field empties."},
+    {"n": 8, "start": 16.9, "end": 19.3, "place": "Sports field", "camera": "wide, low, grass level", "action": "one kid stays standing on the grass", "text": "Every night one kid stays on the grass."},
+    {"n": 9, "start": 19.3, "end": 21.7, "place": "Sports field", "camera": "medium close, through the chain-link fence", "action": "the kid looks at him and waves", "text": "He can't run either. He just waves."},
+    {"n": 10, "start": 21.7, "end": 24.1, "place": "Main street", "camera": "wide, empty street, low sun", "action": "6:01 and there is nobody in the street", "text": "At six-oh-one the street goes quiet."},
+    {"n": 11, "start": 24.1, "end": 26.5, "place": "Main street", "camera": "wide, something appears at the end of the street, long shadow", "action": "a shape walks down the middle of the road", "text": "Then something walks down the main road."},
+    {"n": 12, "start": 26.5, "end": 28.9, "place": "Main street", "camera": "close-up, no face", "action": "tall, slow, no face at all", "text": "Tall. Slow. It has no face at all."},
+    {"n": 13, "start": 28.9, "end": 31.6, "place": "Brick store", "camera": "medium, it walks along the closed doors and stops at each", "action": "it stops at every locked door", "text": "It stops at every door that is locked."},
+    {"n": 14, "start": 31.6, "end": 34.0, "place": "Main street", "camera": "medium, behind someone running", "action": "it follows only the people who run", "text": "It only follows the people who run."},
+    {"n": 15, "start": 34.0, "end": 36.7, "place": "His house", "camera": "wide, low, the gate opens", "action": "the hero opens the gate and walks out", "text": "So I opened my gate and walked out."},
+    {"n": 16, "start": 36.7, "end": 39.1, "place": "Main street", "camera": "close-up, it turns toward him", "action": "it stops and looks right at him", "text": "It stopped. It looked right at me."},
+    {"n": 17, "start": 39.1, "end": 41.5, "place": "Main street", "camera": "medium, walking behind him, slow drift", "action": "it turns and follows him home", "text": "Then it turned and followed me home."},
+    {"n": 18, "start": 41.5, "end": 44.2, "place": "His house", "camera": "medium, both on the porch, warm light", "action": "it sits down next to him", "text": "I sat on the porch. It sat too."},
+    {"n": 19, "start": 44.2, "end": 46.6, "place": "His house", "camera": "medium close, mother standing at the gate", "action": "she sees it and freezes", "text": "Mom came back at seven. She froze."},
+    {"n": 20, "start": 46.6, "end": 49.3, "place": "His house", "camera": "close-up, the dog licks its hand", "action": "the dog licks its hand and it does not move", "text": "The dog licked its hand. It didn't move."},
+    {"n": 21, "start": 49.3, "end": 52.0, "place": "Main street", "camera": "overhead at 75 degrees, the street full of people standing", "action": "the whole town stands still and waits", "text": "Next evening nobody in town ran at six."},
+    {"n": 22, "start": 52.0, "end": 54.7, "place": "Brick store", "camera": "medium, the crowd standing in the middle of the street", "action": "they stand in the street and wait", "text": "They stood on the street and just waited."},
+    {"n": 23, "start": 54.7, "end": 57.1, "place": "Main street", "camera": "wide, the two of them walking out together at 6:01", "action": "it walks out with him", "text": "At six-oh-one it walked out with me."},
+    {"n": 24, "start": 57.1, "end": 59.8, "place": "Sports field", "camera": "overhead, everyone running at seven", "action": "the rule has changed, the town runs at seven", "text": "Now the town runs at seven. With it."},
+    {"n": 25, "start": 59.8, "end": 62.5, "place": "Main street", "camera": "medium, he walks alone while people pass him", "action": "he is the only one still walking", "text": "And I'm the only one who still walks."},
+    {"n": 26, "start": 62.5, "end": 65.0, "place": "Main street", "camera": "close-up on his face, neutral to smiling (state swap)", "action": "his face swaps from neutral to smiling", "text": "Except me. Still except me."}
+  ]
+}
+```
