@@ -41,6 +41,9 @@ All paths are under `references/`.
 | Studio: MCP, render loop, known faults | `render-bridge.md` |
 | the check before posting | `qa.md` |
 | a fresh chat for a new episode | `episode-prompt.md` |
+| what the study measured, what it withdrew, and what it cannot tell us | `research.md` |
+
+The study itself sits in `research/` at the root of this repository: the final PDF, the 29-row CSV and two frame montages. `references/research.md` summarises them, names the claims they withdrew, and cites each file by path.
 
 Scripts: `captions_ass.py` (plan in, word-timed `.ass` out), `check_episode.py` (measure a finished MP4), `bundle.py` (rebuild the single-file version).
 

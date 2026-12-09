@@ -25,6 +25,7 @@ ORDER = [
     ("references/render-bridge.md", "Reference: the Blender render bridge"),
     ("references/qa.md", "Reference: QA"),
     ("references/episode-prompt.md", "Reference: the episode prompt"),
+    ("references/research.md", "Reference: the research"),
 ]
 
 TEXT_ASSETS = ["beat-sheet-65s.json"]
@@ -72,6 +73,21 @@ before you plan a render, and read paths in the text as relative to `SKILL.md`.
         with open(os.path.join(root, "assets", name)) as fh:
             body = fh.read().strip()
         parts.append("---\n\n## Asset: `assets/%s`\n\n```json\n%s\n```" % (name, body))
+
+    parts.append("""
+---
+
+## Not bundled: the research files
+
+These live in `research/` in the folder, not in this file:
+
+- `research/partD_full_sample_analysis.pdf` the final study
+- `research/full_sample.csv` the 29 rows behind it
+- `research/partB_low_view_group.pdf` and `research/partC_shots_and_frames.pdf` earlier passes, superseded
+- `research/montage_winners_30s.jpg` and `research/montage_low_view_30s.jpg` frame montages, 2 frames per second
+
+`references/research.md` summarises them and cites them by path.
+""".strip())
 
     cast = sorted(os.listdir(os.path.join(root, "assets", "avatars_classic")))
     listing = "\n".join(

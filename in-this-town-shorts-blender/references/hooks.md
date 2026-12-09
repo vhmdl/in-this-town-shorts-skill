@@ -2,6 +2,8 @@
 
 Every hook number in this file comes from the 50-video winners corpus, not from a reading of the ten biggest.
 
+**Both groups are classified now.** The 45 below are the winners. A 19-video low-view set from the same trend was classified the same way (17 usable, two silent), and its split sits under the winners' table. Hook type does not separate the two groups. `research.md` carries the study and its limits.
+
 **What was captured.** 48 hook captures came back from the corpus, cut as the first 6.3 s of each video. 45 are usable and classified below. Three of the 48 are not usable: two captured only the words "In this town" inside the window because the voice starts late, and one came back garbled, most likely music or a different mix. A fourth video never loaded, so it has no file at all. Those four are excluded from every share below, and the shares are out of 45.
 
 **How the lines were read.** The ten opening lines quoted further down are transcribed from the audio with a local speech-to-text pass (faster-whisper, small model, word-level timings). They are not read from the caption overlay: OCR on white captions over bright daylight produced unusable text, which is why the audio route was used.
@@ -19,11 +21,34 @@ Every hook number in this file comes from the 50-video winners corpus, not from 
 
 Inside the premise group, 5 of the 34 open on a "see that guy?" cutaway, and 2 state a twist in the hook itself ("here's the catch", "three rules").
 
+## The same classification on the low-view group
+
+Nineteen videos, 5,510 to 39,700 plays, same trend, same window, same reader.
+
+| Hook type | Winners, of 45 | Low-view, of 17 |
+| --- | --- | --- |
+| Premise, the rule of the world | 34 (76%) | 12 (71%) |
+| Rule plus exception | 8 (18%) | 0 |
+| Meta: the episode is about the trend | 3 (7%) | 0 |
+| In-scene dialogue: opens inside a scene, no intro line | 0 | 4 (24%) |
+| List or countdown ("3 ...") | 0 | 1 (6%) |
+| Question / direct call to action | 0 | 0 |
+
+Two of the 19 are silent inside the window, so they have no hook class and the shares are out of 17.
+
+**The hook is not what separates them.** The premise family is the majority in both groups, 76% against 71%. A low-view video in this trend opens the way a winner does about three times in four. Do not treat the hook as the lever: whatever separates the groups lives after it.
+
+**Two types exist in the trend that no winner used: in-scene dialogue and the list or countdown.** Four of the 17 low-view videos open inside a scene with no intro line, and one opens on a list. They are the other vocabulary: instead of stating a rule of the world, they drop the viewer into a scene. None of the 45 winners did either. That is a stronger statement than "rare": the winners' vocabulary does not contain them.
+
+**"In this town" or "In my town" spoken inside the first 6 s: 45 of 45 winners against 0 of 17 low-view.** It is the widest gap in the study and it is **confounded**: the low-view videos were collected by searching video descriptions, not by listening to narration, so the selection can produce that zero on its own. Keep the caveat attached to the number and do not read it as a cause.
+
 ## The rule the data supports
 
 **The winning hook states the town's rule in one sentence.** Not a question, not a promise, not an address to the viewer: a rule of this world, spoken as fact, with the story left to prove it. 42 of the 45 are exactly that (the 8 rule-plus-exception and the 34 premise hooks); the other 3 are episodes about the trend itself, which is a different thing and not a shape to copy for a story.
 
-Question, countdown and direct-address hooks are not merely weak in this sample. They are **absent: zero of 45**. Do not reach for one because it feels like a stronger opener. Nothing in this corpus supports it, and the two shapes that do appear are already an overwhelming majority.
+Question, countdown and direct-address hooks are not merely weak in this sample. They are **absent: zero of 45**. Do not reach for one because it feels like a stronger opener. Nothing in the winners' corpus supports it, and the two shapes that do appear are already an overwhelming majority.
+
+The low-view set shows what those types look like in practice: one list or countdown, four in-scene dialogue openings, no questions. So they are not unthinkable in this trend, they are simply not what a winner does with it.
 
 ## The ten transcribed lines
 
@@ -85,6 +110,8 @@ From the four transcribed videos:
 
 ## Rules for writing the hook
 
+The craft rules below are craft, not findings. The frame-element inventory in `research.md` found no element that separates winners from low-view videos, so nothing here is a measured winner trait. Keep them because they serve the format, and do not claim the study proved them.
+
 - Exactly six words inside the first 1.9 s, opening on "In this town".
 - The second half of the sentence carries the town's rule, and in about one hook in five the narrator's exception rides along with it. Write the rule first; add the exception only if the story needs a narrator inside it.
 - Say the whole premise out loud in one breath. If it needs a comma to survive, cut a word.
@@ -93,6 +120,7 @@ From the four transcribed videos:
 
 ## What the corpus cannot tell us
 
-- **It is winners only.** 50 videos from accounts that worked, with no losers to compare against. So "zero of 45" says no winning video in this corpus opened with a question, a countdown or a direct call to action. It cannot say that such a hook would fail, because nothing here failed. The safe reading is the one this file takes: stay inside the measured vocabulary, and do not treat absence as permission.
+- **The winners' corpus has no losers in it.** 50 videos from accounts that worked. So "zero of 45" says no winning video opened with a question, a countdown or a direct call to action. The low-view group answers part of that: it shows the types that do appear when a video does not work, and it is why in-scene dialogue and the list or countdown are named above. It does not turn "zero of 45" into a rule, because a low-view video is not a controlled failure: the group was assembled after the outcome and is 19 videos deep.
+- **The "In this town" gap is confounded by how the low-view group was collected** (by description text, not by listening to the audio), so the 45-against-0 line is a description of two sets, not an experiment.
 - **Three hook types have no examples.** With zero occurrences there is nothing to imitate, no length, no phrasing, no timing. That is a reason not to invent one, not a reason to guess at how it would go.
 - **Four videos contributed nothing to the split**, for the reasons at the top. Their hooks are unknown, not empty.

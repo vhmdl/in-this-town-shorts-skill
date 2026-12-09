@@ -2,21 +2,20 @@
 
 Generated 2026-12-09. Sizes are bytes on disk. `in-this-town-skill/` is the whole tree.
 
-
-## Top level: 3 files, 236.1 KB
+## Top level: 3 files, 263.2 KB
 
 | file | bytes | size |
 | --- | --- | --- |
 | `README.md` | 5169 | 5.0 KB |
-| `in-this-town-shorts-blender.md` | 122671 | 119.8 KB |
-| `in-this-town-shorts.md` | 113885 | 111.2 KB |
+| `in-this-town-shorts-blender.md` | 136592 | 133.4 KB |
+| `in-this-town-shorts.md` | 127806 | 124.8 KB |
 
-## Roblox edition: 15 files, 117.0 KB
+## Roblox edition: 16 files, 130.6 KB
 
 | file | bytes | size |
 | --- | --- | --- |
 | `in-this-town-shorts/README_AR.md` | 3958 | 3.9 KB |
-| `in-this-town-shorts/SKILL.md` | 3286 | 3.2 KB |
+| `in-this-town-shorts/SKILL.md` | 3603 | 3.5 KB |
 | `in-this-town-shorts/assets/beat-sheet-65s.json` | 5793 | 5.7 KB |
 | `in-this-town-shorts/references/audio.md` | 6689 | 6.5 KB |
 | `in-this-town-shorts/references/beat-sheet.md` | 7887 | 7.7 KB |
@@ -24,21 +23,20 @@ Generated 2026-12-09. Sizes are bytes on disk. `in-this-town-skill/` is the whol
 | `in-this-town-shorts/references/cast-and-places.md` | 17424 | 17.0 KB |
 | `in-this-town-shorts/references/episode-prompt.md` | 5559 | 5.4 KB |
 | `in-this-town-shorts/references/formula.md` | 8813 | 8.6 KB |
-| `in-this-town-shorts/references/hooks.md` | 8510 | 8.3 KB |
+| `in-this-town-shorts/references/hooks.md` | 11357 | 11.1 KB |
 | `in-this-town-shorts/references/qa.md` | 4032 | 3.9 KB |
 | `in-this-town-shorts/references/render-bridge.md` | 19940 | 19.5 KB |
-| `in-this-town-shorts/scripts/bundle.py` | 2998 | 2.9 KB |
+| `in-this-town-shorts/references/research.md` | 10187 | 9.9 KB |
+| `in-this-town-shorts/scripts/bundle.py` | 3590 | 3.5 KB |
 | `in-this-town-shorts/scripts/captions_ass.py` | 9088 | 8.9 KB |
 | `in-this-town-shorts/scripts/check_episode.py` | 10289 | 10.0 KB |
 
-## Blender edition: 204 files, 63.2 MB
+## Blender edition: 205 files, 63.2 MB
 
 | file | bytes | size |
 | --- | --- | --- |
 | `in-this-town-shorts-blender/README_AR.md` | 4919 | 4.8 KB |
-| `in-this-town-shorts-blender/SKILL.md` | 8528 | 8.3 KB |
-| `in-this-town-shorts-blender/assets/beat-sheet-65s.json` | 5793 | 5.7 KB |
-| `in-this-town-shorts-blender/assets/cast_lineup.jpg` | 152710 | 149.1 KB |
+| `in-this-town-shorts-blender/SKILL.md` | 8845 | 8.6 KB |
 | `in-this-town-shorts-blender/assets/avatars_classic/ben/acc_119537025570923.png` | 46955 | 45.9 KB |
 | `in-this-town-shorts-blender/assets/avatars_classic/ben/avatar.json` | 423958 | 414.0 KB |
 | `in-this-town-shorts-blender/assets/avatars_classic/ben/body.png` | 137502 | 134.3 KB |
@@ -184,74 +182,88 @@ Generated 2026-12-09. Sizes are bytes on disk. `in-this-town-skill/` is the whol
 | `in-this-town-shorts-blender/assets/avatars_classic/zoe/avatar.json` | 989403 | 966.2 KB |
 | `in-this-town-shorts-blender/assets/avatars_classic/zoe/body.png` | 1453076 | 1.4 MB |
 | `in-this-town-shorts-blender/assets/avatars_classic/zoe/face.png` | 5185 | 5.1 KB |
-| `in-this-town-shorts-blender/assets/recipes/ben.json` | 385 | 385 B |
-| `in-this-town-shorts-blender/assets/recipes/dad.json` | 372 | 372 B |
-| `in-this-town-shorts-blender/assets/recipes/dad_rain.json` | 394 | 394 B |
-| `in-this-town-shorts-blender/assets/recipes/dex.json` | 384 | 384 B |
-| `in-this-town-shorts-blender/assets/recipes/doctor.json` | 381 | 381 B |
-| `in-this-town-shorts-blender/assets/recipes/doctor_suit.json` | 406 | 406 B |
-| `in-this-town-shorts-blender/assets/recipes/fogg.json` | 424 | 424 B |
-| `in-this-town-shorts-blender/assets/recipes/gary.json` | 456 | 456 B |
-| `in-this-town-shorts-blender/assets/recipes/grandma.json` | 419 | 419 B |
-| `in-this-town-shorts-blender/assets/recipes/holly.json` | 407 | 407 B |
-| `in-this-town-shorts-blender/assets/recipes/ivy.json` | 389 | 389 B |
-| `in-this-town-shorts-blender/assets/recipes/jax.json` | 386 | 386 B |
-| `in-this-town-shorts-blender/assets/recipes/kai.json` | 384 | 384 B |
-| `in-this-town-shorts-blender/assets/recipes/lily.json` | 392 | 392 B |
-| `in-this-town-shorts-blender/assets/recipes/lunchlady.json` | 397 | 397 B |
-| `in-this-town-shorts-blender/assets/recipes/mayor.json` | 384 | 384 B |
-| `in-this-town-shorts-blender/assets/recipes/mia.json` | 387 | 387 B |
-| `in-this-town-shorts-blender/assets/recipes/milo.json` | 382 | 382 B |
-| `in-this-town-shorts-blender/assets/recipes/mom.json` | 376 | 376 B |
-| `in-this-town-shorts-blender/assets/recipes/mrsclaus.json` | 415 | 415 B |
-| `in-this-town-shorts-blender/assets/recipes/nora.json` | 392 | 392 B |
-| `in-this-town-shorts-blender/assets/recipes/pip.json` | 388 | 388 B |
-| `in-this-town-shorts-blender/assets/recipes/pizza_guy.json` | 446 | 446 B |
-| `in-this-town-shorts-blender/assets/recipes/principal.json` | 409 | 409 B |
-| `in-this-town-shorts-blender/assets/recipes/red.json` | 397 | 397 B |
-| `in-this-town-shorts-blender/assets/recipes/remy.json` | 400 | 400 B |
-| `in-this-town-shorts-blender/assets/recipes/rosa.json` | 388 | 388 B |
-| `in-this-town-shorts-blender/assets/recipes/santa.json` | 405 | 405 B |
-| `in-this-town-shorts-blender/assets/recipes/skye.json` | 409 | 409 B |
-| `in-this-town-shorts-blender/assets/recipes/teacher.json` | 408 | 408 B |
-| `in-this-town-shorts-blender/assets/recipes/tess.json` | 423 | 423 B |
-| `in-this-town-shorts-blender/assets/recipes/theo.json` | 405 | 405 B |
-| `in-this-town-shorts-blender/assets/recipes/zoe.json` | 391 | 391 B |
+| `in-this-town-shorts-blender/assets/beat-sheet-65s.json` | 5793 | 5.7 KB |
+| `in-this-town-shorts-blender/assets/cast_lineup.jpg` | 152710 | 149.1 KB |
+| `in-this-town-shorts-blender/assets/recipes/ben.json` | 385 | 0.4 KB |
+| `in-this-town-shorts-blender/assets/recipes/dad.json` | 372 | 0.4 KB |
+| `in-this-town-shorts-blender/assets/recipes/dad_rain.json` | 394 | 0.4 KB |
+| `in-this-town-shorts-blender/assets/recipes/dex.json` | 384 | 0.4 KB |
+| `in-this-town-shorts-blender/assets/recipes/doctor.json` | 381 | 0.4 KB |
+| `in-this-town-shorts-blender/assets/recipes/doctor_suit.json` | 406 | 0.4 KB |
+| `in-this-town-shorts-blender/assets/recipes/fogg.json` | 424 | 0.4 KB |
+| `in-this-town-shorts-blender/assets/recipes/gary.json` | 456 | 0.4 KB |
+| `in-this-town-shorts-blender/assets/recipes/grandma.json` | 419 | 0.4 KB |
+| `in-this-town-shorts-blender/assets/recipes/holly.json` | 407 | 0.4 KB |
+| `in-this-town-shorts-blender/assets/recipes/ivy.json` | 389 | 0.4 KB |
+| `in-this-town-shorts-blender/assets/recipes/jax.json` | 386 | 0.4 KB |
+| `in-this-town-shorts-blender/assets/recipes/kai.json` | 384 | 0.4 KB |
+| `in-this-town-shorts-blender/assets/recipes/lily.json` | 392 | 0.4 KB |
+| `in-this-town-shorts-blender/assets/recipes/lunchlady.json` | 397 | 0.4 KB |
+| `in-this-town-shorts-blender/assets/recipes/mayor.json` | 384 | 0.4 KB |
+| `in-this-town-shorts-blender/assets/recipes/mia.json` | 387 | 0.4 KB |
+| `in-this-town-shorts-blender/assets/recipes/milo.json` | 382 | 0.4 KB |
+| `in-this-town-shorts-blender/assets/recipes/mom.json` | 376 | 0.4 KB |
+| `in-this-town-shorts-blender/assets/recipes/mrsclaus.json` | 415 | 0.4 KB |
+| `in-this-town-shorts-blender/assets/recipes/nora.json` | 392 | 0.4 KB |
+| `in-this-town-shorts-blender/assets/recipes/pip.json` | 388 | 0.4 KB |
+| `in-this-town-shorts-blender/assets/recipes/pizza_guy.json` | 446 | 0.4 KB |
+| `in-this-town-shorts-blender/assets/recipes/principal.json` | 409 | 0.4 KB |
+| `in-this-town-shorts-blender/assets/recipes/red.json` | 397 | 0.4 KB |
+| `in-this-town-shorts-blender/assets/recipes/remy.json` | 400 | 0.4 KB |
+| `in-this-town-shorts-blender/assets/recipes/rosa.json` | 388 | 0.4 KB |
+| `in-this-town-shorts-blender/assets/recipes/santa.json` | 405 | 0.4 KB |
+| `in-this-town-shorts-blender/assets/recipes/skye.json` | 409 | 0.4 KB |
+| `in-this-town-shorts-blender/assets/recipes/teacher.json` | 408 | 0.4 KB |
+| `in-this-town-shorts-blender/assets/recipes/tess.json` | 423 | 0.4 KB |
+| `in-this-town-shorts-blender/assets/recipes/theo.json` | 405 | 0.4 KB |
+| `in-this-town-shorts-blender/assets/recipes/zoe.json` | 391 | 0.4 KB |
 | `in-this-town-shorts-blender/references/audio.md` | 6689 | 6.5 KB |
 | `in-this-town-shorts-blender/references/beat-sheet.md` | 7887 | 7.7 KB |
 | `in-this-town-shorts-blender/references/captions.md` | 5516 | 5.4 KB |
 | `in-this-town-shorts-blender/references/cast-and-places.md` | 21388 | 20.9 KB |
 | `in-this-town-shorts-blender/references/episode-prompt.md` | 5559 | 5.4 KB |
 | `in-this-town-shorts-blender/references/formula.md` | 8813 | 8.6 KB |
-| `in-this-town-shorts-blender/references/hooks.md` | 8510 | 8.3 KB |
+| `in-this-town-shorts-blender/references/hooks.md` | 11357 | 11.1 KB |
 | `in-this-town-shorts-blender/references/qa.md` | 4322 | 4.2 KB |
 | `in-this-town-shorts-blender/references/render-bridge.md` | 15213 | 14.9 KB |
-| `in-this-town-shorts-blender/scripts/bundle.py` | 3872 | 3.8 KB |
+| `in-this-town-shorts-blender/references/research.md` | 10187 | 9.9 KB |
+| `in-this-town-shorts-blender/scripts/bundle.py` | 4464 | 4.4 KB |
 | `in-this-town-shorts-blender/scripts/captions_ass.py` | 9088 | 8.9 KB |
 | `in-this-town-shorts-blender/scripts/check_episode.py` | 10289 | 10.0 KB |
 | `in-this-town-shorts-blender/vendor/LICENSE` | 1087 | 1.1 KB |
 | `in-this-town-shorts-blender/vendor/NOTICE.md` | 2596 | 2.5 KB |
-| `in-this-town-shorts-blender/vendor/build_avatar.py` | 10200 | 10.0 KB |
-| `in-this-town-shorts-blender/vendor/settings.py` | 3173 | 3.1 KB |
 | `in-this-town-shorts-blender/vendor/blender/rbx_import.py` | 5990 | 5.8 KB |
+| `in-this-town-shorts-blender/vendor/build_avatar.py` | 10200 | 10.0 KB |
 | `in-this-town-shorts-blender/vendor/rbx/composite.py` | 4746 | 4.6 KB |
 | `in-this-town-shorts-blender/vendor/rbx/fetch.py` | 3272 | 3.2 KB |
 | `in-this-town-shorts-blender/vendor/rbx/mesh.py` | 3509 | 3.4 KB |
 | `in-this-town-shorts-blender/vendor/rbx/outfit.py` | 8814 | 8.6 KB |
 | `in-this-town-shorts-blender/vendor/rbx/rbxm.py` | 9932 | 9.7 KB |
+| `in-this-town-shorts-blender/vendor/settings.py` | 3173 | 3.1 KB |
+
+## Research: 6 files, 1.2 MB
+
+| file | bytes | size |
+| --- | --- | --- |
+| `research/full_sample.csv` | 5510 | 5.4 KB |
+| `research/montage_low_view_30s.jpg` | 376387 | 367.6 KB |
+| `research/montage_winners_30s.jpg` | 321770 | 314.2 KB |
+| `research/partB_low_view_group.pdf` | 261418 | 255.3 KB |
+| `research/partC_shots_and_frames.pdf` | 176930 | 172.8 KB |
+| `research/partD_full_sample_analysis.pdf` | 159892 | 156.1 KB |
 
 ## Total
 
-- **222 files**
-- **63.5 MB** (66632321 bytes)
+- **230 files**
+- **64.8 MB** (67989956 bytes)
 
 ### Where the weight is
 
 - the 33 baked characters (`in-this-town-shorts-blender/assets/avatars_classic/`): 145 files, 62.9 MB
 - the 33 recipes (`in-this-town-shorts-blender/assets/recipes/`): 33 files, 12.9 KB
 - vendored build code (`in-this-town-shorts-blender/vendor/`): 10 files, 52.1 KB
-- everything else, both editions (skill text, 18 references, 6 scripts, the two bundles, the lineup sheet): 34 files, 625.6 KB
+- the research files (`research/`): 6 files, 1.2 MB
+- everything else, both editions (skill text, 20 references, 6 scripts, the two bundles, the lineup sheet): 36 files, 680.0 KB
 - biggest single file: `in-this-town-shorts-blender/assets/avatars_classic/grandma/body.png` at 1.9 MB
 
-If the size is a problem, the recipes plus the skill text are 625.6 KB on their own; the 33 baked characters are the rest, and dropping them means a Windows Roblox install to rebuild any character before a render.
-
+If the size is a problem, the recipes plus the skill text and the research are 1.9 MB on their own; the 33 baked characters are the rest, and dropping them means a Windows Roblox install to rebuild any character before a render.

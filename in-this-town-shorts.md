@@ -41,6 +41,9 @@ All paths are under `references/`.
 | Studio: MCP, render loop, known faults | `render-bridge.md` |
 | the check before posting | `qa.md` |
 | a fresh chat for a new episode | `episode-prompt.md` |
+| what the study measured, what it withdrew, and what it cannot tell us | `research.md` |
+
+The study itself sits in `research/` at the root of this repository: the final PDF, the 29-row CSV and two frame montages. `references/research.md` summarises them, names the claims they withdrew, and cites each file by path.
 
 Scripts: `captions_ass.py` (plan in, word-timed `.ass` out), `check_episode.py` (measure a finished MP4), `bundle.py` (rebuild the single-file version).
 
@@ -166,6 +169,8 @@ Full spec and the ASS style: `captions.md`.
 
 Every hook number in this file comes from the 50-video winners corpus, not from a reading of the ten biggest.
 
+**Both groups are classified now.** The 45 below are the winners. A 19-video low-view set from the same trend was classified the same way (17 usable, two silent), and its split sits under the winners' table. Hook type does not separate the two groups. `research.md` carries the study and its limits.
+
 **What was captured.** 48 hook captures came back from the corpus, cut as the first 6.3 s of each video. 45 are usable and classified below. Three of the 48 are not usable: two captured only the words "In this town" inside the window because the voice starts late, and one came back garbled, most likely music or a different mix. A fourth video never loaded, so it has no file at all. Those four are excluded from every share below, and the shares are out of 45.
 
 **How the lines were read.** The ten opening lines quoted further down are transcribed from the audio with a local speech-to-text pass (faster-whisper, small model, word-level timings). They are not read from the caption overlay: OCR on white captions over bright daylight produced unusable text, which is why the audio route was used.
@@ -183,11 +188,34 @@ Every hook number in this file comes from the 50-video winners corpus, not from 
 
 Inside the premise group, 5 of the 34 open on a "see that guy?" cutaway, and 2 state a twist in the hook itself ("here's the catch", "three rules").
 
+### The same classification on the low-view group
+
+Nineteen videos, 5,510 to 39,700 plays, same trend, same window, same reader.
+
+| Hook type | Winners, of 45 | Low-view, of 17 |
+| --- | --- | --- |
+| Premise, the rule of the world | 34 (76%) | 12 (71%) |
+| Rule plus exception | 8 (18%) | 0 |
+| Meta: the episode is about the trend | 3 (7%) | 0 |
+| In-scene dialogue: opens inside a scene, no intro line | 0 | 4 (24%) |
+| List or countdown ("3 ...") | 0 | 1 (6%) |
+| Question / direct call to action | 0 | 0 |
+
+Two of the 19 are silent inside the window, so they have no hook class and the shares are out of 17.
+
+**The hook is not what separates them.** The premise family is the majority in both groups, 76% against 71%. A low-view video in this trend opens the way a winner does about three times in four. Do not treat the hook as the lever: whatever separates the groups lives after it.
+
+**Two types exist in the trend that no winner used: in-scene dialogue and the list or countdown.** Four of the 17 low-view videos open inside a scene with no intro line, and one opens on a list. They are the other vocabulary: instead of stating a rule of the world, they drop the viewer into a scene. None of the 45 winners did either. That is a stronger statement than "rare": the winners' vocabulary does not contain them.
+
+**"In this town" or "In my town" spoken inside the first 6 s: 45 of 45 winners against 0 of 17 low-view.** It is the widest gap in the study and it is **confounded**: the low-view videos were collected by searching video descriptions, not by listening to narration, so the selection can produce that zero on its own. Keep the caveat attached to the number and do not read it as a cause.
+
 ### The rule the data supports
 
 **The winning hook states the town's rule in one sentence.** Not a question, not a promise, not an address to the viewer: a rule of this world, spoken as fact, with the story left to prove it. 42 of the 45 are exactly that (the 8 rule-plus-exception and the 34 premise hooks); the other 3 are episodes about the trend itself, which is a different thing and not a shape to copy for a story.
 
-Question, countdown and direct-address hooks are not merely weak in this sample. They are **absent: zero of 45**. Do not reach for one because it feels like a stronger opener. Nothing in this corpus supports it, and the two shapes that do appear are already an overwhelming majority.
+Question, countdown and direct-address hooks are not merely weak in this sample. They are **absent: zero of 45**. Do not reach for one because it feels like a stronger opener. Nothing in the winners' corpus supports it, and the two shapes that do appear are already an overwhelming majority.
+
+The low-view set shows what those types look like in practice: one list or countdown, four in-scene dialogue openings, no questions. So they are not unthinkable in this trend, they are simply not what a winner does with it.
 
 ### The ten transcribed lines
 
@@ -249,6 +277,8 @@ From the four transcribed videos:
 
 ### Rules for writing the hook
 
+The craft rules below are craft, not findings. The frame-element inventory in `research.md` found no element that separates winners from low-view videos, so nothing here is a measured winner trait. Keep them because they serve the format, and do not claim the study proved them.
+
 - Exactly six words inside the first 1.9 s, opening on "In this town".
 - The second half of the sentence carries the town's rule, and in about one hook in five the narrator's exception rides along with it. Write the rule first; add the exception only if the story needs a narrator inside it.
 - Say the whole premise out loud in one breath. If it needs a comma to survive, cut a word.
@@ -257,7 +287,8 @@ From the four transcribed videos:
 
 ### What the corpus cannot tell us
 
-- **It is winners only.** 50 videos from accounts that worked, with no losers to compare against. So "zero of 45" says no winning video in this corpus opened with a question, a countdown or a direct call to action. It cannot say that such a hook would fail, because nothing here failed. The safe reading is the one this file takes: stay inside the measured vocabulary, and do not treat absence as permission.
+- **The winners' corpus has no losers in it.** 50 videos from accounts that worked. So "zero of 45" says no winning video opened with a question, a countdown or a direct call to action. The low-view group answers part of that: it shows the types that do appear when a video does not work, and it is why in-scene dialogue and the list or countdown are named above. It does not turn "zero of 45" into a rule, because a low-view video is not a controlled failure: the group was assembled after the outcome and is 19 videos deep.
+- **The "In this town" gap is confounded by how the low-view group was collected** (by description text, not by listening to the audio), so the 45-against-0 line is a description of two sets, not an experiment.
 - **Three hook types have no examples.** With zero occurrences there is nothing to imitate, no length, no phrasing, no timing. That is a reason not to invent one, not a reason to guess at how it would go.
 - **Four videos contributed nothing to the split**, for the reasons at the top. Their hooks are unknown, not empty.
 
@@ -1110,6 +1141,121 @@ After the first place is approved, the rest of the episode is the same loop: bui
 
 ---
 
+## Reference: the research
+
+`references/research.md`
+
+## The research: what held, what fell, and what it cannot say
+
+This is the full-sample study behind every number in this skill. It compares **10 winners** (105.6M to 14.3M plays) with **19 low-view videos** (39,700 to 5,510 plays) from the same Roblox "In this town" trend: 29 videos, one analysis window (the first 30 s of each), one code path for both groups, 2 frames per second.
+
+It replaces the earlier passes. Those are kept in `research/` so a reader can see what changed, but **their numbers do not count** where they disagree with this file. Where this file withdraws a claim, the skill stops making it.
+
+All numbers are in `research/partD_full_sample_analysis.pdf` unless marked otherwise. I recomputed the per-video figures from `research/full_sample.csv` while writing this file; they match the PDF except for one duration figure, noted in §6.
+
+### 1. What held
+
+**The 60-second cliff is real.** In a pool of 382 videos pulled from #inthistown, #robloxstories and #huss, binned by duration in 5-second steps: 3 videos at 50-55 s and 5 at 55-60 s (8 below the minute) against 19 at 60-65 s and 18 at 65-70 s (37 above it), a **4.6x step across the minute mark**. Read it as evidence that a threshold exists and creators try to cross it, not as proof of why the threshold exists. [inference]
+
+**Duration does not predict plays.** Spearman correlation between duration and plays: **0.01 across 382 videos**, and 0.008 across the 155 in this format. There is no duration rule to follow.
+
+**Hook type is not what separates the groups.** The premise family is the majority in both: **76% of winners (34 of 45)** against **71% of low-view (12 of 17)**. The hook is not the difference between a winner and a low-view video.
+
+**No single frame element reaches significance.** Eleven elements inventoried on 10 winners and 19 low-view videos, Fisher exact: the smallest p is **0.06**, and the rest run from 0.24 to 1.0. Nothing here is a rule.
+
+### 2. What fell, and must not be repeated
+
+- **"Winners cut more."** Withdrawn. Cuts in the first 30 s: **10.5** (range 2-14) for winners against **10.0** (range 0-15) for low-view, **p = 0.46**. Shots 11.5 against 11.0, first cut at 2.8 s against 3.2 s. There is no cut-density difference to copy.
+- **"The transition mix is different."** Withdrawn. Share of transitions, pooled over 96 winner transitions and 167 low-view ones: hard cut **44.8% against 53.3%**, whip/blur **26.0% against 22.8%**, zoom/ramp **24.0% against 21.0%**, fade **5.2% against 3.0%**. Every gap is 8.5 points or less, and the largest one points the wrong way: the low-view videos use **more** hard cuts, not fewer.
+- **"Winners are brighter by 16 degrees."** Changed and demoted. The gap is **18.6 points** (136.8 against 118.2), **p = 0.099**: the right direction, not a finding on 29 videos. Winners' brightness also runs 70.9 to 169.6, so one winner is darker than most of the low-view group. Treat brightness as a lead to test, never as a rule.
+- **"Close-up on a face with one word."** Reversed. 20% of winners against **32%** of low-view.
+- **"An interior is a winning trait."** Reversed. 40% of winners against **63%** of low-view.
+- **"Shorter wins."** Withdrawn at the corpus level, and this one touches our own template. See §6.
+
+### 3. The hook, both groups for the first time
+
+| Hook type (first 6 s) | Winners, n=45 | Low-view, n=17 |
+| --- | --- | --- |
+| Premise: a rule of the world, with an example | 34 (76%) | 12 (71%) |
+| Rule plus exception | 8 (18%) | 0 |
+| Meta: the video is about the trend itself | 3 (7%) | 0 |
+| In-scene dialogue: opens inside a scene with no intro | 0 | 4 (24%) |
+| List or countdown ("3 ...") | 0 | 1 (6%) |
+| Direct question, countdown, talking to camera | 0 | 0 |
+
+Two low-view videos were silent, so they have no hook class; that is why the low-view column is out of 17 and not 19.
+
+**The two types the winners never used are in-scene dialogue and the list or countdown.** They exist in this trend, they are what the low-view group does instead of stating a rule, and no winner in 45 did either. That is a stronger statement than "rare": the winners' vocabulary does not contain them.
+
+**"In this town" / "In my town" inside the first 6 s: 45 of 45 winners against 0 of 17 low-view.** This is the biggest gap in the whole study and it is **confounded**: the low-view videos were collected by searching video descriptions, not by listening to narration, so the selection itself could produce that zero. Carry the caveat with the number and do not treat it as causal. [inference]
+
+### 4. Frame content, all eleven elements
+
+Counted as videos containing the element, read visually over the first 5-6 shots of each video.
+
+| Element | Winners (n=10) | Low-view (n=19) | Fisher p |
+| --- | --- | --- | --- |
+| A sign or prop with readable text (board, chalkboard, shirt, ad) | 6 (60%) | 6 (32%) | 0.24 |
+| A crowd: 5 or more characters in frame | 6 (60%) | 7 (37%) | 0.27 |
+| Interior (classroom, bakery, hall, bedroom, shop) | 4 (40%) | 12 (63%) | 0.27 |
+| Close-up on a face with one word | 2 (20%) | 6 (32%) | 0.67 |
+| A recurring motif linking the shots (a name, a number, a rule) | 3 (30%) | 4 (21%) | 0.66 |
+| Cut to an interface or screen (comments, chat, an ad) | 2 (20%) | 1 (5%) | 0.27 |
+| A wide shot with no character at all | 1 (10%) | 2 (11%) | 1.0 |
+| A landscape as the subject of the shot | 0 | 2 (11%) | 0.53 |
+| Arrow or emoji stickers over the frame | 0 | 1 (5%) | 1.0 |
+| Caption on a black bar | 0 | 2 (11%) | 0.53 |
+| A fixed thumbnail or small watermark inside the frame | 0 | 7 (37%) | **0.06** |
+
+**The closest thing to a signal is the last row.** A fixed thumbnail or watermark burned inside the frame appears in 0 of 10 winners and 7 of 19 low-view videos, p = 0.06. It is not significant, so it is not a rule, but it is the one item worth keeping in mind: a frame that carries a permanent label looks like a repost, not an episode. The readable sign (60% against 32%) and the crowd (60% against 37%) point the same way and are equally unproven.
+
+### 5. Same account, opposite outcome
+
+Two accounts appear in both groups, so the gap is not an account effect:
+
+- **elii.rbl**: 20.4M plays (premise with a "you" address, 114 s) against 31,800 plays (premise, 81 s).
+- **neyroblox23**: 16.4M and 15.2M plays against 37,900 plays.
+
+Same creator, same visual style, three orders of magnitude apart. Whatever separates the groups is not the account, the renderer or the format.
+
+### 6. The one number of ours this study corrects
+
+**Our 62-68 s band is a pacing default, not a measured winning range.** The winners' own median duration is **75.8 s** (`research/full_sample.csv`), the same-format corpus above 50k plays sits at 108.4 s median, and the low-view group at 121.0 s. With a Spearman of 0.01, none of that is a rule, and the earlier "shorter wins" reading does not survive the full corpus. Keep 62-68 s as the working target because it is the length the beat sheet and the caption timings are built on, and because it sits safely above the 60-second cliff. Do not present it as what the winners do.
+
+A note on the PDF: its full-sample table lists the duration row as 108.4 against 121.0. 108.4 is the same-format above-50k corpus median, not the ten winners' median; `partC` states it that way and the CSV gives 75.8 for the ten. The CSV figure is the one to use for the winners.
+
+### 7. Earlier passes, and what changed in them
+
+- **`research/partC_shots_and_frames.pdf`** is the earlier shot analysis. Its per-group metrics are **superseded**: it computed the winners over 60 s and the low-view over 30 s (frame 120 against frame 60 in its code). Every number in this file comes from the uniform 30-second pass.
+- **`research/partB_low_view_group.pdf`** is the earlier low-view comparison on 18 videos, with 12 of them from accounts already in the winners set. It is **superseded** by the 19-video pass, and its cut-density and brightness differences do not survive it.
+- **The earlier hook pass** classified only the winners' 45 and left the split at ten transcribed lines. Both groups are now in §3.
+
+### 8. What this cannot tell us
+
+- **No viewer behaviour data.** Nothing in this study has impressions, watch time, retention or completion. Every number is about the shape of a video, not about what a viewer did.
+- **The detector is not ground truth.** Frames are sampled twice a second, so a fast whip can read as a cut and a slow fade can be missed. These are the detector's readings.
+- **Both groups were assembled after the outcome.** No experiment, no control group, and duration, editing skill and audience size are entangled. Any causal reading is inference. [inference]
+- **Small samples.** n = 10 against 19 (17 with usable audio). A difference that looks real here needs a much bigger sample to confirm or kill.
+- **One trend only.** Every video is the same format, so none of this transfers to a different one.
+- **One video's frames start at 1.3 s** instead of zero (v12). It is less than half a shot and does not move the comparison.
+
+### 9. The files
+
+Everything is in `research/` at the root of this repository.
+
+| File | What it is |
+| --- | --- |
+| `research/partD_full_sample_analysis.pdf` | the final study: method, full-sample table, both hook groups, the element inventory, the limits. Every number in this file is from here unless marked |
+| `research/full_sample.csv` | the raw data, 29 rows, one per video: `video_id, group, handle, url, plays, dur_s, window_s, shots, cuts, first_cut_s, hard_pct, whip_pct, zoom_pct, fade_pct, bright, sat, caption_cov, hook_class, says_in_this_town`, then the `inv_*` element flags as 1 or 0 |
+| `research/partB_low_view_group.pdf` | the earlier 18-video low-view comparison, superseded |
+| `research/partC_shots_and_frames.pdf` | the earlier shot analysis, superseded |
+| `research/montage_winners_30s.jpg` | frame montage of the winners' first 30 s, 2 frames per second |
+| `research/montage_low_view_30s.jpg` | the same montage for the low-view group |
+
+To check any claim: find the row in the CSV by `video_id`, recompute the group figure, and compare it against the PDF's table. That is how the numbers above were verified.
+
+---
+
 ## Script: `scripts/captions_ass.py`
 
 ```python
@@ -1658,3 +1804,16 @@ if __name__ == "__main__":
   ]
 }
 ```
+
+---
+
+## Not bundled: the research files
+
+These live in `research/` in the folder, not in this file:
+
+- `research/partD_full_sample_analysis.pdf` the final study
+- `research/full_sample.csv` the 29 rows behind it
+- `research/partB_low_view_group.pdf` and `research/partC_shots_and_frames.pdf` earlier passes, superseded
+- `research/montage_winners_30s.jpg` and `research/montage_low_view_30s.jpg` frame montages, 2 frames per second
+
+`references/research.md` summarises them and cites them by path.
