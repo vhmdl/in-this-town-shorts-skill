@@ -102,6 +102,8 @@ From `bounce/render/blender_render.py`, in the order it sets them:
 
 ## 6. The render loop
 
+**Before the loop: the previz gate.** The character sheet, the look and set test, the frame strip at preview settings and the count sheet come first (`previz.md`), and `scripts/check_episode.py --plan <plan> --previz out/previz` has to report no fail before a full render is started. The empty-frame scan and the segment sheets below are checks on a render that has already been paid for; the strip is the check that stops you paying for the wrong one.
+
 The imported engine's loop, which is the shape to copy (`bounce/tools/story_render.py`, `bounce/run.py`):
 
 1. **Bake** the scene to JSON (actors, joints, camera, props, effects per frame). Pure Python, no Blender, so it is fast and re-runnable.

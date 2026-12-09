@@ -9,10 +9,21 @@ python3 scripts/check_episode.py --video out/episode.mp4 \
 
 It exits 0 when nothing fails and 1 when something does, so it can gate a render.
 
+## Before the render: the previz gate
+
+The checker also runs before anything is rendered, on the stills strip:
+
+```bash
+python3 scripts/check_episode.py --plan my-episode.json --previz out/previz
+```
+
+It fails when a still the interval rule calls for is missing, when the contact sheet is absent or unreadable, or when a still does not open as an image, and it names the first missing file. `previz.md` is the stage that produces the strip and says what approval means.
+
 ## The checks
 
 | Check | Pass | How it is measured |
 | --- | --- | --- |
+| Previz strip | one still per shot on the interval rule, plus a contact sheet | `check_episode.py --plan --previz`; the stage is in `previz.md` |
 | Duration | 60 s or more, no ceiling: the story sets the length | `ffprobe` format duration |
 | Resolution | 1080x1920 | `ffprobe` stream size |
 | Frame rate | 30 | `ffprobe` |

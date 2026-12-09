@@ -25,6 +25,8 @@ One vertical (9:16) narrated Roblox story short, built to numbers measured from 
 9. **1-3 recurring characters**, one signature item each, faces as discrete state swaps.
 10. **Fixed town vocabulary**: main road with double markings, detached houses with fences, brick store, chain-link fence, forest with a waterfall, sports field with a scoreboard, three interiors.
 
+Before the full render, see the episode as stills: `references/previz.md` has the character sheet, the look and set test, the frame strip, the count sheet and the gate. No full render starts until the strip is approved, and `scripts/check_episode.py --plan <plan> --previz out/previz` proves it covers every shot.
+
 Then measure, do not assume: run `scripts/check_episode.py` on the finished file, and report a miss as measured rather than changing the plan quietly.
 
 ## References, read on demand
@@ -35,6 +37,7 @@ All paths are under `references/`.
 | --- | --- |
 | script, hook, turn, ending | `formula.md`, `hooks.md` |
 | the beat sheet, the length it adds up to, where the transitions land | `beat-sheet.md`, `formula.md` |
+| the stills stage before the render, and the gate | `previz.md` |
 | voice, word times, mix, silence | `audio.md` |
 | captions and the ASS style | `captions.md` |
 | characters, faces, places, light | `cast-and-places.md` |

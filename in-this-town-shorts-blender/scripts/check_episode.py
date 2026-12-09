@@ -13,14 +13,22 @@ a floor and raise --min-diff if you get false cuts.
 
 Requires ffmpeg and ffprobe on PATH.
 
+It also runs the pre-render gate: pass --plan and --previz and it checks that
+the stills strip exists and covers every shot, before any full render is paid
+for (references/previz.md).
+
 Usage
   python3 scripts/check_episode.py --video out/episode.mp4 \
       --ass out/captions.ass --timings out/word-timings.json
+
+  # the previz gate, before the render
+  python3 scripts/check_episode.py --plan my-episode.json --previz out/previz
 
 Exit code 0 when nothing FAILs, 1 when something does.
 """
 import argparse
 import json
+import os
 import re
 import shutil
 import statistics
@@ -130,11 +138,132 @@ def verdict(value, lo, hi):
     return PASS
 
 
+def still_times(shot):
+    """The previz interval rule, the same one scripts/previz.py uses.
+
+    One still 0.1 s into the shot; a second at the midpoint when the shot runs
+    longer than 2.5 s; and stills every 2.5 s instead when it runs past 5 s.
+    """
+    start, end = shot["start"], shot["end"]
+    dur = end - start
+    if dur > 5.0:
+        t, out = start + 0.1, []
+        while t <= end - 0.05:
+            out.append(round(t, 3))
+            t += 2.5
+        return out
+    if dur > 2.5:
+        return [round(start + 0.1, 3), round(start + dur / 2.0, 3)]
+    return [round(start + 0.1, 3)]
+
+
+def image_size(path):
+    """Width and height of an image, or None when ffprobe cannot read it."""
+    res = run(["ffprobe", "-v", "error", "-select_streams", "v:0",
+               "-show_entries", "stream=width,height", "-of", "csv=p=0", path])
+    if res.returncode != 0:
+        return None
+    lines = res.stdout.decode(errors="replace").strip().splitlines()
+    if not lines:
+        return None
+    try:
+        w, h = lines[0].split(",")[:2]
+        return int(w), int(h)
+    except ValueError:
+        return None
+
+
+def check_previz(add, args):
+    """The pre-render gate: the strip exists and covers every shot."""
+    directory = args.previz or "out/previz"
+    sheet_path = None
+    for name in ("contact-sheet.jpg", "contact-sheet.png"):
+        candidate = os.path.join(directory, name)
+        if os.path.exists(candidate):
+            sheet_path = candidate
+            break
+    stills = []
+    if os.path.isdir(directory):
+        stills = sorted(f for f in os.listdir(directory) if f.startswith("shot"))
+
+    if not args.plan:
+        if sheet_path:
+            add("previz strip", "%s, %d stills (coverage not checked: pass "
+                "--plan)" % (sheet_path, len(stills)), PASS,
+                "one still per shot, every 2.5s, plus a contact sheet")
+        else:
+            add("previz strip", "none at %s" % directory, WARN,
+                "the previz stage runs before the full render (references/previz.md)")
+        return
+
+    with open(args.plan) as fh:
+        plan = json.load(fh)
+    shots = sorted(plan.get("shots") or [], key=lambda s: s["start"])
+    if not shots:
+        add("previz strip", "the plan has no shots", FAIL, "a plan with shots")
+        return
+
+    missing, expected = [], 0
+    for shot in shots:
+        times = still_times(shot)
+        expected += len(times)
+        for k in range(1, len(times) + 1):
+            name = "shot%02d_%02d.png" % (shot["n"], k)
+            if name not in stills:
+                missing.append(name)
+    if missing:
+        add("previz stills", "%d of %d present, %d missing (first: %s)"
+            % (expected - len(missing), expected, len(missing), missing[0]), FAIL,
+            "0.1s into each shot, plus the midpoint for shots over 2.5s")
+    else:
+        add("previz stills", "%d of %d present for %d shots"
+            % (expected, expected, len(shots)), PASS,
+            "0.1s into each shot, plus the midpoint for shots over 2.5s")
+
+    if sheet_path:
+        size = image_size(sheet_path)
+        add("previz contact sheet", "%s %s" % (sheet_path,
+            "%dx%d" % size if size else "unreadable"),
+            PASS if size else FAIL, "one image the whole strip can be scanned in")
+    else:
+        add("previz contact sheet", "none in %s" % directory, FAIL,
+            "build it with scripts/previz.py --sheet %s" % directory)
+
+    bad = [f for f in stills if image_size(os.path.join(directory, f)) is None]
+    add("previz stills readable", "%d of %d" % (len(stills) - len(bad), len(stills)),
+        PASS if not bad else FAIL,
+        "every still opens as an image (first bad: %s)"
+        % (bad[0] if bad else "none"))
+
+
+def report(rows, extra=None):
+    """Print the check table and return the exit code."""
+    width = max(len(r[0]) for r in rows) if rows else 4
+    print("%-*s  %-46s  %-4s  %s" % (width, "check", "measured", "", "target"))
+    print("-" * (width + 80))
+    for name, measured, status, target in rows:
+        print("%-*s  %-46s  %-4s  %s" % (width, name, measured, status, target))
+    fails = [r for r in rows if r[2] == FAIL]
+    warns = [r for r in rows if r[2] == WARN]
+    print("\n%d checks: %d pass, %d warn, %d fail"
+          % (len(rows), len(rows) - len(fails) - len(warns), len(warns), len(fails)))
+    if extra:
+        for k, v in extra.items():
+            print("%s: %s" % (k, v))
+    return 1 if fails else 0
+
+
 def main():
     ap = argparse.ArgumentParser(
         description=__doc__,
         formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--video", required=True)
+    ap.add_argument("--video", default=None,
+                    help="the finished episode; omit to run the previz gate only")
+    ap.add_argument("--plan", default=None,
+                    help="the episode plan JSON, for the previz coverage check")
+    ap.add_argument("--previz", default=None,
+                    help="the folder of previz stills and contact-sheet.jpg "
+                         "(default: out/previz)")
     ap.add_argument("--ass", default=None, help="the burned caption file")
     ap.add_argument("--timings", default=None, help="word-timings JSON from captions_ass.py")
     ap.add_argument("--min-diff", type=float, default=0.06,
@@ -147,16 +276,23 @@ def main():
     need("ffmpeg")
     need("ffprobe")
 
-    info = probe(args.video)
-    diffs = frame_diffs(args.video)
-    cut_times, thr, med = find_cuts(diffs, args.min_diff, 3.0, args.gap)
-    shot_len = [b - a for a, b in zip([0.0] + cut_times,
-                                      cut_times + [info["duration"]])]
     rows = []
 
     def add(name, measured, status, target):
         rows.append((name, measured, status, target))
 
+    if not args.video:
+        if not args.plan:
+            sys.exit("give --video to measure an episode, or --plan (with "
+                     "--previz) to run the previz gate")
+        check_previz(add, args)
+        return report(rows)
+
+    info = probe(args.video)
+    diffs = frame_diffs(args.video)
+    cut_times, thr, med = find_cuts(diffs, args.min_diff, 3.0, args.gap)
+    shot_len = [b - a for a, b in zip([0.0] + cut_times,
+                                      cut_times + [info["duration"]])]
     dur = info["duration"]
     add("duration", "%.1fs" % dur, PASS if dur >= 60.0 else FAIL,
         "60s floor (the only duration rule); the story sets the length")
@@ -244,22 +380,15 @@ def main():
             "last caption ends at %.2fs of %.2fs" % (last_caption_end, dur),
             PASS if last_caption_end <= dur + 0.05 else FAIL, "in sync with the file")
 
-    width = max(len(r[0]) for r in rows)
-    print("%-*s  %-46s  %-4s  %s" % (width, "check", "measured", "", "target"))
-    print("-" * (width + 80))
-    for name, measured, status, target in rows:
-        print("%-*s  %-46s  %-4s  %s" % (width, name, measured, status, target))
-    fails = [r for r in rows if r[2] == FAIL]
-    warns = [r for r in rows if r[2] == WARN]
-    print("\n%d checks: %d pass, %d warn, %d fail"
-          % (len(rows), len(rows) - len(fails) - len(warns), len(warns), len(fails)))
+    check_previz(add, args)
+
     if args.json_out:
         with open(args.json_out, "w") as fh:
             json.dump({"video": args.video,
                        "rows": [{"check": n, "measured": m, "status": s,
                                  "target": t} for n, m, s, t in rows],
                        "cut_times": cut_times}, fh, indent=1)
-    return 1 if fails else 0
+    return report(rows)
 
 
 if __name__ == "__main__":

@@ -7,7 +7,7 @@
 | المحرك | Roblox Studio (المحرك الحقيقي) | Blender 4.2+ (EEVEE) |
 | الشخصيات | بتتبني في Studio بـ Luau من أرقام الكاتالوج | ٣٣ شخصية جاهزة جوّه الفولدر، بهندسة روبلوكس الحقيقية |
 | محتاج إيه | Roblox Studio مفتوح، وحساب | مفيش نت ولا حساب — Blender بس |
-| الحجم | ١٤١ كيلو | ٦٤ ميجا (الكاست هو اللي واخد المساحة) |
+| الحجم | ١٦٥ كيلو | ٦٤ ميجا (الكاست هو اللي واخد المساحة) |
 | الشكل | اللعبة نفسها | قريب جدًا منها؛ الإضاءة متعمولة بالإيد |
 
 فرق تاني مقصود في نسخة البليندر: **عمق الميدان** بيتغيّر حسب حجم اللقطة (blur في الخلفية على المتوسط والقريب، وصفر على الواسع) زي جدولهم، ونسخة Studio مالهاش DoF خالص زي ما اتقاس من الفيديوهات. الجدول الكامل للفروق جوّه `in-this-town-shorts-blender/SKILL.md` في أول الملف.
@@ -39,7 +39,7 @@ Same measured numbers, same captions, same beat sheet, same QA. Only the render 
 | Renderer | Roblox Studio, the real engine | Blender 4.2+, EEVEE |
 | Characters | built in Studio from catalogue ids in Luau | 33 baked characters included, real Roblox geometry |
 | Needs | a Studio session and an account | Blender only, offline |
-| Size | 141 KB | 64 MB (the cast is the weight) |
+| Size | 165 KB | 64 MB (the cast is the weight) |
 | Look | the engine itself | very close; the light is hand-built |
 
 One more deliberate difference: the Blender edition uses **depth of field by shot size** (background blur on mediums and close-ups, none on wides) from their look table, while the Studio edition keeps the measured no-DoF rule. The full divergence table is at the top of `in-this-town-shorts-blender/SKILL.md`.

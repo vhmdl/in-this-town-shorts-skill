@@ -23,6 +23,7 @@ ORDER = [
     ("references/qa.md", "Reference: QA"),
     ("references/episode-prompt.md", "Reference: the episode prompt"),
     ("references/research.md", "Reference: the research"),
+    ("references/previz.md", "Reference: pre-production stills"),
 ]
 
 

@@ -44,8 +44,8 @@ Run it once end to end on a two-sentence story before the first real video. It f
 | 4 | Build the cast and the face set; count accessories against what you asked for | cast sheet at phone size reads correctly |
 | 5 | Write the script, then the voice, then `words.json` (see `audio.md`) | words per second and longest pause reported |
 | 6 | Write `plan.json` for **place 1 only**: places, cast, shots, beats, post | plan resolver reports no unknown characters and no shot without a reason |
-| 7 | Pose `frame(t)` at every camera station and event; one stills sheet | you have looked at the sheet and fixed the framing |
-| 8 | Render place 1 as a background process, frames named by global index | frames on disk, no gaps |
+| 7 | Run the previz stage: character sheet, look and set test, frame strip, count sheet (`previz.md`) | `check_episode.py --plan --previz` reports no fail, and the strip is approved |
+| 8 | Render place 1 as a background process, frames named by global index (never before step 7's gate) | frames on disk, no gaps |
 | 9 | Assemble place 1, look at it, get the user's yes | approved |
 | 10 | Plan, check and render the remaining places the same way | all frames on disk |
 | 11 | Assemble the full episode, burn captions, normalise loudness | `out/episode.mp4`, 1080x1920, 30 fps |
@@ -59,6 +59,8 @@ Run it once end to end on a two-sentence story before the first real video. It f
 **The voice is the clock.** Script, then voice, then word times, then a plan whose events are anchored to words (`"vanishes#1"` is the first time the word is spoken, plus an offset), resolved to seconds. Every frame is then posed at time t. Never anchor an event to a fixed second you guessed.
 
 ## 4. Rendering
+
+Nothing in this section runs before the previz gate has passed: the strip covers every shot and a person has approved it (`previz.md`). A render started to "check the light" is the failure this gate exists to stop, because the look is settled on stills at final settings, not on a partial render.
 
 ```python
 luau("settings().Rendering.EditQualityLevel = Enum.QualityLevel.Level21")   # "Automatic" drops detail on its own

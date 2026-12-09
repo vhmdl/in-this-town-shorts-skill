@@ -44,14 +44,15 @@ Everything about the story is identical in both editions: the hook, the pacing, 
 
 Then measure, do not assume: run `scripts/check_episode.py` on the finished file, and report a miss as measured rather than changing the plan quietly.
 
-## The render route, in six steps
+## The render route, in seven steps
 
-1. Plan the episode: `formula.md` for the script, `hooks.md` for the first two seconds, `beat-sheet.md` for the 26 shots.
+1. Plan the episode: `formula.md` for the script, `hooks.md` for the first two seconds, `beat-sheet.md` for the beats and the length they add up to.
 2. Voice and word times: `audio.md`, then `scripts/captions_ass.py` for the caption file and the word timings.
 3. Build the scene in Blender: characters from `assets/avatars_classic/<name>/` through `vendor/blender/rbx_import.py`, places and light from `references/cast-and-places.md`.
-4. Render: `references/render-bridge.md` has the setup, the EEVEE settings, the camera rig and the per-shot depth of field, the lighting presets and grade, the loop and the frame naming.
-5. Assemble and burn the captions with ffmpeg, as `captions.md` says.
-6. Measure with `scripts/check_episode.py` and fix what it reports (`qa.md`).
+4. See it as stills first (`references/previz.md`): the character sheet, the look and set test, the frame strip at low samples, the count sheet. No full render starts until the strip is approved and `scripts/check_episode.py --plan <plan> --previz out/previz` reports no fail.
+5. Render: `references/render-bridge.md` has the setup, the EEVEE settings, the camera rig and the per-shot depth of field, the lighting presets and grade, the loop and the frame naming.
+6. Assemble and burn the captions with ffmpeg, as `captions.md` says.
+7. Measure with `scripts/check_episode.py` and fix what it reports (`qa.md`).
 
 ## What Blender costs, in one line each
 
@@ -67,6 +68,7 @@ All paths are under `references/`.
 | --- | --- |
 | script, hook, turn, ending | `formula.md`, `hooks.md` |
 | the beat sheet, the length it adds up to, where the transitions land | `beat-sheet.md`, `formula.md` |
+| the stills stage before the render, and the gate | `previz.md` |
 | voice, word times, mix, silence | `audio.md` |
 | captions and the ASS style | `captions.md` |
 | the cast, the build path, places, light | `cast-and-places.md` |
@@ -934,6 +936,8 @@ From `bounce/render/blender_render.py`, in the order it sets them:
 
 ### 6. The render loop
 
+**Before the loop: the previz gate.** The character sheet, the look and set test, the frame strip at preview settings and the count sheet come first (`previz.md`), and `scripts/check_episode.py --plan <plan> --previz out/previz` has to report no fail before a full render is started. The empty-frame scan and the segment sheets below are checks on a render that has already been paid for; the strip is the check that stops you paying for the wrong one.
+
 The imported engine's loop, which is the shape to copy (`bounce/tools/story_render.py`, `bounce/run.py`):
 
 1. **Bake** the scene to JSON (actors, joints, camera, props, effects per frame). Pure Python, no Blender, so it is fast and re-runnable.
@@ -1005,10 +1009,21 @@ python3 scripts/check_episode.py --video out/episode.mp4 \
 
 It exits 0 when nothing fails and 1 when something does, so it can gate a render.
 
+### Before the render: the previz gate
+
+The checker also runs before anything is rendered, on the stills strip:
+
+```bash
+python3 scripts/check_episode.py --plan my-episode.json --previz out/previz
+```
+
+It fails when a still the interval rule calls for is missing, when the contact sheet is absent or unreadable, or when a still does not open as an image, and it names the first missing file. `previz.md` is the stage that produces the strip and says what approval means.
+
 ### The checks
 
 | Check | Pass | How it is measured |
 | --- | --- | --- |
+| Previz strip | one still per shot on the interval rule, plus a contact sheet | `check_episode.py --plan --previz`; the stage is in `previz.md` |
 | Duration | 60 s or more, no ceiling: the story sets the length | `ffprobe` format duration |
 | Resolution | 1080x1920 | `ffprobe` stream size |
 | Frame rate | 30 | `ffprobe` |
@@ -1274,6 +1289,145 @@ Everything is in `research/` at the root of this repository.
 | `research/montage_low_view_30s.jpg` | the same montage for the low-view group |
 
 To check any claim: find the row in the CSV by `video_id`, recompute the group figure, and compare it against the PDF's table. That is how the numbers above were verified.
+
+---
+
+## Reference: pre-production stills
+
+`references/previz.md`
+
+## Pre-production: see the episode as stills before you pay for the render
+
+A full render is expensive. In Blender a final pass is 32 samples at 1080x1920 with three segments in parallel, and nobody has published a number for it; a preview still at 540x960 and 8 samples is about 0.2 s per frame (their docstring, unverified). So the whole episode is looked at as stills first, and the full render starts only after the strip is approved.
+
+This stage produces five things and one gate:
+
+1. a **character sheet** of the characters this episode uses,
+2. a **look and set test**, one still per set and per look preset,
+3. a **frame strip**, one still per shot plus a mid-shot still for the long ones, on one contact sheet,
+4. a **count sheet**, the scale of the job in numbers,
+5. a **gate**: no full render until the strip is approved.
+
+Everything lands in `out/previz/`.
+
+### Where it sits in the flow
+
+After the plan resolves (`plan.json` with shots, places, cast, beats) and before the first full render. In this edition it runs before the render loop in `render-bridge.md` §6, and the loop's own empty-frame scan and segment sheets come after it, not instead of it. Nothing about the plan changes here: previz measures the plan, it does not rewrite it.
+
+### 1. The character sheet
+
+**Only the characters this episode uses.** Not the cast of the edition, not the 33: the two or three the story puts on screen, plus any named side character.
+
+Pose each one the way the episode uses them most: the hero at the shot where they carry the frame, a side character at the shot where they are introduced. Light them with the look of that place, not with a neutral studio light, because the point is to see them as they will appear.
+
+Route: Blender. Import each of this episode's characters from the baked cast (`assets/avatars_classic/<name>/`, `cast-and-places.md`) with `rbx_import.import_avatar`, and render a posed still per character with the imported `thumb.py`: transparent background, settled for 1.2 s, `--res 4000 --samples 256`, then downscale for the sheet. Count the accessories while you are there (`len(rig["data"]["accessories"])` against the meshes in the collection): R6 drops layered clothing and some "3.0" hair silently, and this is the cheapest moment to notice.
+
+What you are looking for, at phone size:
+
+- the signature item reads at a glance (the cap, the tank top, the headband),
+- the face is not mush at the distance the shot uses,
+- the clothes are the ones the line names,
+- no missing accessory and no accessory floating off the body,
+- the colours separate the hero from the place.
+
+Output: `out/previz/cast.png`, one row, each character at the size they appear.
+
+### 2. The look and set test
+
+One still per set the episode uses, at the time of day the plan gives it, and one per look preset if the edition has presets. This is where the grade is settled, and it is the only part of previz that should run at final quality: a grade judged on a preview render is judged on the wrong pixels.
+
+- **Sets.** Pose the widest shot in each place. Look for the place the line names being on screen: the main street with its double markings, the brick store front, the field with the scoreboard. If the widest shot does not read as that place, no closer shot will.
+- **Grade.** Check the mean brightness against the QA band (110-150 of 255, `qa.md`), and check that the sky, the grass and the brick are the flat saturated colours the format uses. One still per look, at final settings, is 3 to 5 frames of cost and settles the whole episode.
+- **Depth of field.** This edition blurs by shot size (0 px on a wide, ~3 px on a medium, ~6 px on a close-up at 540 wide by day). The set still and one close-up still are where you check that the blur matches the shot size and that the hero's face is in focus.
+- **Dusk.** If the turn is at dusk, one still at dusk and one at daylight from the same place: the pair is what tells you whether the turn will read as a change of light or as a mistake.
+
+Output: `out/previz/set-<place>.png` and `out/previz/look-<preset>.png`.
+
+### 3. The frame strip
+
+The strip is the episode sampled on a rule, assembled into one contact sheet.
+
+**The interval rule.** One still **0.1 s into every shot**, so the frame the cut lands on is in the strip. A shot **longer than 2.5 s** gets a second still **at its midpoint**, so the action inside the shot is seen too. A shot **longer than 5 s** gets stills **every 2.5 s** instead, so no stretch of the episode goes more than 2.5 s without one. The worked example is 26 shots and 34 stills.
+
+**File names.** `shot<nn>_<kk>.png`, zero-padded, so a glob lists them in the order they play: `shot01_01.png`, `shot13_02.png`.
+
+**Get the list from the plan, do not type it:**
+
+```bash
+python3 scripts/previz.py --plan my-episode.json
+```
+
+It prints every still with its time and its shot, and the total. The same rule lives in `check_episode.py`, so the strip and the checker can never disagree.
+
+**Route: Blender.** The loop renders frames from the baked scene at preview quality and low samples:
+
+```bash
+## one still: a single-frame range, preview settings, 8 samples
+blender -b --python render.py -- bake.json out/previz/frames \
+    --res 540x960 --samples 8 --quality preview --frames 601-601
+
+## or sweep the whole episode cheaply and copy the sample frames out of frames/
+blender -b --python render.py -- bake.json out/previz/frames \
+    --res 540x960 --samples 8 --quality preview --frames 1-1950
+```
+
+`auto` picks preview by itself below 32 samples or below 1080 wide, and `--frames a-b` is the partial render the loop already supports; one frame is a valid range. If your wrapper rejects a single-frame range, sweep the episode at preview quality and copy the sample frames out of `frames/` by number (`frames/0601.png` for 20.03 s at 30 fps).
+
+**The contact sheet.** One command, and it is the artefact the gate looks at:
+
+```bash
+python3 scripts/previz.py --plan my-episode.json --sheet out/previz
+```
+
+It tiles the stills into `out/previz/contact-sheet.jpg`, six across, as many rows as needed, 270 px thumbs, in play order. The Blender loop's own `sheet_NN.jpg` files are segment sheets for the finished render; this one exists before anything is rendered.
+
+### 4. The count sheet
+
+```bash
+python3 scripts/previz.py --plan my-episode.json --counts --per-frame 0.5
+```
+
+It reports, from the plan: the length in seconds and frames, the shots and cuts, the sets (every distinct `place`), the characters, the props, the transition mix, the caption words and their spoken length at 0.30 s per word, the stills the strip needs, and the render estimate as frames times your per-frame time.
+
+Three things it can only count if the plan declares them. Add them to each shot, and the sheet stops guessing:
+
+| Field | What it is | Why it matters here |
+| --- | --- | --- |
+| `"cast": ["hero", "mom"]` | the characters in frame in that shot | the real character count, and whether a one-line character costs a build |
+| `"props": ["chalkboard", "dog"]` | the objects the shot needs | props are where a cheap plan turns into a long one |
+| `"transition": "hard"` | the join into that shot: `hard`, `whip`, `punch`, `fade`, `insert` | the transition mix, and how many of them are not free |
+
+Without `--per-frame` the sheet prints the formula and the two reference rates instead of inventing a number: Studio 0.3-0.9 s per frame (measured, `render-bridge.md`), Blender at 540x960 preview about 0.2 s per frame (their docstring, unverified). Time one real frame on the machine that will render, then pass it.
+
+### 5. The gate
+
+**No full render starts until the strip is approved.** Not a partial render of place 1, not "just the first shot to check the light": the look test and the strip are how the light gets checked.
+
+Run the checker on the strip before the render:
+
+```bash
+python3 scripts/check_episode.py --plan my-episode.json --previz out/previz
+```
+
+It fails when a still the rule calls for is missing, when the contact sheet is absent or unreadable, or when a still does not open as an image. It names the first missing file. It does not judge framing, which is why the approval is a person's.
+
+**What approval means.** Look at the contact sheet once, in order, and answer five questions:
+
+1. Does every shot show the place and the action the line describes?
+2. Does the hero read at the size they are framed, and is the signature item visible?
+3. Are the cast, the clothes and the colours the ones the story names?
+4. Is the light and the grade the one the episode wants, on the look stills at final quality?
+5. Is the count sheet's scale acceptable, given the render estimate?
+
+A "no" to any of them is a fix and another still, not a render.
+
+### What the strip cannot catch
+
+- **Motion.** Whether a move reads, whether a whip lands, whether a punch-in is too fast. A still is one frame of a move.
+- **Timing.** The cut rhythm and the caption cadence only exist in time. That is what `check_episode.py` measures on the finished file.
+- **Sound.** Sync, loudness, the beat after the hook. `audio.md`.
+- **A pose that only works in motion**, and any effect that is a function of time.
+- **The grade at preview settings in Blender.** Preview skips part of the light path; that is why the look test runs at final settings on a handful of frames.
 
 ---
 
@@ -1545,14 +1699,22 @@ a floor and raise --min-diff if you get false cuts.
 
 Requires ffmpeg and ffprobe on PATH.
 
+It also runs the pre-render gate: pass --plan and --previz and it checks that
+the stills strip exists and covers every shot, before any full render is paid
+for (references/previz.md).
+
 Usage
   python3 scripts/check_episode.py --video out/episode.mp4 \
       --ass out/captions.ass --timings out/word-timings.json
+
+  # the previz gate, before the render
+  python3 scripts/check_episode.py --plan my-episode.json --previz out/previz
 
 Exit code 0 when nothing FAILs, 1 when something does.
 """
 import argparse
 import json
+import os
 import re
 import shutil
 import statistics
@@ -1662,11 +1824,132 @@ def verdict(value, lo, hi):
     return PASS
 
 
+def still_times(shot):
+    """The previz interval rule, the same one scripts/previz.py uses.
+
+    One still 0.1 s into the shot; a second at the midpoint when the shot runs
+    longer than 2.5 s; and stills every 2.5 s instead when it runs past 5 s.
+    """
+    start, end = shot["start"], shot["end"]
+    dur = end - start
+    if dur > 5.0:
+        t, out = start + 0.1, []
+        while t <= end - 0.05:
+            out.append(round(t, 3))
+            t += 2.5
+        return out
+    if dur > 2.5:
+        return [round(start + 0.1, 3), round(start + dur / 2.0, 3)]
+    return [round(start + 0.1, 3)]
+
+
+def image_size(path):
+    """Width and height of an image, or None when ffprobe cannot read it."""
+    res = run(["ffprobe", "-v", "error", "-select_streams", "v:0",
+               "-show_entries", "stream=width,height", "-of", "csv=p=0", path])
+    if res.returncode != 0:
+        return None
+    lines = res.stdout.decode(errors="replace").strip().splitlines()
+    if not lines:
+        return None
+    try:
+        w, h = lines[0].split(",")[:2]
+        return int(w), int(h)
+    except ValueError:
+        return None
+
+
+def check_previz(add, args):
+    """The pre-render gate: the strip exists and covers every shot."""
+    directory = args.previz or "out/previz"
+    sheet_path = None
+    for name in ("contact-sheet.jpg", "contact-sheet.png"):
+        candidate = os.path.join(directory, name)
+        if os.path.exists(candidate):
+            sheet_path = candidate
+            break
+    stills = []
+    if os.path.isdir(directory):
+        stills = sorted(f for f in os.listdir(directory) if f.startswith("shot"))
+
+    if not args.plan:
+        if sheet_path:
+            add("previz strip", "%s, %d stills (coverage not checked: pass "
+                "--plan)" % (sheet_path, len(stills)), PASS,
+                "one still per shot, every 2.5s, plus a contact sheet")
+        else:
+            add("previz strip", "none at %s" % directory, WARN,
+                "the previz stage runs before the full render (references/previz.md)")
+        return
+
+    with open(args.plan) as fh:
+        plan = json.load(fh)
+    shots = sorted(plan.get("shots") or [], key=lambda s: s["start"])
+    if not shots:
+        add("previz strip", "the plan has no shots", FAIL, "a plan with shots")
+        return
+
+    missing, expected = [], 0
+    for shot in shots:
+        times = still_times(shot)
+        expected += len(times)
+        for k in range(1, len(times) + 1):
+            name = "shot%02d_%02d.png" % (shot["n"], k)
+            if name not in stills:
+                missing.append(name)
+    if missing:
+        add("previz stills", "%d of %d present, %d missing (first: %s)"
+            % (expected - len(missing), expected, len(missing), missing[0]), FAIL,
+            "0.1s into each shot, plus the midpoint for shots over 2.5s")
+    else:
+        add("previz stills", "%d of %d present for %d shots"
+            % (expected, expected, len(shots)), PASS,
+            "0.1s into each shot, plus the midpoint for shots over 2.5s")
+
+    if sheet_path:
+        size = image_size(sheet_path)
+        add("previz contact sheet", "%s %s" % (sheet_path,
+            "%dx%d" % size if size else "unreadable"),
+            PASS if size else FAIL, "one image the whole strip can be scanned in")
+    else:
+        add("previz contact sheet", "none in %s" % directory, FAIL,
+            "build it with scripts/previz.py --sheet %s" % directory)
+
+    bad = [f for f in stills if image_size(os.path.join(directory, f)) is None]
+    add("previz stills readable", "%d of %d" % (len(stills) - len(bad), len(stills)),
+        PASS if not bad else FAIL,
+        "every still opens as an image (first bad: %s)"
+        % (bad[0] if bad else "none"))
+
+
+def report(rows, extra=None):
+    """Print the check table and return the exit code."""
+    width = max(len(r[0]) for r in rows) if rows else 4
+    print("%-*s  %-46s  %-4s  %s" % (width, "check", "measured", "", "target"))
+    print("-" * (width + 80))
+    for name, measured, status, target in rows:
+        print("%-*s  %-46s  %-4s  %s" % (width, name, measured, status, target))
+    fails = [r for r in rows if r[2] == FAIL]
+    warns = [r for r in rows if r[2] == WARN]
+    print("\n%d checks: %d pass, %d warn, %d fail"
+          % (len(rows), len(rows) - len(fails) - len(warns), len(warns), len(fails)))
+    if extra:
+        for k, v in extra.items():
+            print("%s: %s" % (k, v))
+    return 1 if fails else 0
+
+
 def main():
     ap = argparse.ArgumentParser(
         description=__doc__,
         formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--video", required=True)
+    ap.add_argument("--video", default=None,
+                    help="the finished episode; omit to run the previz gate only")
+    ap.add_argument("--plan", default=None,
+                    help="the episode plan JSON, for the previz coverage check")
+    ap.add_argument("--previz", default=None,
+                    help="the folder of previz stills and contact-sheet.jpg "
+                         "(default: out/previz)")
     ap.add_argument("--ass", default=None, help="the burned caption file")
     ap.add_argument("--timings", default=None, help="word-timings JSON from captions_ass.py")
     ap.add_argument("--min-diff", type=float, default=0.06,
@@ -1679,16 +1962,23 @@ def main():
     need("ffmpeg")
     need("ffprobe")
 
-    info = probe(args.video)
-    diffs = frame_diffs(args.video)
-    cut_times, thr, med = find_cuts(diffs, args.min_diff, 3.0, args.gap)
-    shot_len = [b - a for a, b in zip([0.0] + cut_times,
-                                      cut_times + [info["duration"]])]
     rows = []
 
     def add(name, measured, status, target):
         rows.append((name, measured, status, target))
 
+    if not args.video:
+        if not args.plan:
+            sys.exit("give --video to measure an episode, or --plan (with "
+                     "--previz) to run the previz gate")
+        check_previz(add, args)
+        return report(rows)
+
+    info = probe(args.video)
+    diffs = frame_diffs(args.video)
+    cut_times, thr, med = find_cuts(diffs, args.min_diff, 3.0, args.gap)
+    shot_len = [b - a for a, b in zip([0.0] + cut_times,
+                                      cut_times + [info["duration"]])]
     dur = info["duration"]
     add("duration", "%.1fs" % dur, PASS if dur >= 60.0 else FAIL,
         "60s floor (the only duration rule); the story sets the length")
@@ -1776,22 +2066,243 @@ def main():
             "last caption ends at %.2fs of %.2fs" % (last_caption_end, dur),
             PASS if last_caption_end <= dur + 0.05 else FAIL, "in sync with the file")
 
-    width = max(len(r[0]) for r in rows)
-    print("%-*s  %-46s  %-4s  %s" % (width, "check", "measured", "", "target"))
-    print("-" * (width + 80))
-    for name, measured, status, target in rows:
-        print("%-*s  %-46s  %-4s  %s" % (width, name, measured, status, target))
-    fails = [r for r in rows if r[2] == FAIL]
-    warns = [r for r in rows if r[2] == WARN]
-    print("\n%d checks: %d pass, %d warn, %d fail"
-          % (len(rows), len(rows) - len(fails) - len(warns), len(warns), len(fails)))
+    check_previz(add, args)
+
     if args.json_out:
         with open(args.json_out, "w") as fh:
             json.dump({"video": args.video,
                        "rows": [{"check": n, "measured": m, "status": s,
                                  "target": t} for n, m, s, t in rows],
                        "cut_times": cut_times}, fh, indent=1)
-    return 1 if fails else 0
+    return report(rows)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+```
+
+---
+
+## Script: `scripts/previz.py`
+
+```python
+#!/usr/bin/env python3
+"""Pre-production for an "in this town" episode: the stills list, the count
+sheet, and the contact sheet.
+
+The stage this serves is in `references/previz.md`. The point is to see the
+episode as stills before paying for a full render, so every still here is one
+frame of the plan, at a time the plan already fixed.
+
+The interval rule (one rule, used by this script and by `check_episode.py`)
+  One still 0.1 s into every shot, so the frame the cut lands on is in the
+  strip. A shot longer than 2.5 s gets a second still at its midpoint, so the
+  action inside the shot is seen too. A shot longer than 5 s gets stills every
+  2.5 s instead, so no stretch of the episode goes more than 2.5 s without one.
+  Files are named shot<nn>_<kk>.png, zero-padded, in shot order, so a glob
+  lists them in the order they play.
+
+Usage
+  python3 scripts/previz.py --plan my-episode.json
+  python3 scripts/previz.py --plan my-episode.json --counts
+  python3 scripts/previz.py --plan my-episode.json --sheet out/previz
+  python3 scripts/previz.py --plan my-episode.json --counts --per-frame 0.5
+
+  --counts        the count sheet: shots, characters, sets, props, transitions,
+                  caption words, stills needed, and the render estimate
+  --sheet DIR     build DIR/contact-sheet.jpg from the stills already in DIR
+                  (needs ffmpeg; the stills must exist first)
+  --per-frame S   seconds per frame on the machine that will render, for the
+                  estimate. Without it the sheet prints the formula and the two
+                  reference rates instead of a made-up number.
+
+Exit code 0 when the plan resolves, 1 when it does not.
+"""
+import argparse
+import json
+import math
+import os
+import shutil
+import subprocess
+import sys
+
+FIRST = 0.1     # seconds into a shot before its first still
+STEP = 2.5      # seconds between stills inside a shot
+COLS = 6        # contact sheet columns
+THUMB = 270     # contact sheet thumbnail width in pixels
+
+
+def still_times(shot):
+    """The sample times for one shot, by the interval rule."""
+    start, end = shot["start"], shot["end"]
+    dur = end - start
+    if dur > 2 * STEP:
+        t, out = start + FIRST, []
+        while t <= end - 0.05:
+            out.append(round(t, 3))
+            t += STEP
+        return out
+    if dur > STEP:
+        return [round(start + FIRST, 3), round(start + dur / 2.0, 3)]
+    return [round(start + FIRST, 3)]
+
+
+def still_name(n, k):
+    return "shot%02d_%02d.png" % (n, k)
+
+
+def load(path):
+    with open(path) as fh:
+        plan = json.load(fh)
+    shots = plan.get("shots") or []
+    if not shots:
+        sys.exit("plan has no shots")
+    for s in shots:
+        if "start" not in s or "end" not in s or "n" not in s:
+            sys.exit("shot %r needs n, start and end" % s)
+        if s["end"] <= s["start"]:
+            sys.exit("shot %s ends before it starts" % s["n"])
+    return plan, sorted(shots, key=lambda s: s["start"])
+
+
+def samples(plan, shots):
+    total = 0
+    print("still   time     shot  shot length")
+    for s in shots:
+        times = still_times(s)
+        total += len(times)
+        for k, t in enumerate(times, 1):
+            print("%-8s %6.2fs  %4d  %.2fs" % (still_name(s["n"], k), t, s["n"],
+                                               s["end"] - s["start"]))
+    print("\n%d stills for %d shots (interval rule: 0.1s into each shot, then "
+          "every %.1fs)" % (total, len(shots), STEP))
+    return total
+
+
+def counts(plan, shots, per_frame):
+    places = []
+    for s in shots:
+        if s.get("place") and s["place"] not in places:
+            places.append(s["place"])
+    words = sum(len(s.get("text", "").split()) for s in shots)
+
+    cast, cast_declared = [], False
+    props, props_declared = [], False
+    trans, trans_declared = {}, False
+    for s in shots:
+        if "cast" in s:
+            cast_declared = True
+            for c in s["cast"]:
+                if c not in cast:
+                    cast.append(c)
+        if "props" in s:
+            props_declared = True
+            for p in s["props"]:
+                if p not in props:
+                    props.append(p)
+        if "transition" in s:
+            trans_declared = True
+            t = s["transition"]
+            trans[t] = trans.get(t, 0) + 1
+
+    stills = sum(len(still_times(s)) for s in shots)
+    fps = plan.get("fps", 30)
+    end = max(s["end"] for s in shots)
+    frames = int(math.ceil(end * fps))
+    cuts = len(shots) - 1
+
+    print("COUNT SHEET: %s" % plan.get("title", "(untitled)"))
+    print("  length            %.2fs  (%d frames at %s fps)" % (end, frames, fps))
+    print("  shots             %d  (%d cuts)" % (len(shots), cuts))
+    print("  sets              %d  %s" % (len(places), ", ".join(places)))
+    if cast_declared:
+        print("  characters        %d  %s" % (len(cast), ", ".join(cast)))
+    else:
+        print("  characters        not declared: add a `cast` list to each shot "
+              "(names only, one per character in frame)")
+    if props_declared:
+        print("  props             %d  %s" % (len(props), ", ".join(props)))
+    else:
+        print("  props             not declared: add a `props` list to each shot")
+    if trans_declared:
+        print("  transitions       %d  %s" % (cuts, ", ".join(
+            "%s %d" % (k, v) for k, v in sorted(trans.items()))))
+    else:
+        print("  transitions       %d cuts, all hard (no `transition` keys "
+              "declared: add one per shot to count the mix)" % cuts)
+    print("  caption words     %d  (%.1fs at 0.30s per word)" % (words, words * 0.30))
+    print("  stills to capture %d  by the interval rule" % stills)
+
+    if per_frame:
+        secs = frames * per_frame
+        print("  render estimate   %d frames x %.2fs = %s  (at --per-frame %.2f)"
+              % (frames, per_frame, hms(secs), per_frame))
+    else:
+        print("  render estimate   %d frames x your per-frame time. Pass "
+              "--per-frame S to get a number." % frames)
+        print("                    reference rates: Studio 0.3-0.9s per frame "
+              "(measured, `render-bridge.md`); Blender 540x960 preview about "
+              "0.2s per frame [unverified, their docstring]")
+    print("  previz cost       %d stills, and in Studio a still is one capture "
+          "(0.3-0.9s), so the whole strip is under a minute of capture"
+          % stills)
+    return {"shots": len(shots), "sets": len(places), "words": words,
+            "stills": stills, "frames": frames}
+
+
+def hms(secs):
+    m, s = divmod(int(round(secs)), 60)
+    h, m = divmod(m, 60)
+    if h:
+        return "%dh %dm" % (h, m)
+    return "%dm %ds" % (m, s)
+
+
+def sheet(directory, n_stills):
+    """Tile the stills in `directory` into one contact sheet."""
+    if not shutil.which("ffmpeg"):
+        sys.exit("missing ffmpeg on PATH")
+    stills = sorted(f for f in os.listdir(directory) if f.startswith("shot"))
+    if not stills:
+        sys.exit("no shot*.png stills in %s: capture them first" % directory)
+    rows = int(math.ceil(len(stills) / float(COLS)))
+    out = os.path.join(directory, "contact-sheet.jpg")
+    cmd = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
+           "-pattern_type", "glob", "-i", os.path.join(directory, "shot*.png"),
+           "-vf", "scale=%d:-1,tile=%dx%d:padding=4:margin=4:color=white"
+           % (THUMB, COLS, rows),
+           "-frames:v", "1", out]
+    res = subprocess.run(cmd, capture_output=True)
+    if res.returncode != 0:
+        sys.exit("ffmpeg failed: %s" % res.stderr.decode(errors="replace").strip())
+    print("%d stills -> %s (%d x %d grid of %dpx thumbs)"
+          % (len(stills), out, COLS, rows, THUMB))
+    if n_stills and len(stills) != n_stills:
+        print("NOTE: %d stills on disk against %d the plan calls for; the "
+              "checker will say which are missing" % (len(stills), n_stills))
+
+
+def main():
+    ap = argparse.ArgumentParser(
+        description=__doc__,
+        formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--plan", required=True, help="the episode plan JSON")
+    ap.add_argument("--counts", action="store_true", help="print the count sheet")
+    ap.add_argument("--sheet", default=None,
+                    help="build <DIR>/contact-sheet.jpg from the stills in DIR")
+    ap.add_argument("--per-frame", type=float, default=None,
+                    help="seconds per frame on the render machine, for the estimate")
+    args = ap.parse_args()
+
+    plan, shots = load(args.plan)
+    total = samples(plan, shots)
+    print()
+    if args.counts or not args.sheet:
+        counts(plan, shots, args.per_frame)
+    if args.sheet:
+        print()
+        sheet(args.sheet, total)
+    return 0
 
 
 if __name__ == "__main__":

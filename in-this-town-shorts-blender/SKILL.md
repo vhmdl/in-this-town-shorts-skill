@@ -44,14 +44,15 @@ Everything about the story is identical in both editions: the hook, the pacing, 
 
 Then measure, do not assume: run `scripts/check_episode.py` on the finished file, and report a miss as measured rather than changing the plan quietly.
 
-## The render route, in six steps
+## The render route, in seven steps
 
-1. Plan the episode: `formula.md` for the script, `hooks.md` for the first two seconds, `beat-sheet.md` for the 26 shots.
+1. Plan the episode: `formula.md` for the script, `hooks.md` for the first two seconds, `beat-sheet.md` for the beats and the length they add up to.
 2. Voice and word times: `audio.md`, then `scripts/captions_ass.py` for the caption file and the word timings.
 3. Build the scene in Blender: characters from `assets/avatars_classic/<name>/` through `vendor/blender/rbx_import.py`, places and light from `references/cast-and-places.md`.
-4. Render: `references/render-bridge.md` has the setup, the EEVEE settings, the camera rig and the per-shot depth of field, the lighting presets and grade, the loop and the frame naming.
-5. Assemble and burn the captions with ffmpeg, as `captions.md` says.
-6. Measure with `scripts/check_episode.py` and fix what it reports (`qa.md`).
+4. See it as stills first (`references/previz.md`): the character sheet, the look and set test, the frame strip at low samples, the count sheet. No full render starts until the strip is approved and `scripts/check_episode.py --plan <plan> --previz out/previz` reports no fail.
+5. Render: `references/render-bridge.md` has the setup, the EEVEE settings, the camera rig and the per-shot depth of field, the lighting presets and grade, the loop and the frame naming.
+6. Assemble and burn the captions with ffmpeg, as `captions.md` says.
+7. Measure with `scripts/check_episode.py` and fix what it reports (`qa.md`).
 
 ## What Blender costs, in one line each
 
@@ -67,6 +68,7 @@ All paths are under `references/`.
 | --- | --- |
 | script, hook, turn, ending | `formula.md`, `hooks.md` |
 | the beat sheet, the length it adds up to, where the transitions land | `beat-sheet.md`, `formula.md` |
+| the stills stage before the render, and the gate | `previz.md` |
 | voice, word times, mix, silence | `audio.md` |
 | captions and the ASS style | `captions.md` |
 | the cast, the build path, places, light | `cast-and-places.md` |
