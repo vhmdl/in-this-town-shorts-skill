@@ -2,11 +2,11 @@
 
 Generated 2026-12-09. Sizes are bytes on disk. `in-this-town-skill/` is the whole tree.
 
-## Top level: 3 files, 263.2 KB
+## Top level: 3 files, 263.8 KB
 
 | file | bytes | size |
 | --- | --- | --- |
-| `README.md` | 5169 | 5.0 KB |
+| `README.md` | 5697 | 5.6 KB |
 | `in-this-town-shorts-blender.md` | 136592 | 133.4 KB |
 | `in-this-town-shorts.md` | 127806 | 124.8 KB |
 
@@ -255,7 +255,7 @@ Generated 2026-12-09. Sizes are bytes on disk. `in-this-town-skill/` is the whol
 ## Total
 
 - **230 files**
-- **64.8 MB** (67989956 bytes)
+- **64.8 MB** (67990484 bytes)
 
 ### Where the weight is
 
@@ -263,7 +263,7 @@ Generated 2026-12-09. Sizes are bytes on disk. `in-this-town-skill/` is the whol
 - the 33 recipes (`in-this-town-shorts-blender/assets/recipes/`): 33 files, 12.9 KB
 - vendored build code (`in-this-town-shorts-blender/vendor/`): 10 files, 52.1 KB
 - the research files (`research/`): 6 files, 1.2 MB
-- everything else, both editions (skill text, 20 references, 6 scripts, the two bundles, the lineup sheet): 36 files, 680.0 KB
+- everything else, both editions (skill text, 20 references, 6 scripts, the two bundles, the lineup sheet): 36 files, 680.5 KB
 - biggest single file: `in-this-town-shorts-blender/assets/avatars_classic/grandma/body.png` at 1.9 MB
 
 If the size is a problem, the recipes plus the skill text and the research are 1.9 MB on their own; the 33 baked characters are the rest, and dropping them means a Windows Roblox install to rebuild any character before a render.

@@ -7,7 +7,7 @@
 | المحرك | Roblox Studio (المحرك الحقيقي) | Blender 4.2+ (EEVEE) |
 | الشخصيات | بتتبني في Studio بـ Luau من أرقام الكاتالوج | ٣٣ شخصية جاهزة جوّه الفولدر، بهندسة روبلوكس الحقيقية |
 | محتاج إيه | Roblox Studio مفتوح، وحساب | مفيش نت ولا حساب — Blender بس |
-| الحجم | ١٥٦ كيلو | ٦٤ ميجا (الكاست هو اللي واخد المساحة) |
+| الحجم | ١٣١ كيلو | ٦٤ ميجا (الكاست هو اللي واخد المساحة) |
 | الشكل | اللعبة نفسها | قريب جدًا منها؛ الإضاءة متعمولة بالإيد |
 
 فرق تاني مقصود في نسخة البليندر: **عمق الميدان** بيتغيّر حسب حجم اللقطة (blur في الخلفية على المتوسط والقريب، وصفر على الواسع) زي جدولهم، ونسخة Studio مالهاش DoF خالص زي ما اتقاس من الفيديوهات. الجدول الكامل للفروق جوّه `in-this-town-shorts-blender/SKILL.md` في أول الملف.
@@ -24,6 +24,8 @@
 
 **ملف واحد لكل نسخة:** `in-this-town-shorts.md` و `in-this-town-shorts-blender.md`. الاتنين يشتغلوا كسكيل مسطّح لو حطيتهم في مجلد السكيلز. نسخة البليندر **مش جوّاها الكاست** (٦٤ ميجا مش هتدخل ملف markdown) — لو هترندر، خد الفولدر.
 
+**الأبحاث:** الأرقام كلها من دراسة كاملة في فولدر `research/` (الـPDF النهائي، وCSV بـ٢٩ فيديو، ومونتاجين). ملخصها والأرقام اللي اتشالت منها في `references/research.md` جوّه كل نسخة.
+
 **الترخيص:** نصوص السكيل MIT. الكود اللي في `in-this-town-shorts-blender/vendor/` من مشروع Town Story Engine (MIT، النص في `vendor/LICENSE`)، والكاست مبني من meshes وهدوم روبلوكس — دي ملك روبلوكس وصنّاعها، بتُستخدم بترخيص روبلوكس مش بتترخّص مننا. التفاصيل في `vendor/NOTICE.md`.
 
 ---
@@ -37,7 +39,7 @@ Same measured numbers, same captions, same beat sheet, same QA. Only the render 
 | Renderer | Roblox Studio, the real engine | Blender 4.2+, EEVEE |
 | Characters | built in Studio from catalogue ids in Luau | 33 baked characters included, real Roblox geometry |
 | Needs | a Studio session and an account | Blender only, offline |
-| Size | 156 KB | 64 MB (the cast is the weight) |
+| Size | 131 KB | 64 MB (the cast is the weight) |
 | Look | the engine itself | very close; the light is hand-built |
 
 One more deliberate difference: the Blender edition uses **depth of field by shot size** (background blur on mediums and close-ups, none on wides) from their look table, while the Studio edition keeps the measured no-DoF rule. The full divergence table is at the top of `in-this-town-shorts-blender/SKILL.md`.
@@ -51,5 +53,7 @@ One more deliberate difference: the Blender edition uses **depth of field by sho
 Each edition is a self-contained skill folder (`SKILL.md`, `references/`, `scripts/`). Install one edition folder into `<project>/.opencode/skills/<name>/` or `~/.config/opencode/skills/<name>/`; do not drop this whole tree into a skills directory.
 
 **Single-file versions:** `in-this-town-shorts.md` and `in-this-town-shorts-blender.md`, each valid as a flat skill. The Blender bundle does not carry the cast; use the folder for renders.
+
+**The research:** every number comes from a full-sample study in `research/` at the root: the final PDF, the 29-video CSV and two frame montages. `references/research.md` in each edition summarises it and names the claims it withdrew.
 
 **Licence:** skill text MIT. The code under `in-this-town-shorts-blender/vendor/` is Town Story Engine (MIT, see `vendor/LICENSE`); the cast is built from Roblox meshes and catalogue clothing, which belong to Roblox and their creators and are used under Roblox's terms, not licensed by us. Details in `vendor/NOTICE.md`.
