@@ -1,6 +1,6 @@
 ---
 name: in-this-town-shorts
-description: Make a vertical (9:16) narrated Roblox story short in the measured "in this town" format: 62-90 s, 26 shots, a hard cut every 2.4-2.7 s, a six-word hook inside 1.9 s, word-timed captions at 0.30 s per word, daylight Roblox town sets. Use when writing, storyboarding, voicing, captioning, rendering or QA-checking one of these videos, or when someone asks for a Roblox story short, an "in this town" episode, a part 1 / part 2 TikTok story, a beat sheet, or a caption file for one.
+description: Make a vertical (9:16) narrated Roblox story short in the measured "in this town" format: the story sets the length with a 60 s floor, about 26 beats at a measured 2.5 s median shot, a six-word hook inside 1.9 s, word-timed captions at 0.30 s per word, daylight Roblox town sets. Use when writing, storyboarding, voicing, captioning, rendering or QA-checking one of these videos, or when someone asks for a Roblox story short, an "in this town" episode, a part 1 / part 2 TikTok story, a beat sheet, or a caption file for one.
 license: MIT
 compatibility: any agent that reads SKILL.md (opencode, Claude Code, Codex); the scripts need python3, ffmpeg and ffprobe
 metadata:
@@ -14,8 +14,8 @@ One vertical (9:16) narrated Roblox story short, built to numbers measured from 
 
 ## The ten non-negotiables
 
-1. **62-68 s**, 26 shots, a hard cut every **2.4-2.7 s**, first cut at **2.5 s**. Nothing over 90 s; no shot over 4 s except the final hold.
-2. **Hard cuts only**: no dissolve, no glitch, no zoom-blur. One whip-pan at most.
+1. **The story sets the length, with one floor: 60 s.** Build the beats the story needs (26 in the worked example, which lands at 65 s); nothing else about length is fixed. No shot under **0.7 s**, none over **4 s** except the final hold. The floor is the only duration rule because it is the only duration fact with evidence behind it: in a 382-video pool, 8 videos sit at 50-60 s against 37 at 60-70 s, a **4.6x step across the minute** (`formula.md`).
+2. **Hard cuts carry the episode.** Whip, punch-in, fade and insert are the only other moves, each with a place and a frame count in the transition table in `formula.md`. No dissolve, no glitch, no zoom-blur.
 3. **No depth of field**, and no blur except motion blur on a fast move.
 4. The **first six words** land inside **1.9 s**, opening on "In this town".
 5. The **last line closes the opening sentence**.
@@ -34,7 +34,7 @@ All paths are under `references/`.
 | Need | Read |
 | --- | --- |
 | script, hook, turn, ending | `formula.md`, `hooks.md` |
-| the 65-second shot layout | `beat-sheet.md` |
+| the beat sheet, the length it adds up to, where the transitions land | `beat-sheet.md`, `formula.md` |
 | voice, word times, mix, silence | `audio.md` |
 | captions and the ASS style | `captions.md` |
 | characters, faces, places, light | `cast-and-places.md` |
@@ -70,7 +70,13 @@ Everything here is measured from 50 videos in the "in this town" format (22 acco
 
 The 50 videos were sampled from the most-viewed end of the format. Views are read off the profile grid, so they are rounded (105.6M, not an exact count). Nothing here is a claim about what makes a video go viral.
 
-### Duration is the one number that separates the top from the rest
+### Duration: the story sets the length, and 60 s is the floor
+
+**The story sets the length.** Build the beats the story needs, let the words set the time at 0.30 s per word, and the total falls out (`beat-sheet.md`, "How the length falls out"). There is no target length and no ceiling.
+
+**One duration rule, and it is a floor: 60 s.** [M] In a pool of 382 videos from the trend's hashtags, binned by duration in 5-second steps: 3 sit at 50-55 s and 5 at 55-60 s (8 below the minute), against 19 at 60-65 s and 18 at 65-70 s (37 above it). That is a 4.6x step across the minute mark. Something at 60 s changes what creators do. [I] The usual reading is the monetisation threshold, but the histogram shows a threshold exists, not why. It is the only duration fact that survived a test, which is why it is the only duration number left in this skill.
+
+**What is description, not a rule.**
 
 | Measure | Top 10 | The other 40 |
 | --- | --- | --- |
@@ -80,25 +86,40 @@ The 50 videos were sampled from the most-viewed end of the format. Views are rea
 | Median brightness | 130/255 | 129/255 |
 | Median saturation | 39% | 43% |
 
-[M] Across all 50: median duration 108 s, range 62-314 s. Videos under 70 s have a median of 12.2M views; videos between 100 and 140 s have 7.6M. The correlation between duration and views is negative, -0.24.
+[M] Across all 50: median duration 108 s, range 62-314 s. Read the table as a description of two hand-picked groups. When the whole pool was tested instead of two chosen halves the difference went away: **Spearman 0.01 between duration and plays across 382 videos**, and 0.008 across the 155 in this format. The earlier "shorter wins" reading, and the -0.24 correlation computed on the 50-video set, are **withdrawn**: they describe how the sample was chosen, not what the audience rewards. `research.md` has the numbers.
 
-The rhythm and the lighting are the same in both halves. The length is not. [I] A shorter video collects the same number of taps over a shorter distance, so completion rate rises. The data supports that reading from three angles (median, duration bands, negative correlation) without proving it.
+So a story that needs 26 beats lands where its lines land: the worked example in `beat-sheet.md` happens to run 65 s, and a story with more cases and longer lines runs 80 s. Both are inside the format. Only the 60 s floor is not negotiable.
 
-**Rule:** target 62-68 s, and 65 s is the template. Anything over 90 s is outside the band where the short videos in the sample sit. Do not go under 62 s to chase the number: below that there is no room for the structure in `hooks.md`.
+### Cuts and transitions
 
-### Cuts
+**The baseline, stated honestly first.** Cadence and the transition mix did not separate winners from low-view videos: 10.5 cuts against 10.0 in the first 30 s (p = 0.46), and the shares run hard cut 44.8% against 53.3%, whip 26.0% against 22.8%, zoom 24.0% against 21.0%, fade 5.2% against 3.0%, with the largest gap pointing the wrong way. So the table further down is **craft**, built from what the winners' footage looks like shot by shot, not a rule the numbers prove. What the corpus does support is the vocabulary, the floors and the ceilings:
 
 - [M] 22.2 cuts per minute (p10 17.8, p90 26.0). That is one shot every ~2.7 s.
 - [M] Shot length: median 2.5 s, p10 1.5 s, p90 4.0 s. No shot longer than about 8 s in any video of the sample.
-- [M] High-resolution measurement (0.1 s) on the top video: shots between 0.7 s and 2.8 s.
+- [M] High-resolution measurement (0.1 s) on the top video: shots between 0.7 s and 2.8 s. **Nothing under 0.7 s**, and that is the floor for any shot here.
 - [M] First cut: median 2.5 s. 22 of 50 videos (44%) cut inside the first 2 s, 41 of 50 (82%) inside the first 4 s.
+- [M] Cuts land on word boundaries and in the middle of speech: the last word of a sentence completes, then the cut. The median distance from a pause to the nearest cut is 0.58-0.68 s.
 - [M] Hard cuts dominate by a wide margin. Every cut checked by eye was a straight cut, no dissolve.
-- [M] Whip pan with motion blur exists, at most as a transition. Punch-in exists as a sudden zoom inside the same scene. No evidence of made effect transitions (glitch, zoom blur).
+- [M] Whip pan with motion blur exists, at most as a transition. Punch-in exists as a sudden zoom inside the same scene. No evidence of made effect transitions (glitch, zoom blur). Hard cut, whip, punch-in and a rare fade are the whole vocabulary.
 - [M] No freeze longer than 1 s in any of the 50.
 
 **Rhythm:** [M] 3.74 cuts per 10 s across the 50. Counting in-shot motion (zoom, shake, an element entering) the total rises to 12.2 events per 10 s. The top 10 sit at 12.7, so there is no real difference.
 
 [M] Per-10-second cut map for the top 10 is flat: 3 to 5 cuts in every window from start to finish, no build-up and no slow-down. The last window is the calmest in almost every video (0 to 2 cuts), so the ending is left on a longer shot to close the sentence.
+
+#### The transition table
+
+Frame counts are at 30 fps, so 1 frame = 33 ms. [M] is measured in the corpus, [C] is craft convention the corpus cannot confirm at 2 frames per second, [I] is inference.
+
+| Transition | When it is right | How long it takes | Where in the beat | Source |
+| --- | --- | --- | --- | --- |
+| **Hard cut** | the default: every cut, unless one of the four below earns its place | instant, one frame. Place it **1 frame (33 ms) before the stressed syllable starts**, so the new frame is already up when the syllable lands | everywhere; the escalation (beats 3-9) and the turn (10-14) are carried by hard cuts alone | [M] every cut by eye is straight, and cuts land on word boundaries in the middle of speech; [C] the one-frame lead |
+| **Whip pan or blur** | the next place is far, or the energy has to jump: the outgoing shot needs a fast directional move, and the incoming shot continues in the same direction | the blurred stretch covers **4-6 frames (0.13-0.20 s)**; the fully smeared frames stay under 0.2 s or it reads as a mistake | out of the hook into the first case (2-3), or on a place change inside the escalation (3-9) | [M] whips exist, 26.0% of winner transitions against 22.8% low-view; [C] the frame count, because 2 fps cannot resolve a 0.2 s blur |
+| **Zoom or speed ramp** (punch-in) | the line is the point and the frame must tighten on the same subject without cutting away | the size change completes in **2-3 frames (0.07-0.10 s)**: the measured punch-in is sudden, not a slow push. If you ramp, keep the acceleration under 0.2 s so it still reads as a punch | on the reveal word in the turn (10-14), or on the last word of a case in the escalation | [M] punch-ins exist as sudden zooms, 24.0% against 21.0%; [C] the ramp curve |
+| **Fade** | the close, and only the close: the episode ends on a held beat instead of a cut | a dip to black over **6-9 frames (0.2-0.3 s)**, so it reads as a dip; the final fade can run 0.4-0.6 s because nothing follows it | into or on the last beat (26) | [M] fade share 5.2% against 3.0%, the last window is the calmest (0-2 cuts), no freeze over 1 s; [C] the durations |
+| **Reaction or insert cut** | a line needs a listener's face or a detail to land: cut to it for one or two words, then back | never under **0.7 s** (the measured floor for any shot), so 0.7-1.0 s; leave on the next word boundary | after a case in the escalation, or on the mother's freeze in the choice (15-20) | [M] the 0.7 s floor from the 0.1 s-resolution pass; [C] the one-to-two-word placement |
+
+**Playing with half-seconds.** The units you actually control are the word (0.30 s), the sentence (3-7 words, 1-2 s) and the shot (0.7-4.0 s). Half a second is between one and two words, so it is the smallest change that still reads as a decision: 0.5 s more on a shot buys one word of narration and the pause after it. Tune in half-seconds, then look at the caption file, because `captions_ass.py` reports every shot whose words no longer fit their slot.
 
 ### The hook
 
@@ -139,6 +160,8 @@ Full spec and the ASS style: `captions.md`.
 **Characters.** [M] Head large against the body (about 1:2.5), cylindrical or cubic limbs, no visible joints, hands often undefined. Face: two black dot eyes, a line or simple shape for a mouth. Three states only: neutral, sad (slanted eyebrows), smiling. Transitions between states are instant swaps, not rigging. One distinguishing clothing item per character (a blue police cap with a gold star, a white tank top, a red headband, a school uniform), which is what makes the character readable in a wide shot. 1 to 3 recurring characters per story. Crowds of 10+ only in street and field shots. The same character keeps the same clothes and colours across shots and across videos on the same account; between accounts the characters differ completely while the visual vocabulary stays the same. Some accounts burn the @handle in the middle of the frame.
 
 **Camera.** [M] Close-ups at eye level or slightly below, background still readable, no bokeh. Wides very low, at ground or water level. Overhead or top-down at 60 to 90 degrees for crowds. A foreground obstacle in most shots (chain-link fence, a head at the frame edge, a lamp post); this is the strongest signal that the shot is framed rather than an overview. Slow drift inside a shot, never random handheld. Fast movement only as a transition.
+
+**Two things that look like winner traits and are not.** The one-word face close-up and the interior set both belong to the **low-view** column: a close-up on a face with a single word under it appears in 2 of 10 winners against 6 of 19 low-view videos, and an interior appears in 4 of 10 winners against 12 of 19 low-view. Neither is a thing to copy. Use a close-up when the line needs a face and an interior when the story needs a room, and do not reach for either because it feels like the format.
 
 **Town vocabulary.** [M] Every account builds the same town from the same parts: main road with double lane markings and sidewalks, detached houses with a lawn and a fence, a brick store with a glass front, a chain-link fence, a forest with a waterfall, a sports field with a scoreboard, and interiors (kitchen with a microwave, bedroom, living room). Accounts differ in their assets, not in their layout: straight streets, low angles. [I] That is why the place is familiar from the first second.
 
@@ -298,15 +321,26 @@ The craft rules below are craft, not findings. The frame-element inventory in `r
 
 `references/beat-sheet.md`
 
-## The 26-shot, 65-second beat sheet
+## The beat sheet: 26 beats, and the length they add up to
 
-This is the template the kit ships, with its caption times computed by `scripts/captions_ass.py` rather than typed by hand. `assets/beat-sheet-65s.json` is the machine-readable version and the input to the caption generator.
+The kit ships one worked example, with its caption times computed by `scripts/captions_ass.py` rather than typed by hand. `assets/beat-sheet-65s.json` is the machine-readable version and the input to the caption generator. Its total is 65.0 s because of what these 26 beats happen to say. That is the example's arithmetic, not a target.
 
-### Shape of the 65 seconds
+### How the length falls out
 
-- 26 shots in 65.0 s: 25 cuts, 23.1 cuts per minute, median shot 2.4 s, longest 2.7 s.
+There is no fixed length. The length is what the beats need, and you can work it out before you render:
+
+1. **Count the words.** Each word takes 0.30 s (the measured caption cadence, `captions.md`), plus 0.15 s on the last word of a sentence.
+2. **Add the silent beats.** The sound motif after the hook and the pauses between cases are part of the length. In the example the sentence-end holds and the silent beats come to about 7 s on top of the words.
+3. **Bound each shot.** No shot under 0.7 s and none over 4.0 s except the last one (measured floors and ceilings, `formula.md`). If a line does not fit its slot, trim a word or split the beat; do not push a shot under 0.7 s.
+4. **Check the total against the one rule: 60 s.** Under that, the episode is outside the only duration fact with evidence behind it (the 4.6x step across 60 s, `formula.md`). Over it, anything the story needs is fine.
+
+The example: 191 words, 104 caption groups, the last word ending at 64.30 s, total 65.0 s. A story with 240 words at the same pacing lands near 78 s, and that is just as much inside the format.
+
+### Shape of the example
+
+- 26 shots in 65.0 s: 25 cuts, 23.1 cuts per minute, median shot 2.4 s, longest 2.7 s. The measured winners sit at a 2.5 s median and 22.2 cuts per minute, so this example falls inside that description. A description, not a target.
 - 15 daylight shots (1-9 and 21-26) and 11 dusk shots (10-20). If you want to stay in daylight, keep 10-20 as late daylight with a high sun.
-- The hook finishes at 1.90 s and the first cut lands at 2.50 s.
+- The hook finishes at 1.90 s and the first cut lands at 2.50 s. Both measured: six words inside 1.9 s, and 44% of the sample cuts inside its first 2 s.
 - Three recurring places carry the episode: the main street, his house, the brick store, plus the sports field for the crowd shots. Big stories revisit the same place from a new angle instead of opening a new place at every cut.
 - 191 spoken words, 104 caption groups, 0.30 s per word.
 
@@ -351,11 +385,21 @@ This is the template the kit ships, with its caption times computed by `scripts/
 
 ### How to use it
 
-1. Copy `assets/beat-sheet-65s.json`.
-2. Rewrite `text` on each shot, keeping the word count of each shot within about one word of the original. The shot durations are the constraint, not the words.
-3. Run `python3 scripts/captions_ass.py --plan my-episode.json --ass out/captions.ass --timings out/word-timings.json`.
-4. Read the NOTE lines. Each one is a shot that does not fit its slot; trim a word or give the shot 0.3 s.
-5. Render to the durations in the sheet, then run `scripts/check_episode.py` on the finished file.
+1. Start from `assets/beat-sheet-65s.json`, or write the beat list the story needs.
+2. Write the `text` of each beat first. Then set each shot's `start` and `end` from its words: 0.30 s each, plus the silent beat where one belongs, inside the 0.7-4.0 s bounds. The words set the time, not the other way round.
+3. Run `python3 scripts/captions_ass.py --plan my-episode.json --ass out/captions.ass --timings out/word-timings.json`. It prints the total length and warns when it is under 60 s.
+4. Read the NOTE lines. Each one is a shot whose words do not fit its slot; trim a word or give the shot 0.3 s.
+5. Render to the durations in your plan, then run `scripts/check_episode.py` on the finished file. It measures whatever length came out; it does not expect 65 s.
+
+### Where the transitions land
+
+Every cut in this example is a hard cut, which is what nine cuts in ten are in the measured videos. The other four moves each earn a specific place, with the frame counts in `formula.md` ("Cuts and transitions"). By beat:
+
+- **1-2, hook to rule:** hard cut only. The first cut is the smallest move that still counts: a wide of the street to a close-up of the legs.
+- **3-9, escalation:** hard cuts. One whip if the next place is far (fence to store), one insert on the detail that pays off (the kid on the grass).
+- **10-14, turn:** hard cuts, plus a punch-in on the line that states the rule ("It only follows the people who run").
+- **15-20, choice:** hard cuts. A reaction cut on the mother's freeze is the one place an insert is the point.
+- **21-26, flip and close:** hard cuts, then one fade on the last beat if the episode should close rather than stop.
 
 ### One honest caveat
 
@@ -438,7 +482,7 @@ Everything else is continuous. A pause over about 0.8 s anywhere else reads as a
 
 - `town-story-engine` targets about **4.3 words per second**, which is roughly 30% faster than anything measured in the corpus (3.28-3.61 in the transcribed videos, median 3.38). We keep 3.3-3.6. Their number would compress a 65 s episode to about 50 s of speech.
 - It asks for "no pauses over 0.8 s". That is compatible with our data and worth keeping as a floor; our structural exceptions are the hook beat and the music stretch in section 5.
-- Its first-video guidance is 45-60 s. Ours is 62-68 s, because below 62 s there is no room for the four-beat structure in `hooks.md`.
+- Its first-video guidance is 45-60 s. Ours is a 60 s floor and no ceiling: the four-beat structure in `hooks.md` needs room, and 60 s is the only duration line the data supports.
 
 ---
 
@@ -514,12 +558,13 @@ What the numbers mean:
 
 - **grid** is the cadence inside a caption block. This is the number that must sit at 0.30 s.
 - **on screen** is the average including the silent beats between shots. It is always lower than the grid. Do not chase it up: the silent beat after the hook is a measured feature, not a defect.
+- **length** is the last word's end, and it is whatever the beats need. There is no target: the only duration rule is the 60 s floor, and the script warns under it.
 - **hook** is where the sixth word ends. It must be at or under 1.90 s.
 - **NOTE** lines are shots whose words do not fit their slot at 0.30 s per word. By default the block is squeezed to end exactly on the cut, so no two captions overlap and every cut still lands on a word boundary. The real fix is the writing: trim a word, or give the shot 0.3 s more.
 
 ### The two anchors
 
-- `--anchor shot` (default) starts each shot's caption block at that shot's in-point, so the caption clock restarts at every cut. This is how the 65 s template was built, and it is what keeps the cuts on word boundaries.
+- `--anchor shot` (default) starts each shot's caption block at that shot's in-point, so the caption clock restarts at every cut. This is how the worked example in `assets/beat-sheet-65s.json` was built, and it is what keeps the cuts on word boundaries.
 - `--anchor flow` runs one continuous clock across the episode. Use it when a voice track already exists and sets the length; add `--fit-to 64.2` to land the last word on the end of the audio.
 
 The measured pipeline runs the other way round: the voice is recorded first and the edit is cut on the caption track. When you have the audio, generate in `flow` mode and place the cuts on the word boundaries the generator reports.
@@ -660,7 +705,7 @@ The 12-expression map in `town-story-engine` is not a set to take: `tools/classi
 4. **Chain-link fence**: walks through the foreground as depth. The strongest single signal that a shot is framed rather than an overview.
 5. **Sports field with a scoreboard**: grass, lines, a board that reads a number. Built for the countdown.
 6. **Forest and waterfall**: water, trees, broken light. For quiet or for a disappearance.
-7. **Interiors**: kitchen with a microwave, bedroom, living room. Not needed in every episode.
+7. **Interiors**: kitchen with a microwave, bedroom, living room. Not needed in every episode, and not a winner trait: an interior appears in 4 of 10 winners against 12 of 19 low-view videos, so build one when the story needs the room, not because it looks like the format.
 
 **Build places as code**, one builder function per kind (`build_street`, `build_room(kind)`), everything under one folder, runnable again. Put walls and solid buildings in a `Buildings` sub-folder, because the camera collision check only needs those; furniture and props go elsewhere.
 
@@ -713,7 +758,7 @@ Within the look, one colour world per place (warm red-orange, cold blue, green-g
 - `town-story-engine` sets narration at about 4.3 words per second and plans "a new picture about every second". We measured 3.3-3.6 words per second and a median shot of 2.5 s. Ours are measured from 50 videos; theirs are engine defaults. Use ours.
 - It also caps shots at 3 s. Our cap is 4 s except the final hold, and our median is 2.5 s. Same direction, different number; `qa.md` holds the one we check.
 - Its script skill wants the first sentence at 12 words or fewer. Our hook is six words inside 1.9 s. Their number is a ceiling, ours is the target.
-- Its default video length is about 90 s, with 45-60 s for a first video. Our target is 62-68 s with a hard ceiling at 90 s.
+- Its default video length is about 90 s, with 45-60 s for a first video. Ours is a 60 s floor and no ceiling: the story sets the length.
 - It ships "one-word captions". Our measured spec is 1-2 words at 0.30 s per word. Neither repo fixes a caption position; `captions.md` does.
 
 ---
@@ -970,7 +1015,7 @@ The imported material needs its licences checked before anything is redistribute
 
 The repo's own editorial defaults are not ours, and ours are measured. Where they differ:
 
-- It plans a 74 s episode with 46 shots (median shot about 1.6 s) against our 26 shots in 65 s (median 2.4-2.7 s). Use its machinery, not its cadence.
+- It plans a 74 s episode with 46 shots (median shot about 1.6 s) against our ~26 beats at a 2.5 s median shot. Use its machinery, not its cadence.
 - It measures "share of time in shots of 3 s or longer" as a quality signal; our sample has a median shot of 2.5 s and no shot over about 8 s, so that metric does not transfer. `qa.md` holds the numbers we check.
 - It treats caption size, position and colour as pure style. We have a measured spec: 1-2 words, 0.30 s per word, bottom third, 340 px up. Ours wins by default; break it only if the user asks.
 - It suggests two or more people in frame "40-60% of the time" as a production target. Our measured floor is two or more people in at least 25% of shots. Different metrics, both useful: ours is the floor, theirs is the aim.
@@ -996,15 +1041,17 @@ It exits 0 when nothing fails and 1 when something does, so it can gate a render
 
 | Check | Pass | How it is measured |
 | --- | --- | --- |
-| Duration | 62-68 s (hard ceiling 90 s) | `ffprobe` format duration |
+| Duration | 60 s or more, no ceiling: the story sets the length | `ffprobe` format duration |
 | Resolution | 1080x1920 | `ffprobe` stream size |
 | Frame rate | 30 | `ffprobe` |
-| Shots | 24-28 (26 in the template) | frame differences at 10 fps, RGB 32x18, cuts above a floor of 0.06 |
-| Median shot length | 2.4-2.7 s | median of the gaps between cuts |
-| Cuts per minute | 22-26 | cut count over duration |
-| First cut | 2.4-2.5 s | first detected cut |
-| First cut inside 4 s | yes | 82% of the sampled videos cut inside their first 4 s, 44% inside their first 2 s |
+| Shots | info only: whatever the beats need | frame differences at 10 fps, RGB 32x18, cuts above a floor of 0.06 |
+| Median shot length | info only: the winners' median is 2.5 s | median of the gaps between cuts |
+| Cuts per minute | info only: the winners sit at 22.2 | cut count over duration |
+| First cut | info only: the winners' median is 2.5 s | first detected cut |
+| Shortest shot | 0.7 s or more | min shot length; 0.7 s is the floor in the 0.1 s-resolution pass |
 | Longest shot | 4 s or less, except the final hold | max shot length |
+| Final hold | at most 1 s after the last caption ends | video duration minus the last caption end; a longer tail is a dead hold |
+| Captions inside the video | the last caption ends at or before the video end | last `.ass` event end against the duration |
 | Mean brightness | 110-150 of 255 | mean `YAVG` over the whole file, sampled at 160 px wide |
 | Loudness | -14 to -16 LUFS | `loudnorm` summary, integrated |
 | Hook | the first six words end at 1.9 s or earlier | word-timing JSON |
@@ -1014,7 +1061,7 @@ It exits 0 when nothing fails and 1 when something does, so it can gate a render
 | Overlapping captions | 0 | any event starting before the previous one ends |
 | Cuts on a word boundary | 90% or more within 0.12 s | every cut compared to the nearest word start or end |
 
-Two rows are informational and always pass: the cut detector's threshold, and the average caption coverage across the episode.
+Several rows are informational and always pass: the cut detector's threshold, the shot count, the pacing medians, the first cut and the caption coverage. They describe what the winners did. They are not targets.
 
 ### What the script cannot check, and you have to look at
 
@@ -1035,7 +1082,7 @@ For the same reason, the number of shots can read one or two low on a real episo
 
 ### The numbers that matter most
 
-If you only check four things: duration 62-68 s, first cut at 2.5 s, six words inside 1.9 s, and 0.30 s per word. Those four are the difference between an episode in this format and a video that looks like it.
+If you only check four things: the episode is at or over 60 s, no shot runs past 4 s, six words land inside 1.9 s, and the words sit at 0.30 s each. Those four are the difference between an episode in this format and a video that looks like it.
 
 ---
 
@@ -1066,16 +1113,20 @@ references/captions.md and references/qa.md before writing anything.
 
 MEASURED BASELINE
 A frame-by-frame teardown of 50 real videos in this niche (22 accounts, 10,783 frames at
-2 per second) plus word-level audio from the top 10. Treat every number below as a hard
-constraint, not a suggestion.
+2 per second) plus word-level audio from the top 10. Treat the floors and the caption
+rules below as hard. The pacing numbers describe what the winners did, so aim at their
+shape rather than treating them as a test to pass.
 
-- Duration 62-68 s. (Top-10 median 76 s, the rest 112 s; length correlates negatively
-  with plays. Nothing over 90 s.)
-- 26 shots, each 2.4-2.7 s (measured median 2.5 s, p10 1.5, p90 4.0; no shot longer than
-  4 s except the final hold).
-- Cut rate 22-26 cuts per minute. Hard cuts only: no dissolve, no glitch, no zoom-blur
-  transition. One whip-pan at most, used as a transition.
-- First cut at 2.4-2.5 s; 82% of the sampled videos cut inside their first 4 s.
+- Length: the story decides, with one hard floor of 60 s. The full-corpus test found no
+  duration-plays correlation (Spearman 0.01 over 382 videos); the only real feature is a
+  4.6x step across 60 s. Do not pad to a target and do not cut the story to hit one.
+- About 26 beats, each shot 0.7-4.0 s (winners' median 2.5 s, p10 1.5, p90 4.0; no shot
+  under 0.7 s, none over 4 s except the final hold). More beats if the story needs them.
+- Hard cuts carry the episode. Whip, punch-in, fade and insert are the only other moves,
+  each with a place and a frame count in the transition table in `formula.md`. No dissolve,
+  no glitch, no zoom-blur. The measured cut rate is 22.2 per minute, a description of the
+  winners rather than a target.
+- First cut around 2.5 s in the measured videos, and 82% of them cut inside their first 4 s.
 - Hook: exactly 6 words inside the first 1.9 s, opening on "In this town", in the shape
   "<universal rule about everybody> ... except me" or "<premise>, and here is the rule".
   The hero must be big, sharp and readable by 1.5 s: medium distance, head 10-15% of the
@@ -1220,7 +1271,9 @@ Same creator, same visual style, three orders of magnitude apart. Whatever separ
 
 ### 6. The one number of ours this study corrects
 
-**Our 62-68 s band is a pacing default, not a measured winning range.** The winners' own median duration is **75.8 s** (`research/full_sample.csv`), the same-format corpus above 50k plays sits at 108.4 s median, and the low-view group at 121.0 s. With a Spearman of 0.01, none of that is a rule, and the earlier "shorter wins" reading does not survive the full corpus. Keep 62-68 s as the working target because it is the length the beat sheet and the caption timings are built on, and because it sits safely above the 60-second cliff. Do not present it as what the winners do.
+**The 62-68 s band is gone.** The winners' own median duration is **75.8 s** (`research/full_sample.csv`), the same-format corpus above 50k plays sits at 108.4 s median, and the low-view group at 121.0 s. With a Spearman of 0.01, none of that is a rule, and the earlier "shorter wins" reading does not survive the full corpus.
+
+What replaced it: the story sets the length, and **60 s is the only duration number left in the skill**, as a floor, because it is the only duration fact with evidence behind it (the 4.6x step in section 1). The beat sheet derives the length from the beats and their words at 0.30 s each, the caption generator follows the plan, and the checker measures whatever length came out and fails only below 60 s. The rule lives in `formula.md` ("Duration") and `beat-sheet.md` ("How the length falls out").
 
 A note on the PDF: its full-sample table lists the duration row as 108.4 against 121.0. 108.4 is the same-format above-50k corpus median, not the ten winners' median; `partC` states it that way and the CSV gives 75.8 for the ten. The CSV figure is the one to use for the winners.
 
@@ -1278,7 +1331,7 @@ Timing model, from the measured teardown:
 
 Anchors
   shot  (default) each shot's words start at that shot's in-point, so the
-        caption clock restarts at every cut. This is how the 65 s template in
+        caption clock restarts at every cut. This is how the worked example in
         assets/beat-sheet-65s.json is built.
   flow  one continuous clock across the episode, ignoring shot starts. Use
         this when you have the voice track and want captions to follow it.
@@ -1487,6 +1540,9 @@ def main():
           % (args.wps, 1.0 / args.wps))
     print("on screen %.2f words/s counting the gaps between shots"
           % (len(words) / span if span else 0))
+    print("length %.2fs   (floor 60.0s; the story sets the rest)" % words[-1]["e"])
+    if words[-1]["e"] < 60.0:
+        print("WARN: %.2fs is under the 60 s floor" % words[-1]["e"])
     if hook_n:
         print("hook: first six words end at %.2fs (target <= 1.90s)"
               % words[5]["e"])
@@ -1666,27 +1722,26 @@ def main():
         rows.append((name, measured, status, target))
 
     dur = info["duration"]
-    add("duration", "%.1fs" % dur, verdict(dur, 62, 90),
-        "62-68s target, hard ceiling 90s")
+    add("duration", "%.1fs" % dur, PASS if dur >= 60.0 else FAIL,
+        "60s floor (the only duration rule); the story sets the length")
     add("resolution", "%dx%d" % (info["width"], info["height"]),
         PASS if (info["width"], info["height"]) == (1080, 1920) else FAIL,
         "1080x1920")
     add("frame rate", "%.2f" % info.get("fps", 0),
         PASS if abs(info.get("fps", 0) - 30) < 0.5 else WARN, "30")
-    add("shots detected", "%d" % len(shot_len),
-        PASS if 24 <= len(shot_len) <= 28 else WARN,
-        "24-28 (26 in the template)")
+    add("shots detected", "%d" % len(shot_len), PASS,
+        "info only: whatever the beats need (26 in the worked example)")
     med_shot = statistics.median(shot_len)
-    add("median shot length", "%.2fs" % med_shot, verdict(med_shot, 2.3, 2.8),
-        "2.4-2.7s")
+    add("median shot length", "%.2fs" % med_shot, PASS,
+        "info only: the winners' median is 2.5s, not a target")
+    add("shortest shot", "%.2fs" % min(shot_len),
+        PASS if min(shot_len) >= 0.65 else WARN, ">=0.7s (measured floor)")
     rate = len(cut_times) / (dur / 60.0)
-    add("cuts per minute", "%.1f" % rate, verdict(rate, 21, 27), "22-26")
+    add("cuts per minute", "%.1f" % rate, PASS,
+        "info only: the winners sit at 22.2")
     first = cut_times[0] if cut_times else None
-    add("first cut", "%.2fs" % first if first else "none",
-        verdict(first, 2.2, 2.9), "2.4-2.5s")
-    early = first is not None and first <= 4.0
-    add("first cut inside 4s", "yes (%.2fs)" % first if early else "no",
-        PASS if early else FAIL, "82% of the sample cut inside 4s, 44% inside 2s")
+    add("first cut", "%.2fs" % first if first else "none", PASS,
+        "info only: the winners' median is 2.5s")
     add("longest shot", "%.2fs" % max(shot_len),
         PASS if max(shot_len) <= 4.0 else WARN, "<=4s except the final hold")
     add("cut detector", "floor %.2f, used %.2f (median frame diff %.3f)"
@@ -1703,10 +1758,12 @@ def main():
         add("loudness", "no audio stream", WARN, "-14 to -16 LUFS")
 
     boundaries = []
+    last_caption_end = None
     if args.timings:
         with open(args.timings) as fh:
             timings = json.load(fh)
         boundaries = [t for w in timings for t in (w["s"], w["e"])]
+        last_caption_end = timings[-1]["e"]
         if len(timings) >= 6:
             hook = timings[5]["e"]
             add("hook", "6 words end %.2fs" % hook,
@@ -1724,6 +1781,7 @@ def main():
     if args.ass:
         events = read_ass(args.ass)
         if events:
+            last_caption_end = events[-1]["end"]
             if not boundaries:
                 boundaries = [t for e in events for t in (e["start"], e["end"])]
             mx = max(len(e["text"].split()) for e in events)
@@ -1740,6 +1798,15 @@ def main():
         pct = 100.0 * len(on) / len(cut_times)
         add("cuts on a word boundary", "%.0f%% (%.2fs tolerance)" % (pct, tol),
             PASS if pct >= 90 else (WARN if pct >= 70 else FAIL), ">=90%")
+
+    if last_caption_end is not None:
+        tail = dur - last_caption_end
+        add("final hold", "%.2fs after the last word" % tail,
+            PASS if tail <= 1.0 else (WARN if tail <= 2.5 else FAIL),
+            "<=1.0s (no freeze over 1s in the 50); a longer tail is a dead hold")
+        add("captions inside the video",
+            "last caption ends at %.2fs of %.2fs" % (last_caption_end, dur),
+            PASS if last_caption_end <= dur + 0.05 else FAIL, "in sync with the file")
 
     width = max(len(r[0]) for r in rows)
     print("%-*s  %-46s  %-4s  %s" % (width, "check", "measured", "", "target"))

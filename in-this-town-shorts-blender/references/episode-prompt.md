@@ -21,16 +21,20 @@ references/captions.md and references/qa.md before writing anything.
 
 MEASURED BASELINE
 A frame-by-frame teardown of 50 real videos in this niche (22 accounts, 10,783 frames at
-2 per second) plus word-level audio from the top 10. Treat every number below as a hard
-constraint, not a suggestion.
+2 per second) plus word-level audio from the top 10. Treat the floors and the caption
+rules below as hard. The pacing numbers describe what the winners did, so aim at their
+shape rather than treating them as a test to pass.
 
-- Duration 62-68 s. (Top-10 median 76 s, the rest 112 s; length correlates negatively
-  with plays. Nothing over 90 s.)
-- 26 shots, each 2.4-2.7 s (measured median 2.5 s, p10 1.5, p90 4.0; no shot longer than
-  4 s except the final hold).
-- Cut rate 22-26 cuts per minute. Hard cuts only: no dissolve, no glitch, no zoom-blur
-  transition. One whip-pan at most, used as a transition.
-- First cut at 2.4-2.5 s; 82% of the sampled videos cut inside their first 4 s.
+- Length: the story decides, with one hard floor of 60 s. The full-corpus test found no
+  duration-plays correlation (Spearman 0.01 over 382 videos); the only real feature is a
+  4.6x step across 60 s. Do not pad to a target and do not cut the story to hit one.
+- About 26 beats, each shot 0.7-4.0 s (winners' median 2.5 s, p10 1.5, p90 4.0; no shot
+  under 0.7 s, none over 4 s except the final hold). More beats if the story needs them.
+- Hard cuts carry the episode. Whip, punch-in, fade and insert are the only other moves,
+  each with a place and a frame count in the transition table in `formula.md`. No dissolve,
+  no glitch, no zoom-blur. The measured cut rate is 22.2 per minute, a description of the
+  winners rather than a target.
+- First cut around 2.5 s in the measured videos, and 82% of them cut inside their first 4 s.
 - Hook: exactly 6 words inside the first 1.9 s, opening on "In this town", in the shape
   "<universal rule about everybody> ... except me" or "<premise>, and here is the rule".
   The hero must be big, sharp and readable by 1.5 s: medium distance, head 10-15% of the

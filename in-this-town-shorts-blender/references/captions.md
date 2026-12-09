@@ -66,12 +66,13 @@ What the numbers mean:
 
 - **grid** is the cadence inside a caption block. This is the number that must sit at 0.30 s.
 - **on screen** is the average including the silent beats between shots. It is always lower than the grid. Do not chase it up: the silent beat after the hook is a measured feature, not a defect.
+- **length** is the last word's end, and it is whatever the beats need. There is no target: the only duration rule is the 60 s floor, and the script warns under it.
 - **hook** is where the sixth word ends. It must be at or under 1.90 s.
 - **NOTE** lines are shots whose words do not fit their slot at 0.30 s per word. By default the block is squeezed to end exactly on the cut, so no two captions overlap and every cut still lands on a word boundary. The real fix is the writing: trim a word, or give the shot 0.3 s more.
 
 ## The two anchors
 
-- `--anchor shot` (default) starts each shot's caption block at that shot's in-point, so the caption clock restarts at every cut. This is how the 65 s template was built, and it is what keeps the cuts on word boundaries.
+- `--anchor shot` (default) starts each shot's caption block at that shot's in-point, so the caption clock restarts at every cut. This is how the worked example in `assets/beat-sheet-65s.json` was built, and it is what keeps the cuts on word boundaries.
 - `--anchor flow` runs one continuous clock across the episode. Use it when a voice track already exists and sets the length; add `--fit-to 64.2` to land the last word on the end of the audio.
 
 The measured pipeline runs the other way round: the voice is recorded first and the edit is cut on the caption track. When you have the audio, generate in `flow` mode and place the cuts on the word boundaries the generator reports.

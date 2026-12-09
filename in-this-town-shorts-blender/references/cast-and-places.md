@@ -108,7 +108,7 @@ Roblox moved its classic faces to 3D heads in March 2026 and the classic face id
 4. **Chain-link fence**: walks through the foreground as depth. The strongest single signal that a shot is framed rather than an overview.
 5. **Sports field with a scoreboard**: grass, lines, a board that reads a number. Built for the countdown.
 6. **Forest and waterfall**: water, trees, broken light. For quiet or for a disappearance.
-7. **Interiors**: kitchen with a microwave, bedroom, living room. Not needed in every episode.
+7. **Interiors**: kitchen with a microwave, bedroom, living room. Not needed in every episode, and not a winner trait: an interior appears in 4 of 10 winners against 12 of 19 low-view videos, so build one when the story needs the room, not because it looks like the format.
 
 **Build places as code, in Blender.** The imported engine already does this and it is the pattern to copy: one builder function per set in `render/sets.py` (baseplate, driveway) and `render/sets_school.py` (hall, cafeteria, bedroom), plus saved sets in `render/setlib/` (dining room, doctor's office, map room, the maze sets, north pole, playground), all registered in `core/setinfo.py`. Each set declares what staging needs and nothing else:
 
@@ -178,6 +178,6 @@ Within the look, one colour world per place (warm red-orange, cold blue, green-g
 - `town-story-engine` sets narration at about 4.3 words per second and plans "a new picture about every second". We measured 3.3-3.6 words per second and a median shot of 2.5 s. Ours are measured from 50 videos; theirs are engine defaults. Use ours.
 - It also caps shots at 3 s. Our cap is 4 s except the final hold, and our median is 2.5 s. Same direction, different number; `qa.md` holds the one we check.
 - Its script skill wants the first sentence at 12 words or fewer. Our hook is six words inside 1.9 s. Their number is a ceiling, ours is the target.
-- Its default video length is about 90 s, with 45-60 s for a first video. Our target is 62-68 s with a hard ceiling at 90 s.
+- Its default video length is about 90 s, with 45-60 s for a first video. Ours is a 60 s floor and no ceiling: the story sets the length.
 - It ships "one-word captions". Our measured spec is 1-2 words at 0.30 s per word. Neither repo fixes a caption position; `captions.md` does.
 - **Depth of field: adopted in this edition, rejected in the Roblox edition.** The measured videos are sharp behind the subject, so the Roblox edition keeps no depth of field. This edition takes their table instead, on the owner's call: background blur by framed height, from 0 px on a wide to 6 px on a close-up by day and 10 px at night, applied per shot with their auto f-stop (`render-bridge.md` §3). Their numbers, not measured by us: [unverified]. It is the one place the two editions disagree on a picture rule, and the difference table at the top of `SKILL.md` says so.

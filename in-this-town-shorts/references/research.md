@@ -73,7 +73,9 @@ Same creator, same visual style, three orders of magnitude apart. Whatever separ
 
 ## 6. The one number of ours this study corrects
 
-**Our 62-68 s band is a pacing default, not a measured winning range.** The winners' own median duration is **75.8 s** (`research/full_sample.csv`), the same-format corpus above 50k plays sits at 108.4 s median, and the low-view group at 121.0 s. With a Spearman of 0.01, none of that is a rule, and the earlier "shorter wins" reading does not survive the full corpus. Keep 62-68 s as the working target because it is the length the beat sheet and the caption timings are built on, and because it sits safely above the 60-second cliff. Do not present it as what the winners do.
+**The 62-68 s band is gone.** The winners' own median duration is **75.8 s** (`research/full_sample.csv`), the same-format corpus above 50k plays sits at 108.4 s median, and the low-view group at 121.0 s. With a Spearman of 0.01, none of that is a rule, and the earlier "shorter wins" reading does not survive the full corpus.
+
+What replaced it: the story sets the length, and **60 s is the only duration number left in the skill**, as a floor, because it is the only duration fact with evidence behind it (the 4.6x step in section 1). The beat sheet derives the length from the beats and their words at 0.30 s each, the caption generator follows the plan, and the checker measures whatever length came out and fails only below 60 s. The rule lives in `formula.md` ("Duration") and `beat-sheet.md` ("How the length falls out").
 
 A note on the PDF: its full-sample table lists the duration row as 108.4 against 121.0. 108.4 is the same-format above-50k corpus median, not the ten winners' median; `partC` states it that way and the CSV gives 75.8 for the ten. The CSV figure is the one to use for the winners.
 

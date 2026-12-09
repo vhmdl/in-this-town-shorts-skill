@@ -4,7 +4,13 @@ Everything here is measured from 50 videos in the "in this town" format (22 acco
 
 The 50 videos were sampled from the most-viewed end of the format. Views are read off the profile grid, so they are rounded (105.6M, not an exact count). Nothing here is a claim about what makes a video go viral.
 
-## Duration is the one number that separates the top from the rest
+## Duration: the story sets the length, and 60 s is the floor
+
+**The story sets the length.** Build the beats the story needs, let the words set the time at 0.30 s per word, and the total falls out (`beat-sheet.md`, "How the length falls out"). There is no target length and no ceiling.
+
+**One duration rule, and it is a floor: 60 s.** [M] In a pool of 382 videos from the trend's hashtags, binned by duration in 5-second steps: 3 sit at 50-55 s and 5 at 55-60 s (8 below the minute), against 19 at 60-65 s and 18 at 65-70 s (37 above it). That is a 4.6x step across the minute mark. Something at 60 s changes what creators do. [I] The usual reading is the monetisation threshold, but the histogram shows a threshold exists, not why. It is the only duration fact that survived a test, which is why it is the only duration number left in this skill.
+
+**What is description, not a rule.**
 
 | Measure | Top 10 | The other 40 |
 | --- | --- | --- |
@@ -14,25 +20,40 @@ The 50 videos were sampled from the most-viewed end of the format. Views are rea
 | Median brightness | 130/255 | 129/255 |
 | Median saturation | 39% | 43% |
 
-[M] Across all 50: median duration 108 s, range 62-314 s. Videos under 70 s have a median of 12.2M views; videos between 100 and 140 s have 7.6M. The correlation between duration and views is negative, -0.24.
+[M] Across all 50: median duration 108 s, range 62-314 s. Read the table as a description of two hand-picked groups. When the whole pool was tested instead of two chosen halves the difference went away: **Spearman 0.01 between duration and plays across 382 videos**, and 0.008 across the 155 in this format. The earlier "shorter wins" reading, and the -0.24 correlation computed on the 50-video set, are **withdrawn**: they describe how the sample was chosen, not what the audience rewards. `research.md` has the numbers.
 
-The rhythm and the lighting are the same in both halves. The length is not. [I] A shorter video collects the same number of taps over a shorter distance, so completion rate rises. The data supports that reading from three angles (median, duration bands, negative correlation) without proving it.
+So a story that needs 26 beats lands where its lines land: the worked example in `beat-sheet.md` happens to run 65 s, and a story with more cases and longer lines runs 80 s. Both are inside the format. Only the 60 s floor is not negotiable.
 
-**Rule:** target 62-68 s, and 65 s is the template. Anything over 90 s is outside the band where the short videos in the sample sit. Do not go under 62 s to chase the number: below that there is no room for the structure in `hooks.md`.
+## Cuts and transitions
 
-## Cuts
+**The baseline, stated honestly first.** Cadence and the transition mix did not separate winners from low-view videos: 10.5 cuts against 10.0 in the first 30 s (p = 0.46), and the shares run hard cut 44.8% against 53.3%, whip 26.0% against 22.8%, zoom 24.0% against 21.0%, fade 5.2% against 3.0%, with the largest gap pointing the wrong way. So the table further down is **craft**, built from what the winners' footage looks like shot by shot, not a rule the numbers prove. What the corpus does support is the vocabulary, the floors and the ceilings:
 
 - [M] 22.2 cuts per minute (p10 17.8, p90 26.0). That is one shot every ~2.7 s.
 - [M] Shot length: median 2.5 s, p10 1.5 s, p90 4.0 s. No shot longer than about 8 s in any video of the sample.
-- [M] High-resolution measurement (0.1 s) on the top video: shots between 0.7 s and 2.8 s.
+- [M] High-resolution measurement (0.1 s) on the top video: shots between 0.7 s and 2.8 s. **Nothing under 0.7 s**, and that is the floor for any shot here.
 - [M] First cut: median 2.5 s. 22 of 50 videos (44%) cut inside the first 2 s, 41 of 50 (82%) inside the first 4 s.
+- [M] Cuts land on word boundaries and in the middle of speech: the last word of a sentence completes, then the cut. The median distance from a pause to the nearest cut is 0.58-0.68 s.
 - [M] Hard cuts dominate by a wide margin. Every cut checked by eye was a straight cut, no dissolve.
-- [M] Whip pan with motion blur exists, at most as a transition. Punch-in exists as a sudden zoom inside the same scene. No evidence of made effect transitions (glitch, zoom blur).
+- [M] Whip pan with motion blur exists, at most as a transition. Punch-in exists as a sudden zoom inside the same scene. No evidence of made effect transitions (glitch, zoom blur). Hard cut, whip, punch-in and a rare fade are the whole vocabulary.
 - [M] No freeze longer than 1 s in any of the 50.
 
 **Rhythm:** [M] 3.74 cuts per 10 s across the 50. Counting in-shot motion (zoom, shake, an element entering) the total rises to 12.2 events per 10 s. The top 10 sit at 12.7, so there is no real difference.
 
 [M] Per-10-second cut map for the top 10 is flat: 3 to 5 cuts in every window from start to finish, no build-up and no slow-down. The last window is the calmest in almost every video (0 to 2 cuts), so the ending is left on a longer shot to close the sentence.
+
+### The transition table
+
+Frame counts are at 30 fps, so 1 frame = 33 ms. [M] is measured in the corpus, [C] is craft convention the corpus cannot confirm at 2 frames per second, [I] is inference.
+
+| Transition | When it is right | How long it takes | Where in the beat | Source |
+| --- | --- | --- | --- | --- |
+| **Hard cut** | the default: every cut, unless one of the four below earns its place | instant, one frame. Place it **1 frame (33 ms) before the stressed syllable starts**, so the new frame is already up when the syllable lands | everywhere; the escalation (beats 3-9) and the turn (10-14) are carried by hard cuts alone | [M] every cut by eye is straight, and cuts land on word boundaries in the middle of speech; [C] the one-frame lead |
+| **Whip pan or blur** | the next place is far, or the energy has to jump: the outgoing shot needs a fast directional move, and the incoming shot continues in the same direction | the blurred stretch covers **4-6 frames (0.13-0.20 s)**; the fully smeared frames stay under 0.2 s or it reads as a mistake | out of the hook into the first case (2-3), or on a place change inside the escalation (3-9) | [M] whips exist, 26.0% of winner transitions against 22.8% low-view; [C] the frame count, because 2 fps cannot resolve a 0.2 s blur |
+| **Zoom or speed ramp** (punch-in) | the line is the point and the frame must tighten on the same subject without cutting away | the size change completes in **2-3 frames (0.07-0.10 s)**: the measured punch-in is sudden, not a slow push. If you ramp, keep the acceleration under 0.2 s so it still reads as a punch | on the reveal word in the turn (10-14), or on the last word of a case in the escalation | [M] punch-ins exist as sudden zooms, 24.0% against 21.0%; [C] the ramp curve |
+| **Fade** | the close, and only the close: the episode ends on a held beat instead of a cut | a dip to black over **6-9 frames (0.2-0.3 s)**, so it reads as a dip; the final fade can run 0.4-0.6 s because nothing follows it | into or on the last beat (26) | [M] fade share 5.2% against 3.0%, the last window is the calmest (0-2 cuts), no freeze over 1 s; [C] the durations |
+| **Reaction or insert cut** | a line needs a listener's face or a detail to land: cut to it for one or two words, then back | never under **0.7 s** (the measured floor for any shot), so 0.7-1.0 s; leave on the next word boundary | after a case in the escalation, or on the mother's freeze in the choice (15-20) | [M] the 0.7 s floor from the 0.1 s-resolution pass; [C] the one-to-two-word placement |
+
+**Playing with half-seconds.** The units you actually control are the word (0.30 s), the sentence (3-7 words, 1-2 s) and the shot (0.7-4.0 s). Half a second is between one and two words, so it is the smallest change that still reads as a decision: 0.5 s more on a shot buys one word of narration and the pause after it. Tune in half-seconds, then look at the caption file, because `captions_ass.py` reports every shot whose words no longer fit their slot.
 
 ## The hook
 
@@ -73,6 +94,8 @@ Full spec and the ASS style: `captions.md`.
 **Characters.** [M] Head large against the body (about 1:2.5), cylindrical or cubic limbs, no visible joints, hands often undefined. Face: two black dot eyes, a line or simple shape for a mouth. Three states only: neutral, sad (slanted eyebrows), smiling. Transitions between states are instant swaps, not rigging. One distinguishing clothing item per character (a blue police cap with a gold star, a white tank top, a red headband, a school uniform), which is what makes the character readable in a wide shot. 1 to 3 recurring characters per story. Crowds of 10+ only in street and field shots. The same character keeps the same clothes and colours across shots and across videos on the same account; between accounts the characters differ completely while the visual vocabulary stays the same. Some accounts burn the @handle in the middle of the frame.
 
 **Camera.** [M] Close-ups at eye level or slightly below, background still readable, no bokeh. Wides very low, at ground or water level. Overhead or top-down at 60 to 90 degrees for crowds. A foreground obstacle in most shots (chain-link fence, a head at the frame edge, a lamp post); this is the strongest signal that the shot is framed rather than an overview. Slow drift inside a shot, never random handheld. Fast movement only as a transition.
+
+**Two things that look like winner traits and are not.** The one-word face close-up and the interior set both belong to the **low-view** column: a close-up on a face with a single word under it appears in 2 of 10 winners against 6 of 19 low-view videos, and an interior appears in 4 of 10 winners against 12 of 19 low-view. Neither is a thing to copy. Use a close-up when the line needs a face and an interior when the story needs a room, and do not reach for either because it feels like the format.
 
 **Town vocabulary.** [M] Every account builds the same town from the same parts: main road with double lane markings and sidewalks, detached houses with a lawn and a fence, a brick store with a glass front, a chain-link fence, a forest with a waterfall, a sports field with a scoreboard, and interiors (kitchen with a microwave, bedroom, living room). Accounts differ in their assets, not in their layout: straight streets, low angles. [I] That is why the place is familiar from the first second.
 

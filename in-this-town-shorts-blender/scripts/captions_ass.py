@@ -17,7 +17,7 @@ Timing model, from the measured teardown:
 
 Anchors
   shot  (default) each shot's words start at that shot's in-point, so the
-        caption clock restarts at every cut. This is how the 65 s template in
+        caption clock restarts at every cut. This is how the worked example in
         assets/beat-sheet-65s.json is built.
   flow  one continuous clock across the episode, ignoring shot starts. Use
         this when you have the voice track and want captions to follow it.
@@ -226,6 +226,9 @@ def main():
           % (args.wps, 1.0 / args.wps))
     print("on screen %.2f words/s counting the gaps between shots"
           % (len(words) / span if span else 0))
+    print("length %.2fs   (floor 60.0s; the story sets the rest)" % words[-1]["e"])
+    if words[-1]["e"] < 60.0:
+        print("WARN: %.2fs is under the 60 s floor" % words[-1]["e"])
     if hook_n:
         print("hook: first six words end at %.2fs (target <= 1.90s)"
               % words[5]["e"])

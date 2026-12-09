@@ -13,15 +13,17 @@ It exits 0 when nothing fails and 1 when something does, so it can gate a render
 
 | Check | Pass | How it is measured |
 | --- | --- | --- |
-| Duration | 62-68 s (hard ceiling 90 s) | `ffprobe` format duration |
+| Duration | 60 s or more, no ceiling: the story sets the length | `ffprobe` format duration |
 | Resolution | 1080x1920 | `ffprobe` stream size |
 | Frame rate | 30 | `ffprobe` |
-| Shots | 24-28 (26 in the template) | frame differences at 10 fps, RGB 32x18, cuts above a floor of 0.06 |
-| Median shot length | 2.4-2.7 s | median of the gaps between cuts |
-| Cuts per minute | 22-26 | cut count over duration |
-| First cut | 2.4-2.5 s | first detected cut |
-| First cut inside 4 s | yes | 82% of the sampled videos cut inside their first 4 s, 44% inside their first 2 s |
+| Shots | info only: whatever the beats need | frame differences at 10 fps, RGB 32x18, cuts above a floor of 0.06 |
+| Median shot length | info only: the winners' median is 2.5 s | median of the gaps between cuts |
+| Cuts per minute | info only: the winners sit at 22.2 | cut count over duration |
+| First cut | info only: the winners' median is 2.5 s | first detected cut |
+| Shortest shot | 0.7 s or more | min shot length; 0.7 s is the floor in the 0.1 s-resolution pass |
 | Longest shot | 4 s or less, except the final hold | max shot length |
+| Final hold | at most 1 s after the last caption ends | video duration minus the last caption end; a longer tail is a dead hold |
+| Captions inside the video | the last caption ends at or before the video end | last `.ass` event end against the duration |
 | Mean brightness | 110-150 of 255 | mean `YAVG` over the whole file, sampled at 160 px wide |
 | Loudness | -14 to -16 LUFS | `loudnorm` summary, integrated |
 | Hook | the first six words end at 1.9 s or earlier | word-timing JSON |
@@ -31,7 +33,7 @@ It exits 0 when nothing fails and 1 when something does, so it can gate a render
 | Overlapping captions | 0 | any event starting before the previous one ends |
 | Cuts on a word boundary | 90% or more within 0.12 s | every cut compared to the nearest word start or end |
 
-Two rows are informational and always pass: the cut detector's threshold, and the average caption coverage across the episode.
+Several rows are informational and always pass: the cut detector's threshold, the shot count, the pacing medians, the first cut and the caption coverage. They describe what the winners did. They are not targets.
 
 ## What the script cannot check, and you have to look at
 
@@ -52,4 +54,4 @@ For the same reason, the number of shots can read one or two low on a real episo
 
 ## The numbers that matter most
 
-If you only check four things: duration 62-68 s, first cut at 2.5 s, six words inside 1.9 s, and 0.30 s per word. Those four are the difference between an episode in this format and a video that looks like it.
+If you only check four things: the episode is at or over 60 s, no shot runs past 4 s, six words land inside 1.9 s, and the words sit at 0.30 s each. Those four are the difference between an episode in this format and a video that looks like it.

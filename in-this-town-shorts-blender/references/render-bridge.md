@@ -119,7 +119,7 @@ The imported engine's loop, which is the shape to copy (`bounce/tools/story_rend
 - **Empty-frame scan** (`tools/frame_qc.py`): steps through the frames and flags any that are almost one flat colour, which is what a camera inside a wall, a counter or a body renders as. The plan checks cannot see set geometry, so this looks at pixels. Their tool, run on the rendered frames before assembly.
 - **Contact sheets** (`sheet_NN.jpg`, one per segment and one joined): the cheap way to see framing, blocking and whether the place the line names is on screen. Look at them before you burn captions.
 
-**Disk:** 65 s at 24 fps is 1,560 frames; at 1080x1920 a flat Roblox frame is roughly 0.5-1.5 MB, so budget a few GB per episode. [estimate, from the frame count and typical PNG size; not measured here]
+**Disk:** 65 s at 24 fps is 1,560 frames (a 65 s example; budget from your own length); at 1080x1920 a flat Roblox frame is roughly 0.5-1.5 MB, so budget a few GB per episode. [estimate, from the frame count and typical PNG size; not measured here]
 
 **Render times:**
 

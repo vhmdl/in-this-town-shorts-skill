@@ -246,7 +246,7 @@ The imported material needs its licences checked before anything is redistribute
 
 The repo's own editorial defaults are not ours, and ours are measured. Where they differ:
 
-- It plans a 74 s episode with 46 shots (median shot about 1.6 s) against our 26 shots in 65 s (median 2.4-2.7 s). Use its machinery, not its cadence.
+- It plans a 74 s episode with 46 shots (median shot about 1.6 s) against our ~26 beats at a 2.5 s median shot. Use its machinery, not its cadence.
 - It measures "share of time in shots of 3 s or longer" as a quality signal; our sample has a median shot of 2.5 s and no shot over about 8 s, so that metric does not transfer. `qa.md` holds the numbers we check.
 - It treats caption size, position and colour as pure style. We have a measured spec: 1-2 words, 0.30 s per word, bottom third, 340 px up. Ours wins by default; break it only if the user asks.
 - It suggests two or more people in frame "40-60% of the time" as a production target. Our measured floor is two or more people in at least 25% of shots. Different metrics, both useful: ours is the floor, theirs is the aim.

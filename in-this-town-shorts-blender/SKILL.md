@@ -1,6 +1,6 @@
 ---
 name: in-this-town-shorts-blender
-description: Make a vertical (9:16) narrated Roblox story short in the measured "in this town" format, rendered in Blender instead of Studio: 62-90 s, 26 shots, a hard cut every 2.4-2.7 s, a six-word hook inside 1.9 s, word-timed captions at 0.30 s per word, daylight Roblox town sets, the 33-character cast with real Roblox geometry. Use when writing, storyboarding, voicing, captioning, rendering or QA-checking one of these videos without Roblox Studio, or when someone asks for an offline or Blender version of an "in this town" episode, a beat sheet, or a caption file for one.
+description: Make a vertical (9:16) narrated Roblox story short in the measured "in this town" format, rendered in Blender instead of Studio: the story sets the length with a 60 s floor, about 26 beats at a measured 2.5 s median shot, a six-word hook inside 1.9 s, word-timed captions at 0.30 s per word, daylight Roblox town sets, the 33-character cast with real Roblox geometry. Use when writing, storyboarding, voicing, captioning, rendering or QA-checking one of these videos without Roblox Studio, or when someone asks for an offline or Blender version of an "in this town" episode, a beat sheet, or a caption file for one.
 license: MIT
 compatibility: any agent that reads SKILL.md (opencode, Claude Code, Codex); the scripts need python3, ffmpeg and ffprobe; the render route needs Blender 4.2 or newer
 metadata:
@@ -31,8 +31,8 @@ Everything about the story is identical in both editions: the hook, the pacing, 
 
 ## The ten non-negotiables
 
-1. **62-68 s**, 26 shots, a hard cut every **2.4-2.7 s**, first cut at **2.5 s**. Nothing over 90 s; no shot over 4 s except the final hold.
-2. **Hard cuts only**: no dissolve, no glitch, no zoom-blur. One whip-pan at most.
+1. **The story sets the length, with one floor: 60 s.** Build the beats the story needs (26 in the worked example, which lands at 65 s); nothing else about length is fixed. No shot under **0.7 s**, none over **4 s** except the final hold. The floor is the only duration rule because it is the only duration fact with evidence behind it: in a 382-video pool, 8 videos sit at 50-60 s against 37 at 60-70 s, a **4.6x step across the minute** (`formula.md`).
+2. **Hard cuts carry the episode.** Whip, punch-in, fade and insert are the only other moves, each with a place and a frame count in the transition table in `formula.md`. No dissolve, no glitch, no zoom-blur.
 3. **Depth of field follows the shot size** (this edition, see the table above): 0 px on a wide, ~3 px on a medium, ~6 px on a close-up at 540 wide by day, more at night, applied per shot with the auto f-stop in `render-bridge.md`. No other blur except motion blur on a fast move.
 4. The **first six words** land inside **1.9 s**, opening on "In this town".
 5. The **last line closes the opening sentence**.
@@ -66,7 +66,7 @@ All paths are under `references/`.
 | Need | Read |
 | --- | --- |
 | script, hook, turn, ending | `formula.md`, `hooks.md` |
-| the 65-second shot layout | `beat-sheet.md` |
+| the beat sheet, the length it adds up to, where the transitions land | `beat-sheet.md`, `formula.md` |
 | voice, word times, mix, silence | `audio.md` |
 | captions and the ASS style | `captions.md` |
 | the cast, the build path, places, light | `cast-and-places.md` |

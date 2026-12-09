@@ -69,4 +69,4 @@ Everything else is continuous. A pause over about 0.8 s anywhere else reads as a
 
 - `town-story-engine` targets about **4.3 words per second**, which is roughly 30% faster than anything measured in the corpus (3.28-3.61 in the transcribed videos, median 3.38). We keep 3.3-3.6. Their number would compress a 65 s episode to about 50 s of speech.
 - It asks for "no pauses over 0.8 s". That is compatible with our data and worth keeping as a floor; our structural exceptions are the hook beat and the music stretch in section 5.
-- Its first-video guidance is 45-60 s. Ours is 62-68 s, because below 62 s there is no room for the four-beat structure in `hooks.md`.
+- Its first-video guidance is 45-60 s. Ours is a 60 s floor and no ceiling: the four-beat structure in `hooks.md` needs room, and 60 s is the only duration line the data supports.

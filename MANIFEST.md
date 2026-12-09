@@ -2,41 +2,41 @@
 
 Generated 2026-12-09. Sizes are bytes on disk. `in-this-town-skill/` is the whole tree.
 
-## Top level: 3 files, 263.8 KB
+## Top level: 3 files, 285.0 KB
 
 | file | bytes | size |
 | --- | --- | --- |
 | `README.md` | 5697 | 5.6 KB |
-| `in-this-town-shorts-blender.md` | 136592 | 133.4 KB |
-| `in-this-town-shorts.md` | 127806 | 124.8 KB |
+| `in-this-town-shorts-blender.md` | 147492 | 144.0 KB |
+| `in-this-town-shorts.md` | 138657 | 135.4 KB |
 
-## Roblox edition: 16 files, 130.6 KB
+## Roblox edition: 16 files, 141.2 KB
 
 | file | bytes | size |
 | --- | --- | --- |
-| `in-this-town-shorts/README_AR.md` | 3958 | 3.9 KB |
-| `in-this-town-shorts/SKILL.md` | 3603 | 3.5 KB |
+| `in-this-town-shorts/README_AR.md` | 4018 | 3.9 KB |
+| `in-this-town-shorts/SKILL.md` | 4146 | 4.0 KB |
 | `in-this-town-shorts/assets/beat-sheet-65s.json` | 5793 | 5.7 KB |
-| `in-this-town-shorts/references/audio.md` | 6689 | 6.5 KB |
-| `in-this-town-shorts/references/beat-sheet.md` | 7887 | 7.7 KB |
-| `in-this-town-shorts/references/captions.md` | 5516 | 5.4 KB |
-| `in-this-town-shorts/references/cast-and-places.md` | 17424 | 17.0 KB |
-| `in-this-town-shorts/references/episode-prompt.md` | 5559 | 5.4 KB |
-| `in-this-town-shorts/references/formula.md` | 8813 | 8.6 KB |
+| `in-this-town-shorts/references/audio.md` | 6734 | 6.6 KB |
+| `in-this-town-shorts/references/beat-sheet.md` | 10507 | 10.3 KB |
+| `in-this-town-shorts/references/captions.md` | 5714 | 5.6 KB |
+| `in-this-town-shorts/references/cast-and-places.md` | 17616 | 17.2 KB |
+| `in-this-town-shorts/references/episode-prompt.md` | 6036 | 5.9 KB |
+| `in-this-town-shorts/references/formula.md` | 14052 | 13.7 KB |
 | `in-this-town-shorts/references/hooks.md` | 11357 | 11.1 KB |
-| `in-this-town-shorts/references/qa.md` | 4032 | 3.9 KB |
-| `in-this-town-shorts/references/render-bridge.md` | 19940 | 19.5 KB |
-| `in-this-town-shorts/references/research.md` | 10187 | 9.9 KB |
+| `in-this-town-shorts/references/qa.md` | 4517 | 4.4 KB |
+| `in-this-town-shorts/references/render-bridge.md` | 19937 | 19.5 KB |
+| `in-this-town-shorts/references/research.md` | 10437 | 10.2 KB |
 | `in-this-town-shorts/scripts/bundle.py` | 3590 | 3.5 KB |
-| `in-this-town-shorts/scripts/captions_ass.py` | 9088 | 8.9 KB |
-| `in-this-town-shorts/scripts/check_episode.py` | 10289 | 10.0 KB |
+| `in-this-town-shorts/scripts/captions_ass.py` | 9273 | 9.1 KB |
+| `in-this-town-shorts/scripts/check_episode.py` | 10906 | 10.7 KB |
 
 ## Blender edition: 205 files, 63.2 MB
 
 | file | bytes | size |
 | --- | --- | --- |
-| `in-this-town-shorts-blender/README_AR.md` | 4919 | 4.8 KB |
-| `in-this-town-shorts-blender/SKILL.md` | 8845 | 8.6 KB |
+| `in-this-town-shorts-blender/README_AR.md` | 4979 | 4.9 KB |
+| `in-this-town-shorts-blender/SKILL.md` | 9388 | 9.2 KB |
 | `in-this-town-shorts-blender/assets/avatars_classic/ben/acc_119537025570923.png` | 46955 | 45.9 KB |
 | `in-this-town-shorts-blender/assets/avatars_classic/ben/avatar.json` | 423958 | 414.0 KB |
 | `in-this-town-shorts-blender/assets/avatars_classic/ben/body.png` | 137502 | 134.3 KB |
@@ -217,19 +217,19 @@ Generated 2026-12-09. Sizes are bytes on disk. `in-this-town-skill/` is the whol
 | `in-this-town-shorts-blender/assets/recipes/tess.json` | 423 | 0.4 KB |
 | `in-this-town-shorts-blender/assets/recipes/theo.json` | 405 | 0.4 KB |
 | `in-this-town-shorts-blender/assets/recipes/zoe.json` | 391 | 0.4 KB |
-| `in-this-town-shorts-blender/references/audio.md` | 6689 | 6.5 KB |
-| `in-this-town-shorts-blender/references/beat-sheet.md` | 7887 | 7.7 KB |
-| `in-this-town-shorts-blender/references/captions.md` | 5516 | 5.4 KB |
-| `in-this-town-shorts-blender/references/cast-and-places.md` | 21388 | 20.9 KB |
-| `in-this-town-shorts-blender/references/episode-prompt.md` | 5559 | 5.4 KB |
-| `in-this-town-shorts-blender/references/formula.md` | 8813 | 8.6 KB |
+| `in-this-town-shorts-blender/references/audio.md` | 6734 | 6.6 KB |
+| `in-this-town-shorts-blender/references/beat-sheet.md` | 10507 | 10.3 KB |
+| `in-this-town-shorts-blender/references/captions.md` | 5714 | 5.6 KB |
+| `in-this-town-shorts-blender/references/cast-and-places.md` | 21580 | 21.1 KB |
+| `in-this-town-shorts-blender/references/episode-prompt.md` | 6036 | 5.9 KB |
+| `in-this-town-shorts-blender/references/formula.md` | 14052 | 13.7 KB |
 | `in-this-town-shorts-blender/references/hooks.md` | 11357 | 11.1 KB |
-| `in-this-town-shorts-blender/references/qa.md` | 4322 | 4.2 KB |
-| `in-this-town-shorts-blender/references/render-bridge.md` | 15213 | 14.9 KB |
-| `in-this-town-shorts-blender/references/research.md` | 10187 | 9.9 KB |
+| `in-this-town-shorts-blender/references/qa.md` | 4807 | 4.7 KB |
+| `in-this-town-shorts-blender/references/render-bridge.md` | 15259 | 14.9 KB |
+| `in-this-town-shorts-blender/references/research.md` | 10437 | 10.2 KB |
 | `in-this-town-shorts-blender/scripts/bundle.py` | 4464 | 4.4 KB |
-| `in-this-town-shorts-blender/scripts/captions_ass.py` | 9088 | 8.9 KB |
-| `in-this-town-shorts-blender/scripts/check_episode.py` | 10289 | 10.0 KB |
+| `in-this-town-shorts-blender/scripts/captions_ass.py` | 9273 | 9.1 KB |
+| `in-this-town-shorts-blender/scripts/check_episode.py` | 10906 | 10.7 KB |
 | `in-this-town-shorts-blender/vendor/LICENSE` | 1087 | 1.1 KB |
 | `in-this-town-shorts-blender/vendor/NOTICE.md` | 2596 | 2.5 KB |
 | `in-this-town-shorts-blender/vendor/blender/rbx_import.py` | 5990 | 5.8 KB |
@@ -255,7 +255,7 @@ Generated 2026-12-09. Sizes are bytes on disk. `in-this-town-skill/` is the whol
 ## Total
 
 - **230 files**
-- **64.8 MB** (67990484 bytes)
+- **64.9 MB** (68034100 bytes)
 
 ### Where the weight is
 
@@ -263,7 +263,7 @@ Generated 2026-12-09. Sizes are bytes on disk. `in-this-town-skill/` is the whol
 - the 33 recipes (`in-this-town-shorts-blender/assets/recipes/`): 33 files, 12.9 KB
 - vendored build code (`in-this-town-shorts-blender/vendor/`): 10 files, 52.1 KB
 - the research files (`research/`): 6 files, 1.2 MB
-- everything else, both editions (skill text, 20 references, 6 scripts, the two bundles, the lineup sheet): 36 files, 680.5 KB
+- everything else, both editions (skill text, 20 references, 6 scripts, the two bundles, the lineup sheet): 36 files, 723.1 KB
 - biggest single file: `in-this-town-shorts-blender/assets/avatars_classic/grandma/body.png` at 1.9 MB
 
-If the size is a problem, the recipes plus the skill text and the research are 1.9 MB on their own; the 33 baked characters are the rest, and dropping them means a Windows Roblox install to rebuild any character before a render.
+If the size is a problem, the recipes plus the skill text and the research are 2.0 MB on their own; the 33 baked characters are the rest, and dropping them means a Windows Roblox install to rebuild any character before a render.

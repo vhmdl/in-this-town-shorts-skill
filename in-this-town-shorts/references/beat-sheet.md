@@ -1,12 +1,23 @@
-# The 26-shot, 65-second beat sheet
+# The beat sheet: 26 beats, and the length they add up to
 
-This is the template the kit ships, with its caption times computed by `scripts/captions_ass.py` rather than typed by hand. `assets/beat-sheet-65s.json` is the machine-readable version and the input to the caption generator.
+The kit ships one worked example, with its caption times computed by `scripts/captions_ass.py` rather than typed by hand. `assets/beat-sheet-65s.json` is the machine-readable version and the input to the caption generator. Its total is 65.0 s because of what these 26 beats happen to say. That is the example's arithmetic, not a target.
 
-## Shape of the 65 seconds
+## How the length falls out
 
-- 26 shots in 65.0 s: 25 cuts, 23.1 cuts per minute, median shot 2.4 s, longest 2.7 s.
+There is no fixed length. The length is what the beats need, and you can work it out before you render:
+
+1. **Count the words.** Each word takes 0.30 s (the measured caption cadence, `captions.md`), plus 0.15 s on the last word of a sentence.
+2. **Add the silent beats.** The sound motif after the hook and the pauses between cases are part of the length. In the example the sentence-end holds and the silent beats come to about 7 s on top of the words.
+3. **Bound each shot.** No shot under 0.7 s and none over 4.0 s except the last one (measured floors and ceilings, `formula.md`). If a line does not fit its slot, trim a word or split the beat; do not push a shot under 0.7 s.
+4. **Check the total against the one rule: 60 s.** Under that, the episode is outside the only duration fact with evidence behind it (the 4.6x step across 60 s, `formula.md`). Over it, anything the story needs is fine.
+
+The example: 191 words, 104 caption groups, the last word ending at 64.30 s, total 65.0 s. A story with 240 words at the same pacing lands near 78 s, and that is just as much inside the format.
+
+## Shape of the example
+
+- 26 shots in 65.0 s: 25 cuts, 23.1 cuts per minute, median shot 2.4 s, longest 2.7 s. The measured winners sit at a 2.5 s median and 22.2 cuts per minute, so this example falls inside that description. A description, not a target.
 - 15 daylight shots (1-9 and 21-26) and 11 dusk shots (10-20). If you want to stay in daylight, keep 10-20 as late daylight with a high sun.
-- The hook finishes at 1.90 s and the first cut lands at 2.50 s.
+- The hook finishes at 1.90 s and the first cut lands at 2.50 s. Both measured: six words inside 1.9 s, and 44% of the sample cuts inside its first 2 s.
 - Three recurring places carry the episode: the main street, his house, the brick store, plus the sports field for the crowd shots. Big stories revisit the same place from a new angle instead of opening a new place at every cut.
 - 191 spoken words, 104 caption groups, 0.30 s per word.
 
@@ -51,11 +62,21 @@ This is the template the kit ships, with its caption times computed by `scripts/
 
 ## How to use it
 
-1. Copy `assets/beat-sheet-65s.json`.
-2. Rewrite `text` on each shot, keeping the word count of each shot within about one word of the original. The shot durations are the constraint, not the words.
-3. Run `python3 scripts/captions_ass.py --plan my-episode.json --ass out/captions.ass --timings out/word-timings.json`.
-4. Read the NOTE lines. Each one is a shot that does not fit its slot; trim a word or give the shot 0.3 s.
-5. Render to the durations in the sheet, then run `scripts/check_episode.py` on the finished file.
+1. Start from `assets/beat-sheet-65s.json`, or write the beat list the story needs.
+2. Write the `text` of each beat first. Then set each shot's `start` and `end` from its words: 0.30 s each, plus the silent beat where one belongs, inside the 0.7-4.0 s bounds. The words set the time, not the other way round.
+3. Run `python3 scripts/captions_ass.py --plan my-episode.json --ass out/captions.ass --timings out/word-timings.json`. It prints the total length and warns when it is under 60 s.
+4. Read the NOTE lines. Each one is a shot whose words do not fit its slot; trim a word or give the shot 0.3 s.
+5. Render to the durations in your plan, then run `scripts/check_episode.py` on the finished file. It measures whatever length came out; it does not expect 65 s.
+
+## Where the transitions land
+
+Every cut in this example is a hard cut, which is what nine cuts in ten are in the measured videos. The other four moves each earn a specific place, with the frame counts in `formula.md` ("Cuts and transitions"). By beat:
+
+- **1-2, hook to rule:** hard cut only. The first cut is the smallest move that still counts: a wide of the street to a close-up of the legs.
+- **3-9, escalation:** hard cuts. One whip if the next place is far (fence to store), one insert on the detail that pays off (the kid on the grass).
+- **10-14, turn:** hard cuts, plus a punch-in on the line that states the rule ("It only follows the people who run").
+- **15-20, choice:** hard cuts. A reaction cut on the mother's freeze is the one place an insert is the point.
+- **21-26, flip and close:** hard cuts, then one fade on the last beat if the episode should close rather than stop.
 
 ## One honest caveat
 

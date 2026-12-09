@@ -158,27 +158,26 @@ def main():
         rows.append((name, measured, status, target))
 
     dur = info["duration"]
-    add("duration", "%.1fs" % dur, verdict(dur, 62, 90),
-        "62-68s target, hard ceiling 90s")
+    add("duration", "%.1fs" % dur, PASS if dur >= 60.0 else FAIL,
+        "60s floor (the only duration rule); the story sets the length")
     add("resolution", "%dx%d" % (info["width"], info["height"]),
         PASS if (info["width"], info["height"]) == (1080, 1920) else FAIL,
         "1080x1920")
     add("frame rate", "%.2f" % info.get("fps", 0),
         PASS if abs(info.get("fps", 0) - 30) < 0.5 else WARN, "30")
-    add("shots detected", "%d" % len(shot_len),
-        PASS if 24 <= len(shot_len) <= 28 else WARN,
-        "24-28 (26 in the template)")
+    add("shots detected", "%d" % len(shot_len), PASS,
+        "info only: whatever the beats need (26 in the worked example)")
     med_shot = statistics.median(shot_len)
-    add("median shot length", "%.2fs" % med_shot, verdict(med_shot, 2.3, 2.8),
-        "2.4-2.7s")
+    add("median shot length", "%.2fs" % med_shot, PASS,
+        "info only: the winners' median is 2.5s, not a target")
+    add("shortest shot", "%.2fs" % min(shot_len),
+        PASS if min(shot_len) >= 0.65 else WARN, ">=0.7s (measured floor)")
     rate = len(cut_times) / (dur / 60.0)
-    add("cuts per minute", "%.1f" % rate, verdict(rate, 21, 27), "22-26")
+    add("cuts per minute", "%.1f" % rate, PASS,
+        "info only: the winners sit at 22.2")
     first = cut_times[0] if cut_times else None
-    add("first cut", "%.2fs" % first if first else "none",
-        verdict(first, 2.2, 2.9), "2.4-2.5s")
-    early = first is not None and first <= 4.0
-    add("first cut inside 4s", "yes (%.2fs)" % first if early else "no",
-        PASS if early else FAIL, "82% of the sample cut inside 4s, 44% inside 2s")
+    add("first cut", "%.2fs" % first if first else "none", PASS,
+        "info only: the winners' median is 2.5s")
     add("longest shot", "%.2fs" % max(shot_len),
         PASS if max(shot_len) <= 4.0 else WARN, "<=4s except the final hold")
     add("cut detector", "floor %.2f, used %.2f (median frame diff %.3f)"
@@ -195,10 +194,12 @@ def main():
         add("loudness", "no audio stream", WARN, "-14 to -16 LUFS")
 
     boundaries = []
+    last_caption_end = None
     if args.timings:
         with open(args.timings) as fh:
             timings = json.load(fh)
         boundaries = [t for w in timings for t in (w["s"], w["e"])]
+        last_caption_end = timings[-1]["e"]
         if len(timings) >= 6:
             hook = timings[5]["e"]
             add("hook", "6 words end %.2fs" % hook,
@@ -216,6 +217,7 @@ def main():
     if args.ass:
         events = read_ass(args.ass)
         if events:
+            last_caption_end = events[-1]["end"]
             if not boundaries:
                 boundaries = [t for e in events for t in (e["start"], e["end"])]
             mx = max(len(e["text"].split()) for e in events)
@@ -232,6 +234,15 @@ def main():
         pct = 100.0 * len(on) / len(cut_times)
         add("cuts on a word boundary", "%.0f%% (%.2fs tolerance)" % (pct, tol),
             PASS if pct >= 90 else (WARN if pct >= 70 else FAIL), ">=90%")
+
+    if last_caption_end is not None:
+        tail = dur - last_caption_end
+        add("final hold", "%.2fs after the last word" % tail,
+            PASS if tail <= 1.0 else (WARN if tail <= 2.5 else FAIL),
+            "<=1.0s (no freeze over 1s in the 50); a longer tail is a dead hold")
+        add("captions inside the video",
+            "last caption ends at %.2fs of %.2fs" % (last_caption_end, dur),
+            PASS if last_caption_end <= dur + 0.05 else FAIL, "in sync with the file")
 
     width = max(len(r[0]) for r in rows)
     print("%-*s  %-46s  %-4s  %s" % (width, "check", "measured", "", "target"))
