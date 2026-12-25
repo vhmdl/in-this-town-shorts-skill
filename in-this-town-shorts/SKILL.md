@@ -1,6 +1,7 @@
 ---
 name: in-this-town-shorts
-description: Make a vertical (9:16) narrated Roblox story short in the measured "in this town" format: the story sets the length with a 60 s floor, about 26 beats at a measured 2.5 s median shot, a six-word hook inside 1.9 s, word-timed captions at 0.30 s per word, daylight Roblox town sets. Use when writing, storyboarding, voicing, captioning, rendering or QA-checking one of these videos, or when someone asks for a Roblox story short, an "in this town" episode, a part 1 / part 2 TikTok story, a beat sheet, or a caption file for one.
+description: >-
+  Make a vertical (9:16) narrated Roblox story short in the measured "in this town" format: the story sets the length with a 60 s floor, about 26 beats at a measured 2.5 s median shot, a six-word hook inside 1.9 s, word-timed captions at 0.30 s per word, daylight Roblox town sets. Use when writing, storyboarding, voicing, captioning, rendering or QA-checking one of these videos, or when someone asks for a Roblox story short, an "in this town" episode, a part 1 / part 2 TikTok story, a beat sheet, or a caption file for one.
 license: MIT
 compatibility: any agent that reads SKILL.md (opencode, Claude Code, Codex); the scripts need python3, ffmpeg and ffprobe
 metadata:
@@ -9,6 +10,8 @@ metadata:
 ---
 
 # In-this-town story shorts
+
+**Routing:** For original cinematic block-character drama, live facial acting, fantasy environments, or provider-neutral GLB intake, use the sibling `animation-studio/SKILL.md` instead. This legacy edition remains specific to its measured genre.
 
 One vertical (9:16) narrated Roblox story short, built to numbers measured from 50 videos in this format (22 accounts, 10,783 frames at 2 per second, word-level audio from the top 10). Every number in the references is measured unless it says otherwise. If the hook is not "In this town", these numbers are the wrong ruler.
 
