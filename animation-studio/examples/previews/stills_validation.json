@@ -1,0 +1,99 @@
+{
+  "fps": 30,
+  "shots": [
+    {
+      "shot": "01",
+      "expected_frames": 60,
+      "rendered_frames": [
+        1,
+        30,
+        60
+      ],
+      "qa": {
+        "sampled_frames": [
+          1,
+          5,
+          9,
+          13,
+          17,
+          21,
+          25,
+          29,
+          33,
+          37,
+          41,
+          45,
+          49,
+          53,
+          57,
+          60
+        ],
+        "intersections": []
+      }
+    },
+    {
+      "shot": "02",
+      "expected_frames": 72,
+      "rendered_frames": [
+        1,
+        36,
+        72
+      ],
+      "qa": {
+        "sampled_frames": [
+          1,
+          5,
+          9,
+          13,
+          17,
+          21,
+          25,
+          29,
+          33,
+          37,
+          41,
+          45,
+          49,
+          53,
+          57,
+          61,
+          65,
+          69,
+          72
+        ],
+        "intersections": []
+      }
+    },
+    {
+      "shot": "03",
+      "expected_frames": 60,
+      "rendered_frames": [
+        1,
+        30,
+        60
+      ],
+      "qa": {
+        "sampled_frames": [
+          1,
+          5,
+          9,
+          13,
+          17,
+          21,
+          25,
+          29,
+          33,
+          37,
+          41,
+          45,
+          49,
+          53,
+          57,
+          60
+        ],
+        "intersections": []
+      }
+    }
+  ],
+  "plan_hash": "fc1d6865f8f484ecc01a779c892a56cb59b22b8d767442725de9bb8c0903c870"
+}

@@ -1,0 +1,13 @@
+{
+  "name":"The Lantern Seed",
+  "profile":"miniature-drama",
+  "fps":30,
+  "width":1080,
+  "engine":"CYCLES",
+  "samples":64,
+  "denoise":false,
+  "cast":{
+    "nia":{"source":"procedural","appearance":{"skin":"#C18C65","hair":"#33221E","hair_style":"swept","top":"#294D73","trim":"#1C3046","accent":"#D0A147","trousers":"#424858","shoes":"#332A29"}},
+    "oren":{"source":"procedural","appearance":{"skin":"#946748","hair":"#473833","hair_style":"long","top":"#526747","trim":"#284836","accent":"#D4A779","trousers":"#4B4650","shoes":"#28252A"}}
+  }
+}

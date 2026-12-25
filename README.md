@@ -1,3 +1,21 @@
+# Cinematic Animation Studio — new independent Blender edition
+
+The new [animation-studio](animation-studio/SKILL.md) is intended for original block-character cinematic shorts, not the measured legacy Roblox story format. It combines live facial acting, reusable cast, lighting, camera, environment staging, local GLB intake, previews, collision checks and final assembly. No subscription is needed for the procedural path. See [validation results](animation-studio/tests/RESULTS.md) and [provider setup](animation-studio/providers/higgsfield.md).
+
+Install by copying the **entire** `animation-studio/` directory into your agent's skills directory as `cinematic-animation-studio/`. For OpenCode use `.opencode/skills/cinematic-animation-studio/`; for Codex use its project skill directory (typically `.agents/skills/cinematic-animation-studio/`). Alternatively tell the agent to read `animation-studio/SKILL.md` and `AGENTS.md` in this repository. Keep scripts and vendor dependencies together.
+
+    cd animation-studio
+    python scripts/studio.py init ../my_episode
+    python scripts/studio.py validate ../my_episode
+    python scripts/studio.py prepare ../my_episode
+    python scripts/studio.py render ../my_episode --mode stills --width 360 --samples 8
+
+For approved complete previews and final output, follow the skill workflow. The old two editions below remain available; their measured pacing and render assumptions are not universal cinematic rules.
+
+**النسخة الجديدة:** لو عايز شخصيات مكعبة أصلية بتعبيرات وجه متحركة وإضاءة سينمائية، استخدم فولدر `animation-studio` بالكامل. مش لازم اشتراك؛ فيه بناء محلي واستيراد GLB، وHiggsfield اختياري بعد التحقق من الاتصال والتكلفة. النسختين القدام موجودين زي ما هما للستايل الخاص بيهم.
+
+---
+
 # in-this-town: نسختين للسكيل — اقرأني الأول
 
 فيه نسختين من نفس السكيل، نفس الأرقام بالظبط (اللي اتقاست من ٥٠ فيديو)، ونفس الكابشنز والـbeat sheet والتشيك. الفرق الوحيد هو **إزاي بنرندر**.
